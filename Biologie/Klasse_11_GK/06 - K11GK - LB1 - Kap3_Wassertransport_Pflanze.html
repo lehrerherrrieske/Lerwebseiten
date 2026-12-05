@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klasse 11GK · LB1 · Wassertransport: Von der Wurzel bis ins Blatt</title>
+<style>
+/* ============================================================
+   Design-Tokens Lern-HTML  ·  warme Palette (Farbschema_LernHTML)
+   Pro Seite NUR --color-accent ändern. Alles andere bleibt.
+   Keine externen Schriften: Bricolage/DM Sans/JetBrains Mono werden
+   genutzt, WENN lokal vorhanden — sonst greift der System-Fallback.
+   ============================================================ */
+:root{
+  /* ── Hintergründe & Flächen ── */
+  --color-bg:#F9F7F2; --color-bg-warm:#F4F0E7; --color-bg-code:#1E1E2E;
+  --color-surface:#FFFFFF; --color-surface-warm:#FDF9F3;
+  --color-border:#E5DFD6; --color-border-light:#EEEBE5;
+
+  /* ── Text ── */
+  --color-text:#111111; --color-text-secondary:#4A4542; --color-text-muted:#7A736E;
+
+  /* ── Akzent — pro Stunde NUR diese Zeile ändern ── */
+  --color-accent:#B25A38;
+  --color-accent-hover:color-mix(in srgb, var(--color-accent) 82%, black);
+  --color-accent-light:color-mix(in srgb, var(--color-accent) 13%, white);
+  --color-accent-muted:color-mix(in srgb, var(--color-accent) 55%, white);
+
+  /* ── Semantisch ── */
+  --color-success:#2D8B55; --color-success-light:#E8F5EE;
+  --color-error:#C93B3B;   --color-error-light:#FDE8E8;
+  --color-warn:#C2410C;    --color-warn-light:#FBF1E9;
+  --color-info:#2A7B9B;    --color-info-light:#E4F2F7;
+
+  /* ── Akteur-Farben (Chat, Fluss-/Schaltbilder, Kräftepfeile) ── */
+  --color-actor-1:#D94F30; --color-actor-2:#2D8B55; --color-actor-3:#1B8FBE;
+  --color-actor-4:#D4A843; --color-actor-5:#7B6DAA;
+
+  /* ── Typografie ── */
+  --font-display:'Bricolage Grotesque',Georgia,serif;
+  --font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono','Fira Code','Courier New',monospace;
+
+  /* Typo-Skala — die EINZIGEN erlaubten Schriftgrößen (je ~1,2×) */
+  --fs-sm:.85rem;   /* Sekundärtext: Labels, Chips, Captions — nie Kerninhalt */
+  --fs-base:1rem;   /* Fließtext */
+  --fs-lg:1.2rem;   /* Lead, Formel, h3 */
+  --fs-h2:1.4rem;   /* Abschnittsüberschrift */
+  --fs-h1:1.75rem;  /* Seitentitel */
+
+  /* ── Form ── */
+  --radius:10px; --radius-lg:16px; --radius-full:9999px;
+  --shadow:0 1px 3px rgba(44,42,40,.06),0 2px 8px rgba(44,42,40,.05);
+  --shadow-md:0 4px 12px rgba(44,42,40,.08);
+
+  /* ── Kurz-Aliase: von Bausteine-CSS und Seiten-CSS benutzt ── */
+  --font:var(--font-body); --mono:var(--font-mono);
+  --bg:var(--color-bg); --surface:var(--color-surface); --surface-2:var(--color-bg-warm);
+  --border:var(--color-border); --border-light:var(--color-border-light);
+  --text:var(--color-text); --text-2:var(--color-text-secondary); --text-3:var(--color-text-muted);
+  --accent:var(--color-accent); --accent-hover:var(--color-accent-hover);
+  --accent-light:var(--color-accent-light); --accent-muted:var(--color-accent-muted);
+  --ok:var(--color-success); --ok-bg:var(--color-success-light); --ok-b:#93d8ac;
+  --warn:var(--color-warn); --warn-bg:var(--color-warn-light); --warn-b:#F0C39A;
+  --err:var(--color-error); --err-bg:var(--color-error-light); --err-b:#EBA6A6;
+  --info:var(--color-info); --info-bg:var(--color-info-light); --info-b:#A7D3E4;
+}
+
+/* ── Basis ── */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:112.5%;}          /* 18px-Basis, zoombar */
+body{font-family:var(--font-body);background:var(--color-bg);color:var(--color-text);
+  line-height:1.6;padding:24px 0 80px;}
+.wrap{width:min(1080px,100% - 32px);margin:0 auto;}
+h1{font-family:var(--font-display);font-size:var(--fs-h1);font-weight:800;line-height:1.15;}
+h2{font-family:var(--font-display);font-size:var(--fs-h2);font-weight:700;color:var(--accent-hover);margin:18px 0 6px;}
+h3{font-family:var(--font-display);font-size:var(--fs-lg);font-weight:600;margin:14px 0 6px;}
+body,p,li{font-size:var(--fs-base);}
+p{color:var(--color-text-secondary);margin-bottom:8px;}
+small,.caption,figcaption{font-size:var(--fs-sm);color:var(--color-text-muted);}
+a{color:var(--accent);font-weight:600;}
+img{max-width:100%;height:auto;}
+
+/* ============================================================
+   Seiten-Mechanik Lern-HTML — Kopf, Phasen, Aufdecken, Quiz,
+   Akkordeon, Heftereintrag, Callouts, Tooltip, Druck.
+   Setzt design-tokens.css voraus.
+   ============================================================ */
+
+/* ── Kopf & Grundbausteine ── */
+.pagehead{background:var(--surface);border:1.5px solid var(--border);border-left:5px solid var(--accent);
+  border-radius:var(--radius);padding:18px 22px;margin-bottom:16px;box-shadow:var(--shadow);}
+.eyebrow{font-family:var(--mono);font-size:var(--fs-sm);font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+.goal{margin-top:10px;padding:10px 14px;background:var(--accent-light);border-radius:var(--radius);
+  color:var(--text-2);font-size:var(--fs-base);}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:18px 22px;margin-bottom:16px;box-shadow:var(--shadow);}
+.ex{border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin:16px 0;
+  background:var(--surface);box-shadow:var(--shadow);}   /* Rahmen um eine Aufgabe */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media (max-width:640px){.two-col{grid-template-columns:1fr;}}
+.badge{display:inline-block;background:var(--accent-light);color:var(--accent-hover);
+  border:1px solid var(--accent-muted);border-radius:var(--radius-full);
+  font-size:var(--fs-sm);font-weight:700;padding:1px 10px;margin-left:6px;}
+.connector-text{margin:16px 0;padding-left:14px;border-left:3px solid var(--accent-muted);
+  color:var(--text-2);font-style:italic;}
+
+/* ── Fachnotation ── */
+.math{font-family:var(--mono);background:var(--surface-2);border:1px solid var(--border-light);
+  padding:1px 6px;border-radius:4px;font-size:.95em;color:#1e293b;white-space:nowrap;}
+.formula{background:var(--accent-light);border:2px solid var(--accent-muted);border-radius:var(--radius);
+  padding:14px 20px;margin:12px 0;font-family:var(--mono);font-size:var(--fs-lg);
+  font-weight:700;text-align:center;color:var(--accent-hover);}
+.formula i,.math i{font-style:italic;}      /* Formelzeichen kursiv */
+.unit{font-style:normal;font-family:var(--font);}  /* Einheiten aufrecht */
+
+/* ── Callouts (Inhalt IMMER in EIN <span> wickeln!) ── */
+.callout{display:flex;gap:10px;align-items:flex-start;padding:12px 15px;margin:12px 0;
+  border-radius:var(--radius);border-left:4px solid var(--accent);background:var(--accent-light);
+  color:var(--text-2);font-size:var(--fs-base);}
+.callout-warn{border-left-color:var(--warn);background:var(--warn-bg);}
+.callout-info{border-left-color:var(--info);background:var(--info-bg);}
+.callout-success{border-left-color:var(--ok);background:var(--ok-bg);color:#166534;}
+
+/* ── Tooltip für Fachbegriffe ── */
+.tt{border-bottom:1.5px dotted var(--accent-muted);cursor:help;position:relative;}
+.tt:hover::after,.tt:focus::after{content:attr(data-tip);position:absolute;left:0;top:130%;z-index:20;
+  width:max-content;max-width:280px;background:var(--color-text);color:#fff;font-size:var(--fs-sm);
+  font-weight:400;line-height:1.45;padding:8px 11px;border-radius:8px;box-shadow:var(--shadow-md);}
+
+/* ── Phasen-Navigation ── */
+.phase-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.pnav{display:flex;flex-direction:column;gap:2px;align-items:flex-start;background:var(--surface);
+  border:1.5px solid var(--border);border-radius:var(--radius);padding:8px 14px;cursor:pointer;
+  font-family:var(--font);font-size:var(--fs-base);font-weight:600;color:var(--text-2);}
+.pnav:hover{border-color:var(--accent-muted);}
+.pnav.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.pnum{font-size:var(--fs-sm);font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.06em;}
+.phase{display:none;} .phase.on{display:block;}
+
+/* ── Additives Aufdecken je Phase ── */
+.subphase{display:none;} .subphase.on{display:block;}
+.substep-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 14px;}
+.substep-label{font-size:var(--fs-sm);color:var(--text-3);font-weight:600;}
+.substep-chip{padding:5px 11px;border-radius:var(--radius-full);border:2px solid var(--border);
+  background:var(--surface);font-size:var(--fs-sm);font-weight:600;color:var(--text-2);cursor:pointer;}
+.substep-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.substep-chip.done{border-color:var(--accent);color:var(--accent);}
+.substep-chip.locked{opacity:.5;}
+.substep-all{margin-left:auto;border:1.5px dashed var(--border);background:transparent;
+  border-radius:var(--radius-full);padding:5px 11px;font-size:var(--fs-sm);color:var(--text-3);cursor:pointer;}
+.subphase-next{text-align:center;margin:18px 0 2px;}
+
+/* ── Zweistufiges Quiz ── */
+.quiz-item{border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;
+  margin:12px 0;background:var(--surface-warm,var(--surface));}
+.quiz-q{font-weight:600;margin-bottom:10px;}
+.quiz-opts{display:flex;flex-direction:column;gap:7px;}
+.quiz-btn{text-align:left;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;
+  padding:9px 13px;font-family:var(--font);font-size:var(--fs-base);color:var(--text);cursor:pointer;}
+.quiz-btn:hover:not(:disabled){border-color:var(--accent-muted);background:var(--accent-light);}
+.quiz-btn:disabled{cursor:default;}
+.quiz-btn.correct{border-color:var(--ok);background:var(--ok-bg);color:#166534;font-weight:600;}
+.quiz-btn.wrong{border-color:var(--err);background:var(--err-bg);color:#991b1b;}
+.quiz-btn.tryagain{border-color:var(--warn);background:var(--warn-bg);}
+.quiz-fb{margin-top:10px;font-size:var(--fs-base);min-height:1.1em;padding:0 2px;}
+.quiz-fb.ok{color:#166534;} .quiz-fb.ng{color:#991b1b;} .quiz-fb.hint{color:#9a3412;}
+
+/* ── Eingabefelder für geführte Rechnungen ── */
+.inp{font-family:var(--mono);font-size:var(--fs-base);border:1.5px solid var(--border);
+  border-radius:6px;padding:5px 9px;width:9ch;background:var(--surface);}
+.inp.ok{border-color:var(--ok);background:var(--ok-bg);}
+.inp.err{border-color:var(--err);background:var(--err-bg);}
+.sol{display:none;margin-top:10px;padding:12px 15px;background:var(--surface-2);
+  border-left:4px solid var(--accent-muted);border-radius:0 var(--radius) var(--radius) 0;}
+
+/* ── Vorhersage-Kasten (Physik: erst raten, dann messen) ── */
+.poe-box{border:2px dashed var(--accent-muted);border-radius:var(--radius);
+  padding:14px 16px;margin:12px 0;background:var(--accent-light);}
+.poe-label{font-size:var(--fs-sm);font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--accent);margin-bottom:8px;}
+.poe-box textarea{width:100%;font-family:var(--font);font-size:var(--fs-base);padding:8px 10px;
+  border:1.5px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--surface);}
+.poe-locked{background:var(--surface);border:1.5px solid var(--border);border-radius:8px;
+  padding:9px 12px;font-size:var(--fs-base);color:var(--text-2);}
+
+/* ── Akkordeon „Das hast du gelernt" ── */
+.acc{border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:14px 0;}
+.acc-item{border-bottom:1px solid var(--border);} .acc-item:last-child{border-bottom:none;}
+.acc-head{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;
+  background:var(--surface);border:none;cursor:pointer;font:600 var(--fs-base) var(--font);
+  color:var(--text);text-align:left;}
+.acc-head:hover{background:var(--surface-2);}
+.acc-icon{transition:transform .25s ease;color:var(--text-3);}
+.acc-head.open .acc-icon{transform:rotate(180deg);}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;background:var(--surface-2);}
+.acc-head.open + .acc-body{grid-template-rows:1fr;}
+.acc-body-inner{overflow:hidden;padding:0 16px;font-size:var(--fs-base);color:var(--text-2);
+  line-height:1.7;transition:padding .28s ease;}
+.acc-head.open + .acc-body .acc-body-inner{padding:12px 16px;}
+
+/* ── Lehrermodus-Leiste: fester Look, unabhängig vom Stunden-Akzent,
+   damit sie auf jeder Seite exakt gleich aussieht ── */
+.teachbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  background:var(--color-bg-warm);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:9px 16px;margin-bottom:16px;font-size:var(--fs-sm);}
+.teachbar.active{background:var(--ok-bg);border-color:var(--ok-b);}
+.teachbar-label{font-weight:700;color:var(--text);}
+.teachbar-pw{font-family:var(--font);font-size:var(--fs-sm);border:1.5px solid var(--border);
+  border-radius:6px;padding:5px 9px;width:12ch;background:var(--surface);}
+.teachbar-pw:focus{outline:none;border-color:#33475B;box-shadow:0 0 0 3px rgba(51,71,91,.18);}
+.teachbar-pw.err{border-color:var(--err);background:var(--err-bg);}
+.teachbar-on{font-family:var(--font);font-size:var(--fs-sm);font-weight:700;background:#33475B;
+  color:#fff;border:1.5px solid #33475B;border-radius:8px;padding:6px 14px;cursor:pointer;}
+.teachbar-on:hover{background:#283A4B;}
+.teachbar-off{font-family:var(--font);font-size:var(--fs-sm);font-weight:600;background:transparent;
+  color:#33475B;border:1.5px solid var(--border);border-radius:8px;padding:6px 14px;cursor:pointer;}
+.teachbar-off:hover{background:var(--surface-2);}
+.teachbar-status{font-weight:700;margin-left:auto;}
+.teachbar-status.on{color:#166534;} .teachbar-status.off{color:var(--text-3);}
+
+/* ── Gestufte Hilfe: Tipps erscheinen zeitverzögert nach dem Anfordern ── */
+.hilfe-box{margin:12px 0;}
+.hilfe-box .hilfe-stufe{margin-top:8px;}
+.hilfe-status{display:block;margin-top:6px;}
+
+/* ── Brüche: Zähler über Nenner (Markup über frac()/fracify() oder scripts/brueche.py) ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;
+  line-height:1.2;margin:0 .15em;text-align:center;white-space:nowrap;}
+.frac>.fn{border-bottom:1.5px solid currentColor;padding:0 .25em .08em;}
+.frac>.fd{padding:.08em .25em 0;}
+.formula .frac{margin:0 .25em;}
+
+/* ── Hilfestellungen je Aufgabe: Button → Feld klappt auf → Tipp 1/2/3 nach 2/4/6 Min.,
+   Musterlösung nach 10 Min.; freigeschaltete Einträge öffnen sich erst auf Klick ── */
+.hs{margin:14px 0 4px;}
+.hs-btn.open{background:var(--surface-2);}
+.hs-panel{margin-top:8px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 16px 14px;}
+.hs-title{font-size:var(--fs-sm);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);}
+.hs-item{background:var(--surface);border:1.5px solid var(--border);border-radius:8px;margin-top:8px;overflow:hidden;}
+.hs-head{width:100%;display:flex;align-items:baseline;gap:8px;background:transparent;border:none;padding:9px 14px;
+  font-family:var(--font);font-size:var(--fs-base);font-weight:700;color:var(--text);cursor:pointer;text-align:left;}
+.hs-head:hover:not(:disabled){background:var(--accent-light);}
+.hs-head:disabled{cursor:default;color:var(--text-3);}
+.hs-time{font-weight:400;font-size:var(--fs-sm);color:var(--text-3);}
+.hs-icon{margin-left:auto;color:var(--text-3);transition:transform .2s ease;}
+.hs-head.open .hs-icon{transform:rotate(180deg);}
+.hs-body{padding:10px 14px 12px;color:var(--text-2);border-top:1px solid var(--border-light);}
+.hs-body p{margin-bottom:6px;}
+.hs-muster .hs-name{color:var(--accent-hover);}
+.hs-head:disabled .hs-name{color:var(--text-3);}
+.hs > [data-tipp],.hs > [data-muster]{display:none;}   /* Autorenform bis zum Aufbau verbergen */
+
+/* ── Heftereintrag ── */
+.hefter-box{border:2px dashed var(--accent-muted);border-radius:var(--radius);
+  padding:14px 16px;background:var(--accent-light);margin:12px 0;}
+.hefter-label{font-size:var(--fs-sm);font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--accent);margin-bottom:10px;}
+.hefter-btn{margin-top:10px;}
+.hefter-fb{font-size:var(--fs-sm);color:var(--text-3);margin-left:8px;}
+
+/* ── Druck: alles aufdecken, Bedienelemente ausblenden ── */
+@media print{
+  body{background:#fff;padding:0;}
+  .phase{display:block !important;} .subphase{display:block !important;}
+  .phase-nav,.substep-nav,.subphase-next,.hefter-btn,.copy-btn,.btn{display:none !important;}
+  .sol{display:block !important;}
+  .teachbar,.hilfe-request,.hilfe-status{display:none !important;}
+  .lehrer-only{display:block !important;}
+  .hs-panel,.hs-body{display:block !important;} .hs-time,.hs-icon{display:none !important;}
+  .card,.pagehead{box-shadow:none;break-inside:avoid;}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+
+.btn{font-family:var(--font);font-size:var(--fs-base);font-weight:600;border-radius:8px;padding:8px 16px;cursor:pointer;border:1.5px solid var(--accent);}
+.btn-primary{background:var(--accent);color:#fff;} .btn-primary:hover{background:var(--accent-hover);}
+.btn-ghost{background:transparent;color:var(--accent-hover);border-color:var(--border);} .btn-ghost:hover{background:var(--surface-2);}
+.btn-sm{font-size:var(--fs-sm);padding:5px 11px;}
+.grp-fb{margin-top:10px;font-size:var(--fs-sm);min-height:1.1em;font-weight:600;}
+.grp-fb.ok{color:#166534;} .grp-fb.err{color:var(--err);}
+
+/* Lückentext / Wörter ziehen */
+.dtw-pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--surface-2);border:1.5px dashed var(--accent-muted);border-radius:var(--radius);margin:10px 0;}
+.dtw-word{padding:6px 13px;background:var(--surface);border:1.5px solid var(--border);border-radius:20px;font-weight:600;cursor:grab;user-select:none;touch-action:none;transition:opacity .2s ease;}
+.dtw-word.sel{border-color:var(--accent);background:var(--accent-light);box-shadow:0 0 0 3px rgba(62,99,200,.2);}
+.dtw-word.used{opacity:.3;pointer-events:none;}
+.dtw-text{font-size:var(--fs-base);line-height:2.1;}
+.dtw-gap{display:inline-block;min-width:78px;text-align:center;border-bottom:2px solid var(--accent-muted);padding:2px 8px;margin:0 2px;cursor:pointer;color:var(--accent-hover);font-weight:600;border-radius:6px 6px 0 0;transition:background .15s ease,box-shadow .15s ease;}
+.dtw-gap.dragover{background:var(--accent-light);box-shadow:0 0 0 2px var(--accent);}
+.dtw-gap.filled{background:var(--accent-light);border-radius:6px 6px 0 0;}
+.dtw-gap.gap-ok{background:var(--ok-bg);border-color:var(--ok);color:#166534;}
+.dtw-gap.gap-err{background:var(--err-bg);border-color:var(--err);color:#991b1b;}
+
+/* Zuordnung Begriff ↔ Definition */
+.m-pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--surface-2);border:1.5px dashed var(--accent-muted);border-radius:var(--radius);margin:10px 0;}
+.m-chip{padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;font-weight:700;cursor:grab;user-select:none;touch-action:none;transition:opacity .2s ease;}
+.m-chip.sel{border-color:var(--accent);background:var(--accent-light);box-shadow:0 0 0 3px rgba(62,99,200,.2);}
+.m-chip.used{opacity:.3;pointer-events:none;}
+.drag-src{opacity:.3;}
+.drag-ghost{position:fixed;z-index:1000;pointer-events:none;margin:0;cursor:grabbing;box-shadow:var(--shadow-md);border-color:var(--accent) !important;background:var(--accent-light) !important;}
+.m-zone{display:flex;align-items:center;gap:12px;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer;background:var(--surface);transition:background .15s ease,border-color .15s ease;}
+.m-zone.dragover{border-color:var(--accent);background:var(--accent-light);}
+.m-drop{min-width:110px;min-height:34px;border:2px dashed var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-3);flex-shrink:0;}
+.m-zone.filled .m-drop{border-style:solid;color:var(--accent-hover);}
+.m-def{font-size:var(--fs-sm);color:var(--text-2);}
+.m-zone.z-ok{border-color:var(--ok-b);background:var(--ok-bg);} .m-zone.z-err{border-color:var(--err-b);background:var(--err-bg);}
+
+/* Reihenfolge sortieren */
+.sort-list{display:flex;flex-direction:column;gap:6px;margin:10px 0;}
+.sort-item{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:8px 12px;font-family:var(--font-mono);font-weight:600;cursor:grab;user-select:none;touch-action:none;}
+.sort-item::before{content:'⠿';color:var(--text-3);margin-right:2px;}
+.sort-item > span:first-child{flex:1;}
+.sort-item.s-ok{border-color:var(--ok-b);background:var(--ok-bg);}
+.sort-item.dragging{z-index:5;cursor:grabbing;border-color:var(--accent);background:var(--accent-light);box-shadow:var(--shadow-md);}
+.sort-btns{cursor:auto;}
+.sort-btns button{border:1px solid var(--border);background:var(--surface-2);border-radius:6px;width:30px;height:28px;cursor:pointer;font-size:var(--fs-base);}
+
+/* Wörter markieren */
+.mark-text{font-size:var(--fs-lg);line-height:2;}
+.mw{cursor:pointer;padding:1px 6px;border-radius:5px;border:1.5px solid transparent;font-family:var(--font-mono);}
+.mw:hover{background:var(--surface-2);}
+.mw.sel{background:var(--accent-light);border-color:var(--accent-muted);}
+.mw.m-ok{background:var(--ok-bg);border-color:var(--ok);}
+.mw.m-err{background:var(--err-bg);border-color:var(--err);text-decoration:line-through;}
+.mw.m-miss{border-color:var(--warn);border-style:dashed;}
+
+/* Memory */
+.mem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:76px;gap:8px;margin:10px 0;max-width:640px;}
+.memcard{position:relative;width:100%;height:100%;min-width:0;padding:4px 6px;overflow:hidden;border:1.5px solid var(--border);border-radius:8px;background:var(--surface-2);cursor:pointer;
+  font-family:var(--font);font-size:var(--fs-base);font-weight:600;line-height:1.2;text-align:center;overflow-wrap:break-word;hyphens:auto;
+  display:flex;align-items:center;justify-content:center;transition:background .2s ease,border-color .2s ease;}
+.memcard .val{visibility:hidden;color:var(--accent-hover);}
+.memcard.open .val,.memcard.done .val{visibility:visible;}
+.memcard .cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:var(--fs-h2);}
+.memcard.open .cover,.memcard.done .cover{display:none;}
+.memcard.done{background:var(--ok-bg);border-color:var(--ok-b);}
+
+/* Flashcards */
+.fc-card{width:220px;height:130px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--surface-2);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:2rem;color:var(--accent-hover);cursor:pointer;box-shadow:var(--shadow);margin:10px 0;}
+.fc-controls{display:flex;align-items:center;gap:10px;}
+
+/* Kreuzworträtsel */
+.cw-grid{display:grid;gap:2px;width:max-content;margin:10px 0;}
+.cw-cell{width:36px;height:36px;position:relative;}
+.cw-cell.block{background:var(--surface-2);border-radius:3px;}
+.cw-cell input{width:36px;height:36px;text-align:center;font-family:var(--font-mono);font-size:var(--fs-lg);text-transform:uppercase;
+  border:1.5px solid var(--border);border-radius:3px;background:var(--surface);padding:0;}
+.cw-cell input.c-ok{border-color:var(--ok);background:var(--ok-bg);}
+.cw-cell input.c-err{border-color:var(--err);background:var(--err-bg);}
+.cw-num{position:absolute;top:0;left:2px;font-size:.6rem;color:var(--text-3);font-family:var(--font);z-index:1;}
+.cw-clues{font-size:var(--fs-sm);color:var(--text-2);}
+
+/* Wortsuche */
+.ws-grid{display:grid;gap:2px;width:max-content;margin:10px 0;touch-action:none;user-select:none;}
+.ws-cell{width:30px;height:30px;border:1px solid var(--border);background:var(--surface);border-radius:3px;
+  font-family:var(--font-mono);font-weight:600;cursor:pointer;padding:0;}
+.ws-cell.ws-start{background:var(--accent-light);border-color:var(--accent);}
+.ws-cell.ws-found{background:var(--ok-bg);border-color:var(--ok-b);color:#166534;}
+.ws-cell.ws-sel{background:var(--accent);border-color:var(--accent);color:#fff;}
+.ws-cell.ws-miss{animation:ws-shake .4s ease;background:var(--err-bg);border-color:var(--err);}
+@keyframes ws-shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-3px);}75%{transform:translateX(3px);}}
+.ws-words{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+.ws-w{font-family:var(--font-mono);font-weight:700;padding:2px 10px;border:1px solid var(--border);border-radius:20px;}
+.ws-w.found{background:var(--ok-bg);border-color:var(--ok-b);color:#166534;text-decoration:line-through;}
+
+/* Kurze Rückmeldung beim Füllen (Lücke, Zone, gefundenes Wort) */
+.bs-pop{animation:bs-pop .35s ease;}
+@keyframes bs-pop{0%{transform:scale(1);}40%{transform:scale(1.12);}100%{transform:scale(1);}}
+
+
+/* Biologie-Ergänzungen */
+.fc-card{width:100%;max-width:560px;min-height:170px;height:auto;box-sizing:border-box;padding:18px 24px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--font-body);font-size:var(--fs-lg);line-height:1.45;margin:10px auto;overflow-wrap:anywhere;hyphens:auto;}
+.fc-face{display:block;width:100%;text-align:center;}
+.fc-controls{justify-content:center;}
+.tbl-wrap{overflow-x:auto;margin:10px 0;}
+table.lt{border-collapse:collapse;width:100%;font-size:var(--fs-base);}
+table.lt th,table.lt td{border:1px solid var(--border);padding:6px 9px;vertical-align:top;text-align:left;}
+table.lt th{background:var(--accent-light);color:var(--accent-hover);}
+table.lt td:first-child{font-weight:600;}
+.lfig{margin:10px 0;text-align:center;}
+.lfig img{max-width:100%;max-height:420px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;}
+.label-task .m-pool{position:sticky;top:0;z-index:2;background:var(--surface);padding:6px 0;}
+.ta{width:100%;box-sizing:border-box;font-family:var(--font-body);font-size:var(--fs-base);padding:8px;border:1.5px solid var(--border);border-radius:var(--radius);}
+.dtw-text table.lt .dtw-gap{display:inline-block;min-width:90px;}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;}
+.flow span.st{background:var(--accent-light);border:1.5px solid var(--accent);border-radius:var(--radius);padding:6px 10px;font-weight:600;}
+.flow span.ar{color:var(--accent);font-weight:700;}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="teachbar" id="teachbar" data-pw="Biologie11GK">
+    <span class="teachbar-label">Lehrermodus</span>
+    <input type="password" class="teachbar-pw" id="teachbar-pw" placeholder="Passwort" aria-label="Passwort für den Lehrermodus"
+           onkeydown="if(event.key==='Enter'){teachActivate();}">
+    <button class="teachbar-on" onclick="teachActivate()">Aktivieren</button>
+    <button class="teachbar-off" id="teachbar-off-btn" onclick="teachDeactivate()" hidden>Deaktivieren</button>
+    <span class="teachbar-status" id="teachbar-status">inaktiv</span>
+  </div>
+  <div class="lehrer-only" hidden>
+    <div class="callout callout-success">🧑‍🏫 <span><strong>Lehrermodus aktiv:</strong> Alle Hilfestellungen und Musterlösungen sind ohne Wartezeit freigeschaltet.</span></div>
+  </div>
+
+  <header class="pagehead">
+    <div class="eyebrow">Klasse 11GK · LB1</div>
+    <h1>Wassertransport: Von der Wurzel bis ins Blatt</h1>
+    <div class="goal">🎯 Die Lernenden erklären den Wassertransport in der Pflanze, indem sie Aufnahme, Ferntransport und Abgabe den beteiligten Geweben und Transportvorgängen zuordnen.</div>
+  </header>
+
+  <nav class="phase-nav" id="phase-nav"><button class="pnav active" id="pn0" onclick="showPhase(0)"><span class="pnum">Einstieg</span>Vermutungen</button><button class="pnav" id="pn1" onclick="showPhase(1)"><span class="pnum">Phase 1</span>Wurzel</button><button class="pnav" id="pn2" onclick="showPhase(2)"><span class="pnum">Phase 2</span>Ferntransport</button><button class="pnav" id="pn3" onclick="showPhase(3)"><span class="pnum">Phase 3</span>Spaltöffnungen &amp; Phloem</button><button class="pnav" id="pn4" onclick="showPhase(4)"><span class="pnum">Sicherung</span>Gesamtschau &amp; Abitur</button></nav><section class="phase on" id="ph0"><div class="card"><h2>Zurück zu Ihren Vermutungen</h2><p><strong>Ein Mammutbaum hebt Wasser über 100&nbsp;m hoch – ohne Pumpe.</strong> Vor dem Praktikum haben Sie Vermutungen notiert (Hefter 3.5). Jetzt prüfen Sie sie.</p><div class="substep-nav" id="ph0-stepper" data-phase="0" data-total="2"><span class="substep-label">Teile:</span><button class="substep-chip active" onclick="revealSub(0,1)">1 · Vermutungen</button><button class="substep-chip locked" onclick="revealSub(0,2)">2 · Kurzcheck</button><button class="substep-all" onclick="revealSub(0,2)">Alle Teile anzeigen</button></div><div class="subphase on" id="ph0-sub-1"><div class="flow"><span class="st">Boden</span><span class="ar">›</span><span class="st">Wurzelhaar</span><span class="ar">›</span><span class="st">Rinde</span><span class="ar">›</span><span class="st">Endodermis</span><span class="ar">›</span><span class="st">Xylem</span><span class="ar">›</span><span class="st">Blatt</span><span class="ar">›</span><span class="st">Luft</span></div><div class="poe-box" id="verm2"><div class="poe-label">🤔 Notieren Sie noch einmal kurz: Was treibt das Wasser Ihrer Meinung nach nach oben?</div><textarea id="verm2-in" rows="2" placeholder="Ihre Vermutung …"></textarea><button class="btn btn-primary btn-sm" onclick="lockPredict('verm2')">Vermutung festhalten</button><div class="poe-locked" id="verm2-out" hidden></div></div><p>Am Ende dieser Seite markieren Sie jede Vermutung mit ✓ (bestätigt), ✗ (widerlegt) oder ~ (teilweise).</p><div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(0,2)">Kurzcheck ↓</button></div></div><div class="subphase" id="ph0-sub-2"><div class="ex"><p><strong>Aufgabe 1</strong></p><div class="quiz-item"><div class="quiz-q">Welcher Vorgang aus Kapitel 1 erklärt, warum Wasser in eine Zelle mit konzentriertem Zellsaft einströmt?</div><div class="quiz-opts"><button class="quiz-btn" onclick="quizCheck('kbq1', this, 'c')">Osmose</button><button class="quiz-btn" onclick="quizCheck('kbq1', this, 'w')">Endocytose</button><button class="quiz-btn" onclick="quizCheck('kbq1', this, 'w')">aktiver Transport von Wassermolekülen</button></div><div class="quiz-fb" id="qfb-kbq1"></div><div class="hs" id="hs-kbq1"><div data-tipp>Welches Experiment hatten Sie mit Zwiebelzellen gemacht?</div><div data-tipp>Plasmolyse/Deplasmolyse: Wasser folgt dem Konzentrationsgefälle.</div><div data-tipp>Der Vorgang braucht eine selektiv permeable Membran.</div><div data-muster>Osmose.</div></div></div></div><div class="subphase-next"><button class="btn btn-primary" onclick="showPhase(1)">Zur Wurzel →</button></div></div></div></section><section class="phase" id="ph1"><div class="card"><h2>Die Wurzel: Wasser- und Mineralstoffaufnahme</h2><p>Die Wasseraufnahme findet nur in einer schmalen Zone der Wurzel statt – und an einer Stelle muss jedes Wassermolekül durch eine Zellmembran.</p><div class="substep-nav" id="ph1-stepper" data-phase="1" data-total="3"><span class="substep-label">Teile:</span><button class="substep-chip active" onclick="revealSub(1,1)">1 · Zonen</button><button class="substep-chip locked" onclick="revealSub(1,2)">2 · Wege des Wassers</button><button class="substep-chip locked" onclick="revealSub(1,3)">3 · Mineralstoffe</button><button class="substep-all" onclick="revealSub(1,3)">Alle Teile anzeigen</button></div><div class="subphase on" id="ph1-sub-1"><div class="tbl-wrap"><table class="lt"><tr><th>Zone (von der Spitze aus)</th><th>Bau</th><th>Funktion</th></tr><tr><td>Wurzelhaube</td><td>Zellen schützen die Spitze</td><td>Schutz beim Vordringen</td></tr><tr><td>Bildungsgewebe (Meristem)</td><td>teilungsfähige Zellen</td><td>Zellteilung</td></tr><tr><td>Streckungszone</td><td>Zellen strecken sich</td><td>Längenwachstum</td></tr><tr><td>Wurzelhaarzone</td><td>Rhizodermis bildet Wurzelhaare (nur wenige Tage alt)</td><td>Aufnahme von Wasser und Mineralstoffen</td></tr><tr><td>ältere Zone</td><td>keine Wurzelhaare, Kork in der Rinde</td><td>keine Wasseraufnahme; Verankerung</td></tr></table></div><div class="ex"><p><strong>Aufgabe 2: Sortieren Sie die Zonen von der Wurzelspitze aufwärts.</strong></p><div class="baustein" data-type="sort" id="kbs2"><div class="sort-list"><div class="sort-item" data-v="1"><span>Wurzelhaube</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="3"><span>Streckungszone</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="4"><span>Wurzelhaarzone</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="5"><span>ältere Zone ohne Wurzelhaare</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="2"><span>Bildungsgewebe (Meristem)</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div></div><button class="btn btn-primary btn-sm" onclick="sortCheck(this)">✓ Prüfen</button><div class="fb grp-fb"></div><div class="hs" id="hs-kbs2"><div data-tipp>Ganz vorn ist ein Schutz.</div><div data-tipp>Hinter der Haube teilen sich die Zellen, dann strecken sie sich.</div><div data-tipp>Erst danach bilden sich Wurzelhaare.</div><div data-muster>Haube → Meristem → Streckungszone → Wurzelhaarzone → ältere Zone.</div></div></div></div><p class="caption">Lehrbuch „Biosphäre“ (Kurslehrbuch), S. 28–29.</p><div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(1,2)">Zu den Wegen des Wassers ↓</button></div></div><div class="subphase" id="ph1-sub-2"><figure class="lfig"><img src="img/b30_aufnahme.jpg" alt="Wasseraufnahme durch die Wurzel"><figcaption class="caption">Lehrbuch „Biosphäre“ (Kurslehrbuch), S. 30, Abb. 30.2.</figcaption></figure><figure class="lfig"><img src="img/b30_wege.jpg" alt="Wege des Wassers durch die Endodermis"><figcaption class="caption">Lehrbuch „Biosphäre“ (Kurslehrbuch), S. 30, Abb. 30.3.</figcaption></figure><div class="ex"><p><strong>Aufgabe 3: Ergänzen Sie den Text zu den Wegen des Wassers.</strong></p><div class="baustein" data-type="dtw" id="kbd3"><div class="dtw-pool"><span class="dtw-word" data-w="wasserundurchlässig" onclick="dtwSelect(this)">wasserundurchlässig</span><span class="dtw-word" data-w="Kontrollstelle" onclick="dtwSelect(this)">Kontrollstelle</span><span class="dtw-word" data-w="Protoplasten" onclick="dtwSelect(this)">Protoplasten</span><span class="dtw-word" data-w="Zentralzylinder" onclick="dtwSelect(this)">Zentralzylinder</span><span class="dtw-word" data-w="Phloem" onclick="dtwSelect(this)">Phloem</span><span class="dtw-word" data-w="Caspary-Streifen" onclick="dtwSelect(this)">Caspary-Streifen</span><span class="dtw-word" data-w="aktiv" onclick="dtwSelect(this)">aktiv</span><span class="dtw-word" data-w="Zellwände" onclick="dtwSelect(this)">Zellwände</span><span class="dtw-word" data-w="osmotisch" onclick="dtwSelect(this)">osmotisch</span></div><div class="dtw-text"><p>Bodenwasser dringt im Konzentrationsgefälle <span class="dtw-gap" data-answer="osmotisch" onclick="dtwPlace(this)">______</span> in die Wurzelhaare ein. Weg 1 führt durch die <span class="dtw-gap" data-answer="Zellwände" onclick="dtwPlace(this)">______</span> bis zur Endodermis. Dort stoppt der <span class="dtw-gap" data-answer="Caspary-Streifen" onclick="dtwPlace(this)">______</span> diesen Weg, weil er <span class="dtw-gap" data-answer="wasserundurchlässig" onclick="dtwPlace(this)">______</span> ist. Weg 2 führt von Zelle zu Zelle durch die <span class="dtw-gap" data-answer="Protoplasten" onclick="dtwPlace(this)">______</span>. Ab der Endodermis gelangt Wasser nur durch die Membranen der Zellen in den <span class="dtw-gap" data-answer="Zentralzylinder" onclick="dtwPlace(this)">______</span> – die Endodermis ist eine <span class="dtw-gap" data-answer="Kontrollstelle" onclick="dtwPlace(this)">______</span>.</p></div><button class="btn btn-primary btn-sm" onclick="dtwCheck(this)">✓ Prüfen</button> <button class="btn btn-ghost btn-sm" onclick="dtwReset(this)">↺ Zurücksetzen</button><div class="fb grp-fb"></div><div class="hs" id="hs-kbd3"><div data-tipp>Wie heißen die beiden Wege?</div><div data-tipp>Weg 1 außen herum durch die Wände, Weg 2 durch das Zellinnere.</div><div data-tipp>Der korkartige Streifen in der Endodermis hat einen Namen.</div><div data-muster>osmotisch · Zellwände · Caspary-Streifen · wasserundurchlässig · Protoplasten · Zentralzylinder · Kontrollstelle.</div></div></div></div><div class="callout">🔤 <span>Fachbegriffe ergänzt: Weg durch die Zellwände = <strong>apoplastisch</strong>, Weg durch die Protoplasten = <strong>symplastisch</strong>.</span></div><div class="hefter-box"><div class="hefter-label">📓 Heftereintrag — Wege des Wassers in der Wurzel</div><p>Bodenwasser → Wurzelhaar (Osmose) → Rinde: durch die Zellwände (apoplastisch) oder durch die Protoplasten (symplastisch) → Endodermis: Caspary-Streifen sperrt die Zellwände, Wasser muss durch die Protoplasten (Kontrolle) → Xylem des Zentralzylinders.</p></div><div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(1,3)">Zu den Mineralstoffen ↓</button></div></div><div class="subphase" id="ph1-sub-3"><p>Mineralstoffe liegen im Boden zu ca. 98&nbsp;% schwerlöslich vor, nur ca. 0,2&nbsp;% sind gelöst, der Rest ist an Bodenteilchen gebunden. Die Wurzel nimmt Ionen im <strong>Austausch</strong> auf: Kationen gegen Protonen (H⁺), Anionen gegen Hydrogencarbonat (HCO₃⁻). Das geschieht <strong>aktiv unter ATP-Verbrauch</strong> und <strong>selektiv</strong> (vor allem K⁺ und Phosphat). Die Endodermis gibt die Ionen aktiv in die Gefäße ab.</p><div class="ex"><p><strong>Aufgabe 4</strong></p><div class="quiz-item"><div class="quiz-q">Warum nehmen Wurzeln Mineralstoffe <strong>aktiv</strong> auf?</div><div class="quiz-opts"><button class="quiz-btn" onclick="quizCheck('kbq4', this, 'c')">Damit sie gezielt bestimmte Ionen auswählen und auch gegen das Konzentrationsgefälle aufnehmen können.</button><button class="quiz-btn" onclick="quizCheck('kbq4', this, 'w')">Weil Ionen nicht durch Membranen gelangen können.</button><button class="quiz-btn" onclick="quizCheck('kbq4', this, 'w')">Weil Wasser nur zusammen mit ATP transportiert wird.</button></div><div class="quiz-fb" id="qfb-kbq4"></div><div class="hs" id="hs-kbq4"><div data-tipp>Erinnern Sie sich an Kapitel 1: passiv vs. aktiv.</div><div data-tipp>Aktiv = Energie, gegen das Gefälle, mit Carrier.</div><div data-tipp>Die Pflanze wählt bestimmte Ionen aus.</div><div data-muster>Die Wurzel kann so selektiv (K⁺, Phosphat) und gegen das Konzentrationsgefälle aufnehmen.</div></div></div></div><div class="ex"><p><strong>Aufgabe 5</strong></p><div class="quiz-item"><div class="quiz-q">Warum sterben Wurzeln bei Staunässe ab?</div><div class="quiz-opts"><button class="quiz-btn" onclick="quizCheck('kbq5', this, 'c')">Ihnen fehlt Sauerstoff für die Zellatmung.</button><button class="quiz-btn" onclick="quizCheck('kbq5', this, 'w')">Sie platzen durch zu viel Wasser.</button><button class="quiz-btn" onclick="quizCheck('kbq5', this, 'w')">Das Wasser löst die Zellwände auf.</button></div><div class="quiz-fb" id="qfb-kbq5"></div></div></div><p class="caption">Lehrbuch „Biosphäre“ (Kurslehrbuch), S. 30.</p><div class="subphase-next"><button class="btn btn-primary" onclick="showPhase(2)">Zum Ferntransport →</button></div></div></div></section><section class="phase" id="ph2"><div class="card"><h2>Ferntransport: Xylem, Phloem und die Kräfte</h2><p>Wurzeldruck hebt Wasser etwa 10&nbsp;m hoch, Kapillarkräfte nicht einmal einen Meter. Wie schafft es der Mammutbaum dann über 100&nbsp;m?</p><div class="substep-nav" id="ph2-stepper" data-phase="2" data-total="3"><span class="substep-label">Teile:</span><button class="substep-chip active" onclick="revealSub(2,1)">1 · Xylem und Phloem</button><button class="substep-chip locked" onclick="revealSub(2,2)">2 · Kräfte</button><button class="substep-chip locked" onclick="revealSub(2,3)">3 · Wasserpotenzial</button><button class="substep-all" onclick="revealSub(2,3)">Alle Teile anzeigen</button></div><div class="subphase on" id="ph2-sub-1"><figure class="lfig"><img src="img/b31_leitbuendel.jpg" alt="Leitbündel einer zweikeimblättrigen Pflanze, Schema"><figcaption class="caption">Lehrbuch „Biosphäre“ (Kurslehrbuch), S. 31, Abb. 31.1.</figcaption></figure><div class="ex"><p><strong>Aufgabe 6: Tabelle üben – Tracheiden, Tracheen oder Siebröhren?</strong></p><div class="baustein" data-type="match" id="kbm6"><div class="m-pool"><span class="m-chip" data-id="c2" onclick="matchSelect(this)">Siebröhren</span><span class="m-chip" data-id="c3" onclick="matchSelect(this)">Geleitzellen</span><span class="m-chip" data-id="c1" onclick="matchSelect(this)">Tracheen</span><span class="m-chip" data-id="c0" onclick="matchSelect(this)">Tracheiden</span></div><div class="m-zone" data-correct="c0" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">zugespitzte Einzelzellen, verholzt, mit Tüpfeln</span></div><div class="m-zone" data-correct="c1" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">Querwände aufgelöst → durchgehende Röhren, oft mehrere Meter lang</span></div><div class="m-zone" data-correct="c2" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">lebend, ohne Zellkern, Siebplatten</span></div><div class="m-zone" data-correct="c3" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">mit Zellkern, steuern den Stoffwechsel der Siebröhren</span></div><button class="btn btn-primary btn-sm" onclick="matchCheck(this)">✓ Prüfen</button> <button class="btn btn-ghost btn-sm" onclick="matchReset(this)">↺ Zurücksetzen</button><div class="fb grp-fb"></div><div class="hs" id="hs-kbm6"><div data-tipp>Zwei Begriffe gehören zum Xylem, zwei zum Phloem.</div><div data-tipp>Tracheiden sind Einzelzellen, Tracheen sind Röhren.</div><div data-tipp>Siebröhren haben keinen Kern – die Nachbarzelle übernimmt das.</div><div data-muster>Tracheiden: Einzelzellen mit Tüpfeln · Tracheen: Röhren · Siebröhren: lebend ohne Kern · Geleitzellen: mit Kern.</div></div></div></div><figure class="lfig"><img src="img/b31_ringelung.jpg" alt="Ringelungsversuch"><figcaption class="caption">Lehrbuch „Biosphäre“ (Kurslehrbuch), S. 31, Abb. 31.2.</figcaption></figure><div class="poe-box" id="ring"><div class="poe-label">🤔 Bei einem Baum wird ringförmig die Rinde mit dem Bast (Phloem) entfernt. Was passiert mit den Blättern, was mit der Wurzel?</div><textarea id="ring-in" rows="2" placeholder="Ihre Vermutung …"></textarea><button class="btn btn-primary btn-sm" onclick="lockPredict('ring')">Vermutung festhalten</button><div class="poe-locked" id="ring-out" hidden></div></div><div class="lehrer-only" hidden><div class="callout callout-success">✅ <span>Lösung: Blätter welken nicht (Wasser im Holz) · Wurzel bekommt keine Assimilate → sie stirbt, später der Baum.</span></div></div><div class="ex"><p><strong>Aufgabe 7: Erklären Sie das Ergebnis des Ringelungsversuchs.</strong></p><p>Blätter welken nicht, aber nach einiger Zeit stirbt der Baum. Erklären Sie.</p><textarea class="ta" rows="4" placeholder="Ihre Antwort …" aria-label="Antwortfeld"></textarea><div class="hs" id="hs-kbt7"><div data-tipp>Welches Gewebe wurde entfernt, welches blieb?</div><div data-tipp>Bast = Phloem, Holz = Xylem.</div><div data-tipp>Was bekommt die Wurzel normalerweise über das Phloem?</div><div data-muster>Das Xylem im Holz ist unverletzt → Wasser erreicht weiter die Blätter, sie welken nicht. Das Phloem im Bast ist durchtrennt → die Wurzel erhält keine Assimilate mehr, sie stirbt ab, später der ganze Baum.</div></div></div><div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(2,2)">Zu den Kräften ↓</button></div></div><div class="subphase" id="ph2-sub-2"><figure class="lfig"><img src="img/b36_wassertransport.jpg" alt="Transportmechanismen und Wasserpotenziale"><figcaption class="caption">Lehrbuch „Biosphäre“ (Kurslehrbuch), S. 36, Abb. 36.2.</figcaption></figure><div class="tbl-wrap"><table class="lt"><tr><th>Kraft</th><th>Wie entsteht sie?</th><th>Reichweite</th></tr><tr><td>Wurzeldruck</td><td>Endodermis pumpt Ionen aktiv ins Xylem → Wasser folgt osmotisch</td><td>ca. 10 m</td></tr><tr><td>Kapillarkräfte</td><td>Kohäsion + Adhäsion in den engen Gefäßen</td><td>ca. 0,8 m</td></tr><tr><td>Transpirationssog + Kohäsion</td><td>Blätter geben Wasser ab → Sog wirkt über die Wassersäule bis in die Wurzel</td><td>> 120 m</td></tr></table></div><p><span class="tt" data-tip="Anziehung der Wassermoleküle untereinander (Dipol)">Kohäsion</span>: Wassermoleküle halten zusammen. <span class="tt" data-tip="Anziehung zwischen Wassermolekülen und Gefäßwand">Adhäsion</span>: Wasser haftet an der Gefäßwand.</p><div class="ex"><p><strong>Aufgabe 8: Tabelle üben – ordnen Sie Kraft und Reichweite zu.</strong></p><div class="baustein" data-type="match" id="kbm8"><div class="m-pool"><span class="m-chip" data-id="c1" onclick="matchSelect(this)">Kapillarkräfte</span><span class="m-chip" data-id="c0" onclick="matchSelect(this)">Wurzeldruck</span><span class="m-chip" data-id="c2" onclick="matchSelect(this)">Transpirationssog</span></div><div class="m-zone" data-correct="c0" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">ca. 10 m – aktiver Ionentransport, Wasser folgt osmotisch</span></div><div class="m-zone" data-correct="c1" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">ca. 0,8 m – Kohäsion und Adhäsion in engen Röhren</span></div><div class="m-zone" data-correct="c2" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">über 120 m – Verdunstung am Blatt zieht die Wassersäule</span></div><button class="btn btn-primary btn-sm" onclick="matchCheck(this)">✓ Prüfen</button> <button class="btn btn-ghost btn-sm" onclick="matchReset(this)">↺ Zurücksetzen</button><div class="fb grp-fb"></div><div class="hs" id="hs-kbm8"><div data-tipp>Welche Kraft entsteht in der Wurzel, welche am Blatt?</div><div data-tipp>Nur eine Kraft reicht für hohe Bäume.</div><div data-tipp>Kapillarkräfte sind am schwächsten.</div><div data-muster>Wurzeldruck ca. 10 m · Kapillarkräfte ca. 0,8 m · Transpirationssog > 120 m.</div></div></div></div><div class="ex"><p><strong>Aufgabe 9</strong></p><div class="quiz-item"><div class="quiz-q">Warum reißt der Wasserfaden im Xylem trotz des starken Sogs nicht ab?</div><div class="quiz-opts"><button class="quiz-btn" onclick="quizCheck('kbq9', this, 'c')">Wegen der Kohäsion der Wassermoleküle.</button><button class="quiz-btn" onclick="quizCheck('kbq9', this, 'w')">Weil die Gefäße lebendes Plasma enthalten.</button><button class="quiz-btn" onclick="quizCheck('kbq9', this, 'w')">Weil der Wurzeldruck von unten nachschiebt.</button></div><div class="quiz-fb" id="qfb-kbq9"></div></div></div><div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(2,3)">Zum Wasserpotenzial ↓</button></div></div><div class="subphase" id="ph2-sub-3"><p>Das <strong><span class="tt" data-tip="gibt an, inwieweit Wasser von einem System in ein anderes gelangen kann; reines Wasser = 0, sonst negativ">Wasserpotenzial</span></strong> beschreibt, wohin Wasser fließt: immer vom <strong>höheren</strong> (weniger negativen) zum <strong>niedrigeren</strong> (negativeren) Wert.</p><div class="ex"><p><strong>Aufgabe 10: Sortieren Sie vom höchsten zum niedrigsten Wasserpotenzial.</strong></p><div class="baustein" data-type="sort" id="kbs10"><div class="sort-list"><div class="sort-item" data-v="1"><span>feuchter Boden (0 bar)</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="3"><span>Gefäße (−5 bis −15 bar)</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="4"><span>Blätter (−5 bis −25 bar)</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="6"><span>trockene Luft (−1000 bar)</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="5"><span>feuchte Luft (−100 bar)</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="2"><span>Wurzeln (−2 bis −4 bar)</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div></div><button class="btn btn-primary btn-sm" onclick="sortCheck(this)">✓ Prüfen</button><div class="fb grp-fb"></div><div class="hs" id="hs-kbs10"><div data-tipp>Wasser fließt vom Boden in die Luft.</div><div data-tipp>Je weiter oben, desto negativer.</div><div data-tipp>Trockene Luft hat den negativsten Wert.</div><div data-muster>Boden 0 → Wurzeln → Gefäße → Blätter → feuchte Luft → trockene Luft.</div></div></div></div><div class="ex"><p><strong>Aufgabe 11: Erläutern Sie die Wasserpotenziale eines feuchten und eines trockenen Bodens (Buch S. 36/1).</strong></p><p>Was bedeutet der Unterschied für die Wasseraufnahme?</p><textarea class="ta" rows="4" placeholder="Ihre Antwort …" aria-label="Antwortfeld"></textarea><div class="hs" id="hs-kbt11"><div data-tipp>Wo ist mehr „freies“ Wasser?</div><div data-tipp>Feuchter Boden ≈ 0, trockener Boden deutlich negativ.</div><div data-tipp>Die Wurzel muss negativer sein als der Boden, damit Wasser einströmt.</div><div data-muster>Feuchter Boden hat ein Wasserpotenzial nahe 0, trockener Boden ein stark negatives. Wasser fließt nur zur Wurzel, wenn deren Wasserpotenzial niedriger ist als das des Bodens. Bei sehr trockenem Boden kann die Wurzel kaum noch Wasser aufnehmen – die Pflanze welkt.</div></div></div><div class="hefter-box"><div class="hefter-label">📓 Heftereintrag — Ferntransport im Xylem</div><p>Wurzeldruck (≈ 10 m), Kapillarkräfte (≈ 0,8 m), <strong>Transpirationssog + Kohäsion</strong> (> 120 m, Hauptmotor). Wasser fließt vom höheren zum niedrigeren Wasserpotenzial: Boden → Wurzel → Gefäße → Blatt → Luft – ohne Energieaufwand der Pflanze.</p></div><div class="subphase-next"><button class="btn btn-primary" onclick="showPhase(3)">Zu den Spaltöffnungen →</button></div></div></div></section><section class="phase" id="ph3"><div class="card"><h2>Spaltöffnungen und Phloem</h2><p>Ein Blatt verliert ständig Wasser – und braucht trotzdem CO₂ von außen. Wie löst es diesen Konflikt?</p><div class="substep-nav" id="ph3-stepper" data-phase="3" data-total="3"><span class="substep-label">Teile:</span><button class="substep-chip active" onclick="revealSub(3,1)">1 · Spaltöffnung</button><button class="substep-chip locked" onclick="revealSub(3,2)">2 · Zielkonflikt</button><button class="substep-chip locked" onclick="revealSub(3,3)">3 · Druckstromtheorie</button><button class="substep-all" onclick="revealSub(3,3)">Alle Teile anzeigen</button></div><div class="subphase on" id="ph3-sub-1"><figure class="lfig"><img src="img/b33_spalt.jpg" alt="Spaltöffnung geschlossen und offen"><figcaption class="caption">Lehrbuch „Biosphäre“ (Kurslehrbuch), S. 33, Abb. 33.1 und 33.2.</figcaption></figure><p>Ein Spaltöffnungsapparat besteht aus zwei bohnenförmigen <strong>Schließzellen</strong> (mit Chloroplasten) und den angrenzenden <strong>Nebenzellen</strong>. Der Spalt führt in die <strong>Atemhöhle</strong>. Die Außen- und Innenwände der Schließzellen sind dick, die Wände zu den Nebenzellen dünn.</p><div class="ex"><p><strong>Aufgabe 12: Wie öffnet sich der Spalt? Sortieren Sie.</strong></p><div class="baustein" data-type="sort" id="kbs12"><div class="sort-list"><div class="sort-item" data-v="1"><span>Licht: Fotosynthese verbraucht CO₂ – die CO₂-Konzentration sinkt</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="3"><span>der osmotische Wert der Schließzellen steigt</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="4"><span>Wasser strömt aus den Nebenzellen ein, der Turgor steigt</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="5"><span>die dünnen Wände werden gedehnt, die Schließzellen krümmen sich – der Spalt öffnet sich</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div><div class="sort-item" data-v="2"><span>Ionenpumpen transportieren K⁺ unter ATP-Verbrauch in die Schließzellen; Cl⁻ folgt, Malat wird gebildet</span><span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div></div><button class="btn btn-primary btn-sm" onclick="sortCheck(this)">✓ Prüfen</button><div class="fb grp-fb"></div><div class="hs" id="hs-kbs12"><div data-tipp>Am Anfang steht das Licht.</div><div data-tipp>Erst Ionen, dann Wasser.</div><div data-tipp>Die Krümmung ist das Ergebnis des Turgors.</div><div data-muster>Licht/CO₂ ↓ → K⁺, Cl⁻, Malat → osmotischer Wert ↑ → Wasser ein, Turgor ↑ → Krümmung, Spalt offen.</div></div></div></div><div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(3,2)">Zum Zielkonflikt ↓</button></div></div><div class="subphase" id="ph3-sub-2"><div class="ex"><p><strong>Aufgabe 13</strong></p><div class="quiz-item"><div class="quiz-q">Mittags im Hochsommer bei über 30&nbsp;°C schließen sich die Spaltöffnungen. Welche Folge hat das?</div><div class="quiz-opts"><button class="quiz-btn" onclick="quizCheck('kbq13', this, 'c')">Weniger Wasserverlust, aber auch weniger CO₂ – die Fotosynthese sinkt.</button><button class="quiz-btn" onclick="quizCheck('kbq13', this, 'w')">Mehr Fotosynthese, weil die Pflanze Wasser spart.</button><button class="quiz-btn" onclick="quizCheck('kbq13', this, 'w')">Die Pflanze nimmt dann CO₂ über die Wurzel auf.</button></div><div class="quiz-fb" id="qfb-kbq13"></div><div class="hs" id="hs-kbq13"><div data-tipp>Welche zwei Stoffe passieren den Spalt?</div><div data-tipp>Wasserdampf hinaus, CO₂ hinein.</div><div data-tipp>Geschlossen bedeutet: beides gestoppt.</div><div data-muster>Wasserverlust sinkt, aber die CO₂-Aufnahme auch – die Fotosyntheseleistung sinkt stark.</div></div></div></div><div class="ex"><p><strong>Aufgabe 14 ★: Nehmen Sie Stellung (Buch S. 33/1).</strong></p><p>Eine veraltete Lehrmeinung besagt, dass die Chloroplasten der Schließzellen bei Licht Zucker bilden und sich der Spalt dadurch öffnet. Nehmen Sie begründet Stellung.</p><textarea class="ta" rows="4" placeholder="Ihre Antwort …" aria-label="Antwortfeld"></textarea><div class="hs" id="hs-kbt14"><div data-tipp>Was erhöht den osmotischen Wert laut Buch tatsächlich?</div><div data-tipp>Kaliumionen, Chlorid, Malat.</div><div data-tipp>Ist Zuckerbildung dafür nötig?</div><div data-muster>Die Aussage ist überholt: Nach heutigem Kenntnisstand steigt der osmotische Wert vor allem durch den aktiven Einstrom von K⁺ (mit Cl⁻) und die Bildung von Malat. Auslöser ist die sinkende CO₂-Konzentration im Blatt. Wasser strömt osmotisch nach, der Turgor steigt, der Spalt öffnet sich.</div></div></div><div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(3,3)">Zum Phloem ↓</button></div></div><div class="subphase" id="ph3-sub-3"><figure class="lfig"><img src="img/b32_druckstrom.jpg" alt="Phloemtransport nach der Druckstromtheorie"><figcaption class="caption">Lehrbuch „Biosphäre“ (Kurslehrbuch), S. 32, Abb. 32.2.</figcaption></figure><div class="ex"><p><strong>Aufgabe 15: Ergänzen Sie die Druckstromtheorie.</strong></p><div class="baustein" data-type="dtw" id="kbd15"><div class="dtw-pool"><span class="dtw-word" data-w="Entladung" onclick="dtwSelect(this)">Entladung</span><span class="dtw-word" data-w="sinkt" onclick="dtwSelect(this)">sinkt</span><span class="dtw-word" data-w="Beladung" onclick="dtwSelect(this)">Beladung</span><span class="dtw-word" data-w="steigt" onclick="dtwSelect(this)">steigt</span><span class="dtw-word" data-w="osmotisch" onclick="dtwSelect(this)">osmotisch</span><span class="dtw-word" data-w="Tracer-Methode" onclick="dtwSelect(this)">Tracer-Methode</span><span class="dtw-word" data-w="Transpiration" onclick="dtwSelect(this)">Transpiration</span><span class="dtw-word" data-w="aktiv" onclick="dtwSelect(this)">aktiv</span></div><div class="dtw-text"><p>Im Blatt wird Zucker <span class="dtw-gap" data-answer="aktiv" onclick="dtwPlace(this)">______</span> in die Geleitzellen und dann in die Siebröhren gebracht. Die Zuckerkonzentration <span class="dtw-gap" data-answer="steigt" onclick="dtwPlace(this)">______</span>, Wasser strömt <span class="dtw-gap" data-answer="osmotisch" onclick="dtwPlace(this)">______</span> ein, der Druck steigt. In der Wurzel wird der Zucker entladen, die Konzentration <span class="dtw-gap" data-answer="sinkt" onclick="dtwPlace(this)">______</span>, Wasser strömt aus. Der Siebröhrensaft strömt deshalb vom Ort der <span class="dtw-gap" data-answer="Beladung" onclick="dtwPlace(this)">______</span> zum Ort der <span class="dtw-gap" data-answer="Entladung" onclick="dtwPlace(this)">______</span>. Mit der <span class="dtw-gap" data-answer="Tracer-Methode" onclick="dtwPlace(this)">______</span> (¹⁴C) misst man 50–100&nbsp;cm pro Stunde.</p></div><button class="btn btn-primary btn-sm" onclick="dtwCheck(this)">✓ Prüfen</button> <button class="btn btn-ghost btn-sm" onclick="dtwReset(this)">↺ Zurücksetzen</button><div class="fb grp-fb"></div><div class="hs" id="hs-kbd15"><div data-tipp>Wo ist viel Zucker, wo wenig?</div><div data-tipp>Viel Zucker → Wasser strömt ein → hoher Druck.</div><div data-tipp>Der Saft fließt von hohem zu niedrigem Druck.</div><div data-muster>aktiv · steigt · osmotisch · sinkt · Beladung · Entladung · Tracer-Methode.</div></div></div></div><div class="hefter-box"><div class="hefter-label">📓 Heftereintrag — Spaltöffnungen und Phloem</div><p><strong>Spalt öffnet:</strong> CO₂ ↓ → K⁺ aktiv in Schließzellen (Cl⁻, Malat) → Wasser osmotisch ein → Turgor ↑ → Krümmung. <strong>Zielkonflikt:</strong> Wasser sparen ↔ CO₂-Aufnahme. <strong>Druckstrom:</strong> Beladung (aktiv, Druck ↑) → Entladung (Druck ↓).</p></div><div class="subphase-next"><button class="btn btn-primary" onclick="showPhase(4)">Zur Gesamtschau →</button></div></div></div></section><section class="phase" id="ph4"><div class="card"><h2>Gesamtschau und Abitur</h2><p>Jetzt können Sie die Leitfrage beantworten – und eine Abituraufgabe lösen.</p><div class="substep-nav" id="ph4-stepper" data-phase="4" data-total="3"><span class="substep-label">Teile:</span><button class="substep-chip active" onclick="revealSub(4,1)">1 · Gesamtschau</button><button class="substep-chip locked" onclick="revealSub(4,2)">2 · Abituraufgabe</button><button class="substep-chip locked" onclick="revealSub(4,3)">3 · Exit-Ticket</button><button class="substep-all" onclick="revealSub(4,3)">Alle Teile anzeigen</button></div><div class="subphase on" id="ph4-sub-1"><div class="ex"><p><strong>Aufgabe 16: Gesamtschau – ordnen Sie jedem Ort den Mechanismus zu.</strong></p><div class="baustein" data-type="match" id="kbm16"><div class="m-pool"><span class="m-chip" data-id="c1" onclick="matchSelect(this)">Diffusion/Osmose durch Zellwände oder Protoplasten</span><span class="m-chip" data-id="c4" onclick="matchSelect(this)">Transpiration (Diffusion von Wasserdampf)</span><span class="m-chip" data-id="c0" onclick="matchSelect(this)">Osmose + aktiver Ionentransport</span><span class="m-chip" data-id="c2" onclick="matchSelect(this)">Kontrolle am Caspary-Streifen, Ionen aktiv ins Xylem</span><span class="m-chip" data-id="c3" onclick="matchSelect(this)">Transpirationssog, Kohäsion, Adhäsion</span></div><div class="m-zone" data-correct="c0" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">Boden → Wurzelhaar</span></div><div class="m-zone" data-correct="c1" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">Rinde</span></div><div class="m-zone" data-correct="c2" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">Endodermis</span></div><div class="m-zone" data-correct="c3" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">Xylem der Sprossachse</span></div><div class="m-zone" data-correct="c4" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">Blatt → Luft</span></div><button class="btn btn-primary btn-sm" onclick="matchCheck(this)">✓ Prüfen</button> <button class="btn btn-ghost btn-sm" onclick="matchReset(this)">↺ Zurücksetzen</button><div class="fb grp-fb"></div><div class="hs" id="hs-kbm16"><div data-tipp>Gehen Sie den Weg von unten nach oben.</div><div data-tipp>Aktiv ist nur die Ionenaufnahme und -abgabe.</div><div data-tipp>Der Hauptmotor sitzt im Blatt.</div><div data-muster>Wurzelhaar: Osmose + aktiv · Rinde: Diffusion/Osmose · Endodermis: Kontrolle, Ionen aktiv · Xylem: Sog, Kohäsion, Adhäsion · Blatt: Transpiration.</div></div></div></div><div class="callout">🔁 <span>Prüfen Sie jetzt Ihre Vermutungen aus 3.5: ✓ bestätigt · ✗ widerlegt · ~ teilweise.</span></div><div class="tbl-wrap"><table class="lt"><tr><th>Station</th><th>Versuch (Buch S. 37)</th><th>Bezug zur Pflanze</th></tr><tr><td>Potometer</td><td>Luftblase in der Kapillare wandert</td><td>Transpirationssog</td></tr><tr><td>Randeffekt</td><td>viele kleine vs. ein großes Loch</td><td>viele kleine Spaltöffnungen verdunsten effektiv</td></tr><tr><td>Kapillaren</td><td>Steighöhe in dünnen und dicken Röhren</td><td>Adhäsion, Kohäsion</td></tr><tr><td>Osmometer</td><td>Zuckerlösung im Dialyseschlauch</td><td>Osmose, Wurzeldruck</td></tr><tr><td>Schnittblumen</td><td>unter Wasser vs. an Luft schneiden</td><td>Luft unterbricht den Wasserfaden</td></tr></table></div><div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(4,2)">Zur Abituraufgabe ↓</button></div></div><div class="subphase" id="ph4-sub-2"><p><strong>Material:</strong> Bei Gräsern, Kapuzinerkresse oder Frauenmantel sieht man am frühen Morgen Wassertropfen an den Blatträndern – kein Tau, sondern Wasser aus Wasserspalten (Hydathoden): <strong>Guttation</strong>. Verursacht wird sie durch die Endodermiszellen der Wurzel, die unter Energieaufwand ständig Ionen an das Wasser im Xylem abgeben.</p><div class="ex"><p><strong>Abituraufgabe a)</strong></p><p><strong><u>Beschreiben</u></strong> Sie ein Experiment, das zeigt, dass das Guttationswasser aus dem Xylem und nicht aus dem Phloem stammt.</p><textarea class="ta" rows="4" placeholder="Ihre Antwort …" aria-label="Antwortfeld"></textarea><div class="hs" id="hs-kbt17"><div data-tipp>Was unterscheidet Xylem- und Phloemsaft?</div><div data-tipp>Phloemsaft enthält Zucker.</div><div data-tipp>Farbstoff im Gießwasser oder ein Zuckertest helfen.</div><div data-muster>Farbstoff ins Gießwasser → Tropfen gefärbt; oder Glucose-Test der Tropfen negativ; oder Ringelung (Phloem entfernt) → Guttation bleibt.</div></div></div><div class="ex"><p><strong>Abituraufgabe b)</strong></p><p><strong><u>Erläutern</u></strong> Sie, weshalb der Ionentransport durch die Endodermis zur Ausscheidung von Tropfen führt.</p><textarea class="ta" rows="4" placeholder="Ihre Antwort …" aria-label="Antwortfeld"></textarea><div class="hs" id="hs-kbt18"><div data-tipp>Was passiert mit der Konzentration im Xylem?</div><div data-tipp>Mehr Ionen → Wasser folgt osmotisch.</div><div data-tipp>So entsteht der Wurzeldruck.</div><div data-muster>Ionen werden aktiv ins Xylem gepumpt → Konzentration steigt → Wasser strömt osmotisch nach → Wurzeldruck presst Wasser nach oben; bei geringer Transpiration tritt es an den Hydathoden aus.</div></div></div><div class="ex"><p><strong>Abituraufgabe c) – e)</strong></p><p><strong><u>Begründen</u></strong> Sie, weshalb Guttation meist am frühen Morgen auftritt. <strong><u>Erläutern</u></strong> Sie den Nutzen. <strong><u>Erklären</u></strong> Sie, weshalb sie unterbleibt, wenn die Zellatmung der Wurzelzellen gehemmt wird.</p><textarea class="ta" rows="6" placeholder="Ihre Antwort …" aria-label="Antwortfeld"></textarea><div class="hs" id="hs-kbt19"><div data-tipp>Wie groß ist die Transpiration nachts?</div><div data-tipp>Ohne Transpirationssog wirkt nur der Wurzeldruck.</div><div data-tipp>Ohne Zellatmung gibt es kein ATP.</div><div data-muster>c) Morgens hohe Luftfeuchte, Spalten weitgehend geschlossen → kaum Transpiration, der Wurzeldruck überwiegt. d) Wasser- und Mineralstofftransport in die Blätter auch ohne Transpirationssog. e) Keine Zellatmung → kein ATP → kein aktiver Ionentransport → kein Wurzeldruck → keine Guttation.</div></div></div><p class="caption">Lehrbuch „Biosphäre“ (Kurslehrbuch), S. 41, Aufgabe 8 (Operatoren angepasst).</p><div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(4,3)">Zum Exit-Ticket ↓</button></div></div><div class="subphase" id="ph4-sub-3"><div class="ex"><p><strong>Exit 1</strong></p><div class="quiz-item"><div class="quiz-q">Was ist der <strong>Hauptmotor</strong> des Wassertransports in hohen Bäumen?</div><div class="quiz-opts"><button class="quiz-btn" onclick="quizCheck('kbq20', this, 'c')">Transpirationssog</button><button class="quiz-btn" onclick="quizCheck('kbq20', this, 'w')">Wurzeldruck</button><button class="quiz-btn" onclick="quizCheck('kbq20', this, 'w')">Kapillarkräfte</button></div><div class="quiz-fb" id="qfb-kbq20"></div></div></div><div class="ex"><p><strong>Exit 2</strong></p><div class="quiz-item"><div class="quiz-q">Wo muss das Wasser auf dem Weg ins Xylem zwingend eine Zellmembran passieren?</div><div class="quiz-opts"><button class="quiz-btn" onclick="quizCheck('kbq21', this, 'c')">an der Endodermis</button><button class="quiz-btn" onclick="quizCheck('kbq21', this, 'w')">in der Wurzelhaube</button><button class="quiz-btn" onclick="quizCheck('kbq21', this, 'w')">im Mark der Sprossachse</button></div><div class="quiz-fb" id="qfb-kbq21"></div></div></div><div class="baustein" data-type="flashcards" id="kbf22" data-cards="[[&quot;Caspary-Streifen&quot;, &quot;korkartige, wasserundurchlässige Einlagerung in den Wänden der Endodermis&quot;], [&quot;Kohäsion&quot;, &quot;Anziehung der Wassermoleküle untereinander&quot;], [&quot;Adhäsion&quot;, &quot;Anziehung zwischen Wassermolekülen und Gefäßwand&quot;], [&quot;Transpiration&quot;, &quot;Abgabe von Wasserdampf über die Blätter (kutikulär oder stomatär)&quot;], [&quot;Wurzeldruck&quot;, &quot;durch aktiven Ionentransport ins Xylem erzeugter Druck (≈ 10 m)&quot;], [&quot;Wasserpotenzial&quot;, &quot;Maß dafür, wohin Wasser fließt; Wasser fließt zum negativeren Wert&quot;], [&quot;Druckstromtheorie&quot;, &quot;Phloemsaft strömt vom Ort der Beladung (hoher Druck) zum Ort der Entladung&quot;], [&quot;Guttation&quot;, &quot;Abgabe von Wassertropfen über Hydathoden durch den Wurzeldruck&quot;]]"><div class="fc-card" onclick="fcFlip(this)" role="button" tabindex="0"><span class="fc-face">Caspary-Streifen</span></div><div class="fc-controls"><button class="btn btn-ghost btn-sm" onclick="fcStep(this,-1)">← zurück</button><span class="caption fc-count">1 / 8</span><button class="btn btn-ghost btn-sm" onclick="fcStep(this,1)">weiter →</button></div></div><p class="caption">Exit 3: Vokabelkarten – erst erklären, dann umdrehen.</p></div></div></section><div class="card"><h3>Das haben Sie gelernt</h3><div class="acc"><div class="acc-item"><button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Wurzel</span><span class="acc-icon">▼</span></button><div class="acc-body"><div class="acc-body-inner">Osmose in die Wurzelhaare, zwei Wege durch die Rinde, Kontrolle an der Endodermis, Ionen aktiv und selektiv.</div></div></div><div class="acc-item"><button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Ferntransport</span><span class="acc-icon">▼</span></button><div class="acc-body"><div class="acc-body-inner">Transpirationssog + Kohäsion als Hauptmotor; Wasserpotenzial fällt vom Boden zur Luft.</div></div></div><div class="acc-item"><button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Spaltöffnungen</span><span class="acc-icon">▼</span></button><div class="acc-body"><div class="acc-body-inner">Öffnen durch K⁺-Einstrom und Osmose; Zielkonflikt Wasser ↔ CO₂.</div></div></div><div class="acc-item"><button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Phloem</span><span class="acc-icon">▼</span></button><div class="acc-body"><div class="acc-body-inner">Druckstromtheorie: von der Beladung zur Entladung.</div></div></div></div><div class="callout callout-success">🎉 <span>Sie können jetzt erklären, wie Wasser ohne Pumpe über 100 m hoch steigt.</span></div><p class="connector-text">Als Nächstes: Wie nutzt die Pflanze das Wasser und das CO₂ im Blatt? – Die Fotosynthese (Lernbereich 2).</p><button class="btn btn-ghost btn-sm" id="hefter-all">📋 Gesamten Hefter übernehmen</button></div>
+
+</div>
+<script>
+/* ============================================================
+   Seiten-Engine Lern-HTML
+   Phasen · additives Aufdecken · zweistufiges Quiz · Zahlprüfung
+   · Vorhersage · Akkordeon · Heftereintrag-Export
+   ============================================================ */
+
+/* ---------- Phasen ---------- */
+function showPhase(n){
+  document.querySelectorAll('.phase').forEach(s => s.classList.toggle('on', s.id === 'ph'+n));
+  document.querySelectorAll('.pnav').forEach(b => b.classList.toggle('active', b.id === 'pn'+n));
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* ---------- Additives Aufdecken (monoton, localStorage) ---------- */
+function getRevealed(p){ try{return parseInt(localStorage.getItem('subreveal_ph'+p)||'1',10)||1;}catch(e){return 1;} }
+function setRevealed(p,n){ try{localStorage.setItem('subreveal_ph'+p,String(n));}catch(e){} }
+function revealSub(phase,n){
+  const nav=document.getElementById('ph'+phase+'-stepper'); if(!nav)return;
+  const total=parseInt(nav.dataset.total,10), prev=getRevealed(phase), target=Math.max(prev,n);
+  for(let i=1;i<=total;i++){const el=document.getElementById('ph'+phase+'-sub-'+i); if(el)el.classList.toggle('on',i<=target);}
+  nav.querySelectorAll('.substep-chip').forEach((c,idx)=>{const i=idx+1;
+    c.classList.remove('active','done','locked'); c.classList.add(i<target?'done':(i===target?'active':'locked'));});
+  setRevealed(phase,target);
+  if(n>prev){const t=document.getElementById('ph'+phase+'-sub-'+Math.min(n,total));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'}); t.setAttribute('tabindex','-1'); try{t.focus({preventScroll:true});}catch(e){}}}
+}
+function initSubReveal(){ document.querySelectorAll('.substep-nav').forEach(nav=>{
+  const p=parseInt(nav.dataset.phase,10); revealSub(p,getRevealed(p)); }); }
+
+/* ---------- Zweistufiges Quiz ----------
+   Pro Frage ein Eintrag mit ok / ng / hint in quizFeedback.
+   1. Fehlversuch -> lösungsfreier Tipp, zweiter Versuch offen.
+   2. Fehlversuch oder richtig -> Auflösung, richtige Antwort grün. */
+const quizFeedback = {
+  /* 'frage-id': { ok:'✅ <strong>Richtig!</strong> …',
+                   ng:'❌ <strong>Nicht ganz.</strong> …',
+                   hint:'Denkimpuls, der die Lösung NICHT verrät' } */
+};
+function quizCheck(id, el, verdict){ twoStageQuizCheck(id, el, verdict, quizFeedback); }
+
+function twoStageQuizCheck(id, el, verdict, fbMap){
+  const fb = document.getElementById('qfb-'+id);
+  const opts = el.parentElement, btns = opts.querySelectorAll('.quiz-btn');
+  const data = fbMap ? fbMap[id] : null;
+  const isCorrect = (verdict==='c' || verdict==='correct');
+  if(isCorrect){ el.classList.remove('tryagain'); el.classList.add('correct');
+    btns.forEach(b=>b.disabled=true);
+    fb.innerHTML=(data&&data.ok)?data.ok:'✅ <strong>Richtig!</strong>'; fb.className='quiz-fb ok'; return; }
+  const wrong=(parseInt(opts.dataset.wrongAttempts||'0',10))+1; opts.dataset.wrongAttempts=wrong;
+  el.disabled=true;
+  if(wrong===1){ el.classList.add('tryagain');
+    const hint=(data&&data.hint)?data.hint:'Überdenke deine Wahl und schließe offensichtlich falsche Optionen aus.';
+    fb.innerHTML='💡 <strong>Tipp:</strong> '+hint+' <em>Du hast noch einen Versuch.</em>'; fb.className='quiz-fb hint';
+  } else { el.classList.remove('tryagain'); el.classList.add('wrong');
+    btns.forEach(b=>{ b.disabled=true; const oc=b.getAttribute('onclick')||'';
+      if(/,\s*this\s*,\s*'(c|correct)'\s*\)/.test(oc)){ b.classList.remove('tryagain'); b.classList.add('correct'); }});
+    fb.innerHTML=(data&&data.ng)?data.ng:'❌ Nicht ganz — lies die anderen Optionen nochmal durch.'; fb.className='quiz-fb ng';
+  }
+}
+
+/* ---------- Geführte Rechnung ----------
+   Komma und Punkt erlaubt; Toleranz default 2 %. */
+function checkNum(id, soll, tol){
+  const el=document.getElementById(id); if(!el) return false;
+  const ist=parseFloat((el.value||'').replace(',','.').trim());
+  const ok=isFinite(ist) && Math.abs(ist-soll) <= (tol!=null?tol:Math.abs(soll)*0.02);
+  el.classList.toggle('ok',ok); el.classList.toggle('err',!ok); return ok;
+}
+function checkNumGroup(btn, spec){          /* spec: [[id, soll, tol], …] */
+  let ok=0; spec.forEach(s=>{ if(checkNum(s[0],s[1],s[2])) ok++; });
+  const fb=btn.parentElement.querySelector('.grp-fb');
+  if(fb){ fb.textContent=ok+' von '+spec.length+' richtig.'; fb.className='fb grp-fb '+(ok===spec.length?'ok':'err'); }
+  solBtnShow(btn);
+  return ok===spec.length;
+}
+function showSol(id){ const el=document.getElementById(id); if(el) el.style.display='block'; }
+/* „Lösungsweg zeigen"-Buttons tragen class="solbtn" hidden und erscheinen erst nach dem ersten Prüfen */
+function solBtnShow(btn){ const scope=btn.closest('p,div'); const b=scope?scope.querySelector('.solbtn'):null; if(b) b.hidden=false; }
+
+/* ---------- Vorhersage: erst raten, dann auflösen ---------- */
+function lockPredict(id){
+  const box=document.getElementById(id); if(!box) return;
+  const ta=document.getElementById(id+'-in'), out=document.getElementById(id+'-out');
+  const txt=(ta.value||'').trim(); if(!txt) return;
+  try{ localStorage.setItem('predict_'+id, txt); }catch(e){}
+  out.textContent='Deine Vermutung: '+txt; out.hidden=false;
+  ta.disabled=true; ta.hidden=true;
+  const b=box.querySelector('button'); if(b) b.hidden=true;
+}
+function initPredicts(){ document.querySelectorAll('.poe-box').forEach(b=>{
+  let t=null; try{ t=localStorage.getItem('predict_'+b.id); }catch(e){}
+  if(t){ const ta=document.getElementById(b.id+'-in'); if(ta){ ta.value=t; lockPredict(b.id); } } }); }
+
+/* ---------- Akkordeon ---------- */
+function toggleAcc(btn){ btn.setAttribute('aria-expanded', btn.classList.toggle('open')); }
+
+/* ---------- Heftereintrag in die Zwischenablage ---------- */
+async function writeClip(html,text,fb){
+  try{
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([html],{type:'text/html'}),
+      'text/plain': new Blob([text],{type:'text/plain'}) })]);
+    fb.textContent='✓ kopiert — in Word mit Strg+V einfügen';
+  } catch(e){ fb.textContent='⚠️ Kopieren blockiert — bitte Text manuell markieren'; }
+}
+function initHefter(){
+  document.querySelectorAll('.hefter-box').forEach((box,i)=>{
+    if(box.querySelector('.hefter-btn')) return;
+    const bar=document.createElement('div'); bar.className='hefter-btn';
+    const btn=document.createElement('button'); btn.className='btn btn-ghost btn-sm';
+    btn.textContent='📋 in den Hefter übernehmen';
+    const fb=document.createElement('span'); fb.className='hefter-fb';
+    btn.onclick=()=>writeClip(box.innerHTML, box.innerText, fb);
+    bar.appendChild(btn); bar.appendChild(fb); box.appendChild(bar);
+  });
+  const all=document.getElementById('hefter-all');
+  if(all && !all.dataset.wired){
+    all.dataset.wired='1';
+    const fb=document.createElement('span'); fb.className='hefter-fb'; all.after(fb);
+    all.onclick=()=>{
+      const boxes=[...document.querySelectorAll('.hefter-box')];
+      writeClip(boxes.map(b=>b.innerHTML).join('<hr>'), boxes.map(b=>b.innerText).join('\n\n'), fb);
+    };
+  }
+}
+
+/* ---------- Lehrermodus: Musterlösungen für die Klasse ausblenden,
+   per Passwort gezielt einblenden. Zustand nur für die Sitzung (sessionStorage) —
+   das ist kein Sicherheitsmechanismus, nur ein Schutz vor versehentlichem Zeigen
+   am Beamer. Passwort steht im Klartext in data-pw am #teachbar. ---------- */
+function teachSetUI(active){
+  const bar=document.getElementById('teachbar'); if(!bar)return;
+  bar.classList.toggle('active',active);
+  const status=document.getElementById('teachbar-status');
+  if(status){ status.textContent=active?'aktiv':'inaktiv'; status.className='teachbar-status '+(active?'on':'off'); }
+  const off=document.getElementById('teachbar-off-btn'); if(off) off.hidden=!active;
+  const pw=document.getElementById('teachbar-pw'); if(pw){ pw.hidden=active; if(!active)pw.value=''; }
+  document.querySelectorAll('.lehrer-only').forEach(el=>{ el.hidden=!active; });
+  document.querySelectorAll('.hs').forEach(hsTick);   /* Lehrermodus: alle Hilfestellungen sofort frei */
+}
+function teachActivate(){
+  const bar=document.getElementById('teachbar'); if(!bar)return;
+  const pw=document.getElementById('teachbar-pw'); if(!pw)return;
+  if((pw.value||'')!==(bar.dataset.pw||'')){
+    pw.classList.add('err'); pw.value=''; setTimeout(()=>pw.classList.remove('err'),900); return;
+  }
+  try{ sessionStorage.setItem('teachmode','1'); }catch(e){}
+  teachSetUI(true);
+}
+function teachDeactivate(){ try{ sessionStorage.removeItem('teachmode'); }catch(e){} teachSetUI(false); }
+function initTeachbar(){
+  if(!document.getElementById('teachbar')) return;
+  let on=false; try{ on=sessionStorage.getItem('teachmode')==='1'; }catch(e){}
+  teachSetUI(on);
+}
+
+/* ---------- ALT (nur für ältere Seiten): Gestufte Hilfe mit .hilfe-box.
+   Neue Seiten nutzen die Hilfestellungen (.hs) weiter unten. ----------
+   Button „Hilfe anfordern" startet einen Timer;
+   Tipps erscheinen automatisch 2, 4 und 6 Minuten NACH dem Anfordern (nicht nach
+   einem weiteren Klick). Zeitpunkt liegt in localStorage und übersteht Reload. ---------- */
+function hilfeKey(id){ return 'hilfe_'+id; }
+function hilfeFormat(min){
+  const s=Math.max(0,Math.round(min*60)), mm=Math.floor(s/60), ss=s%60;
+  return mm+':'+String(ss).padStart(2,'0');
+}
+function hilfeTick(box, requestedAt){
+  const status=box.querySelector('.hilfe-status');
+  const stufen=[...box.querySelectorAll('.hilfe-stufe')];
+  const elapsedMin=(Date.now()-requestedAt)/60000;
+  let next=null;
+  stufen.forEach(s=>{
+    const min=parseFloat(s.dataset.min);
+    if(elapsedMin>=min){ s.hidden=false; } else if(next===null || min<next){ next=min; }
+  });
+  if(status) status.textContent = (next!==null)
+    ? ('Nächster Tipp in '+hilfeFormat(next-elapsedMin)+' …')
+    : 'Alle Tipps freigeschaltet.';
+  if(next!==null){ clearTimeout(box._hilfeT); box._hilfeT=setTimeout(()=>hilfeTick(box,requestedAt),1000); }
+}
+function hilfeRequest(btn){
+  const box=btn.closest('.hilfe-box'); if(!box || box.dataset.requested) return;
+  box.dataset.requested='1'; btn.disabled=true; btn.textContent='🆘 Hilfe angefordert …';
+  const status=box.querySelector('.hilfe-status'); if(status) status.hidden=false;
+  const now=Date.now();
+  try{ localStorage.setItem(hilfeKey(box.id), String(now)); }catch(e){}
+  hilfeTick(box, now);
+}
+function initHilfe(){
+  document.querySelectorAll('.hilfe-box').forEach(box=>{
+    let t=null; try{ t=localStorage.getItem(hilfeKey(box.id)); }catch(e){}
+    if(!t) return;
+    box.dataset.requested='1';
+    const btn=box.querySelector('.hilfe-request'); if(btn){ btn.disabled=true; btn.textContent='🆘 Hilfe angefordert …'; }
+    const status=box.querySelector('.hilfe-status'); if(status) status.hidden=false;
+    hilfeTick(box, parseInt(t,10));
+  });
+}
+
+/* ---------- Brüche: Zähler über Nenner ----------
+   frac('<i>s</i>','<i>t</i>') liefert den gestapelten Bruch.
+   fracify(html) wandelt „A / B" um, wenn A und B Formelzeichen (<i>…</i>) oder
+   Zahlen mit Einheit sind (z. B. 3000 m geteilt durch 600 s). Einheiten wie m/s
+   (ohne Leerzeichen um den Schrägstrich) bleiben unverändert. */
+function frac(a,b){ return '<span class="frac"><span class="fn">'+a+'</span><span class="fd">'+b+'</span></span>'; }
+const FRAC_OP='(?:<i>[^<]{1,3}</i>(?:<sub>[^<]{1,6}</sub>)?|\\d[\\d,.]*(?:(?:&nbsp;| )\\d{3})*(?:(?:&nbsp;| )[^\\s<&]+)?)';
+const FRAC_RE=new RegExp('('+FRAC_OP+') / ('+FRAC_OP+')','g');
+function fracify(html){ return String(html).replace(FRAC_RE,(m,a,b)=>frac(a,b)); }
+
+/* ---------- Hilfestellungen (Pflicht bei JEDER Aufgabe) ----------
+   Autorenform im HTML (JS baut daraus die Klapp-Struktur):
+     <div class="hs" id="hs-EINDEUTIG">
+       <div data-tipp>Tipp 1 …</div> <div data-tipp>Tipp 2 …</div> <div data-tipp>Tipp 3 …</div>
+       <div data-muster>Musterlösung …</div>
+     </div>
+   Ablauf: Button „🆘 Hilfestellungen" → Feld „Hilfestellung" klappt auf, Countdown startet.
+   Tipp 1/2/3 werden 2/4/6 Minuten nach dem Anfordern freigeschaltet, die Musterlösung
+   nach 10 Minuten. Freigeschaltete Einträge öffnen sich erst auf Klick. Der Zeitpunkt
+   liegt in localStorage (übersteht Reload); im Lehrermodus ist alles sofort frei.
+   Dynamisch eingefügte Hilfestellungen danach mit buildHS(el) aufbauen;
+   hsMarkup(id,[t1,t2,t3],muster) erzeugt die Autorenform als String. */
+const HS_STUFEN=[['Tipp 1',2],['Tipp 2',4],['Tipp 3',6],['Musterlösung',10]];
+function hsTeach(){ try{ return sessionStorage.getItem('teachmode')==='1'; }catch(e){ return false; } }
+function hsMarkup(id,tips,muster){
+  return '<div class="hs" id="'+id+'">'+tips.map(t=>'<div data-tipp>'+t+'</div>').join('')+'<div data-muster>'+muster+'</div></div>';
+}
+function buildHS(box){
+  if(!box || box.querySelector('.hs-item')) return;
+  if(!box.id) console.warn('Hilfestellung ohne id – Timer kann nicht gespeichert werden', box);
+  const inhalte=[...box.querySelectorAll(':scope > [data-tipp]')].slice(0,3).map(d=>d.innerHTML);
+  const m=box.querySelector(':scope > [data-muster]'); inhalte.push(m?m.innerHTML:'');
+  box.innerHTML='<button class="btn btn-ghost btn-sm hs-btn" aria-expanded="false" onclick="hsRequest(this)">🆘 Hilfestellungen</button>'+
+    '<div class="hs-panel" hidden><div class="hs-title">Hilfestellung</div>'+
+    inhalte.map((t,i)=>{ const st=HS_STUFEN[i]; return '<div class="hs-item'+(i===3?' hs-muster':'')+'" data-min="'+st[1]+'">'+
+      '<button class="hs-head" disabled aria-expanded="false" onclick="hsToggle(this)"><span class="hs-name">'+st[0]+'</span>'+
+      '<span class="hs-time"></span><span class="hs-icon" aria-hidden="true">🔒</span></button>'+
+      '<div class="hs-body" hidden>'+t+'</div></div>'; }).join('')+'</div>';
+  let t0=null; try{ t0=localStorage.getItem('hs_'+box.id); }catch(e){}
+  if(t0) box._t0=parseInt(t0,10);
+  hsTick(box);
+}
+function hsRequest(btn){
+  const box=btn.closest('.hs'), panel=box.querySelector('.hs-panel');
+  if(!box._t0){ box._t0=Date.now(); try{ localStorage.setItem('hs_'+box.id,String(box._t0)); }catch(e){} }
+  const open=panel.hidden; panel.hidden=!open;
+  btn.setAttribute('aria-expanded',String(open)); btn.classList.toggle('open',open);
+  hsTick(box);
+}
+function hsToggle(head){
+  const body=head.nextElementSibling, open=body.hidden;
+  body.hidden=!open; head.classList.toggle('open',open); head.setAttribute('aria-expanded',String(open));
+}
+function hsTick(box){
+  if(!box || !box.querySelector('.hs-item')) return;
+  const teach=hsTeach(), el=box._t0?(Date.now()-box._t0)/60000:-1; let pending=false;
+  box.querySelectorAll('.hs-item').forEach(it=>{
+    const min=parseFloat(it.dataset.min), head=it.querySelector('.hs-head'),
+          time=it.querySelector('.hs-time'), icon=it.querySelector('.hs-icon');
+    const free=teach || (el>=min);
+    head.disabled=!free;
+    if(free){ time.textContent=''; icon.textContent='▼'; }
+    else {
+      icon.textContent='🔒'; head.classList.remove('open'); head.setAttribute('aria-expanded','false');
+      it.querySelector('.hs-body').hidden=true;
+      time.textContent=box._t0?'(in '+hilfeFormat(min-el)+')':'(nach '+min+' Min.)';
+      if(box._t0) pending=true;
+    }
+  });
+  clearTimeout(box._hsT); if(pending) box._hsT=setTimeout(()=>hsTick(box),1000);
+}
+function initHS(){ document.querySelectorAll('.hs').forEach(buildHS); }
+
+/* ---------- Init ---------- */
+function initSeite(){ initSubReveal(); initPredicts(); initHefter(); initHS(); initTeachbar(); initHilfe(); }
+if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',initSeite); } else { initSeite(); }
+
+/* ---------- Helfer (instanzfähig: Container = .baustein) ---------- */
+function bs(el){ return el.closest('.baustein'); }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function setFb(scope,msg,ok){ const f=scope.querySelector('.fb'); if(!f)return; f.textContent=msg; f.className='fb grp-fb '+(ok?'ok':'err'); }
+
+/* 1 Lückentext */
+function dtwSelect(el){ const s=bs(el); s.querySelectorAll('.dtw-word').forEach(w=>w.classList.remove('sel')); if(s._sel===el){s._sel=null;return;} s._sel=el; el.classList.add('sel'); }
+function dtwPlace(gap){ const s=bs(gap), sel=s._sel; if(!sel)return;
+  if(gap.dataset.filled){ const back=s.querySelector('.dtw-word.used[data-w="'+gap.dataset.filled+'"]'); if(back) back.classList.remove('used'); }
+  gap.textContent=sel.textContent; gap.dataset.filled=sel.dataset.w; gap.className='dtw-gap filled'; sel.classList.add('used'); sel.classList.remove('sel'); s._sel=null;
+  bsPop(gap); }
+function dtwCheck(btn){ const s=bs(btn); let ok=0,total=0; s.querySelectorAll('.dtw-gap').forEach(g=>{ total++; const good=(g.dataset.filled||'')===g.dataset.answer; g.classList.remove('gap-ok','gap-err'); g.classList.add(good?'gap-ok':'gap-err'); if(good)ok++; }); setFb(s,ok+' von '+total+' richtig.',ok===total); }
+function dtwReset(btn){ const s=bs(btn); s.querySelectorAll('.dtw-gap').forEach(g=>{ g.textContent='______'; delete g.dataset.filled; g.className='dtw-gap'; }); s.querySelectorAll('.dtw-word').forEach(w=>w.classList.remove('used','sel')); s._sel=null; const f=s.querySelector('.fb'); f.textContent=''; f.className='fb grp-fb'; }
+
+/* 2 Begriff ↔ Definition */
+function matchSelect(el){ const s=bs(el); s.querySelectorAll('.m-chip').forEach(c=>c.classList.remove('sel')); if(s._sel===el){s._sel=null;return;} s._sel=el; el.classList.add('sel'); }
+function matchPlace(zone){ const s=bs(zone), sel=s._sel; if(!sel)return;
+  if(zone.dataset.filled){ const old=s.querySelector('.m-chip[data-id="'+zone.dataset.filled+'"]'); if(old) old.classList.remove('used'); }
+  zone.querySelector('.m-drop').textContent=sel.textContent; zone.dataset.filled=sel.dataset.id; zone.classList.remove('z-ok','z-err'); zone.classList.add('filled');
+  sel.classList.add('used'); sel.classList.remove('sel'); s._sel=null; bsPop(zone); }
+function matchCheck(btn){ const s=bs(btn); let ok=0,total=0; s.querySelectorAll('.m-zone').forEach(z=>{ total++; const good=(z.dataset.filled||'')===z.dataset.correct; z.classList.remove('z-ok','z-err'); z.classList.add(good?'z-ok':'z-err'); if(good)ok++; }); setFb(s,ok+' von '+total+' richtig.',ok===total); }
+function matchReset(btn){ const s=bs(btn); s.querySelectorAll('.m-zone').forEach(z=>{ z.className='m-zone'; delete z.dataset.filled; z.querySelector('.m-drop').textContent='?'; }); s.querySelectorAll('.m-chip').forEach(c=>c.classList.remove('used','sel')); s._sel=null; const f=s.querySelector('.fb'); f.textContent=''; f.className='fb grp-fb'; }
+
+/* 3 Sortieren */
+/* FLIP-Animation: Positionen merken, DOM ändern, Karten von alter an neue Stelle gleiten lassen */
+function sortFlip(list,mutate){
+  const items=[...list.querySelectorAll('.sort-item')];
+  const first=new Map(items.map(el=>[el,el.getBoundingClientRect().top]));
+  mutate();
+  items.forEach(el=>{ if(el.classList.contains('dragging')) return;
+    const dy=first.get(el)-el.getBoundingClientRect().top; if(!dy) return;
+    el.style.transition='none'; el.style.transform='translateY('+dy+'px)'; el.getBoundingClientRect();
+    el.style.transition='transform .22s ease'; el.style.transform=''; });
+}
+function sortMove(btn,dir){ const item=btn.closest('.sort-item'), list=item.parentElement;
+  sortFlip(list,()=>{ if(dir<0&&item.previousElementSibling)list.insertBefore(item,item.previousElementSibling); if(dir>0&&item.nextElementSibling)list.insertBefore(item.nextElementSibling,item); });
+  bs(item).querySelectorAll('.sort-item').forEach(i=>i.classList.remove('s-ok')); btn.focus(); }
+function sortCheck(btn){ const s=bs(btn); const items=[...s.querySelectorAll('.sort-item')], vals=items.map(i=>+i.dataset.v); const ok=vals.every((v,i)=>i===0||vals[i-1]<=v); items.forEach(it=>it.classList.toggle('s-ok',ok)); setFb(s,ok?'✓ Richtig aufsteigend sortiert!':'Noch nicht aufsteigend – weiter schieben.',ok); }
+
+/* 4 Wörter markieren */
+function markToggle(el){ el.classList.remove('m-ok','m-err','m-miss'); el.classList.toggle('sel'); }
+function markCheck(btn){ const s=bs(btn); let ok=0,bad=0,miss=0; s.querySelectorAll('.mw').forEach(w=>{ const sel=w.classList.contains('sel'),cor=w.dataset.correct==='1'; w.classList.remove('m-ok','m-err','m-miss'); if(sel&&cor){w.classList.add('m-ok');ok++;}else if(sel&&!cor){w.classList.add('m-err');bad++;}else if(!sel&&cor){w.classList.add('m-miss');miss++;} }); const good=(bad===0&&miss===0); setFb(s,good?'✓ Alle richtig markiert!':('Richtig: '+ok+', falsch markiert: '+bad+', übersehen: '+miss+'.'),good); }
+function markReset(btn){ const s=bs(btn); s.querySelectorAll('.mw').forEach(w=>{ w.classList.remove('sel','m-ok','m-err','m-miss'); }); const f=s.querySelector('.fb'); f.textContent=''; f.className='fb grp-fb'; }
+
+/* 5 Memory */
+function memBuild(s){ let pairs=[]; try{ pairs=JSON.parse(s.dataset.pairs||'[]'); }catch(e){} let cards=[]; pairs.forEach((p,i)=>{ cards.push({pair:'p'+i,val:p[0]}); cards.push({pair:'p'+i,val:p[1]}); }); shuffle(cards);
+  s.querySelector('.mem-grid').innerHTML=cards.map(c=>'<button class="memcard" data-pair="'+c.pair+'"><span class="cover">?</span><span class="val">'+esc(String(c.val))+'</span></button>').join('');
+  s._flip=[]; s._lock=false; s.querySelectorAll('.memcard').forEach(cd=>cd.addEventListener('click',function(){ memClick(cd); })); }
+function memShuffle(btn){ memBuild(bs(btn)); }
+function memClick(card){ const s=bs(card); if(s._lock||card.classList.contains('open')||card.classList.contains('done'))return; card.classList.add('open'); s._flip.push(card);
+  if(s._flip.length===2){ s._lock=true; setTimeout(function(){ if(s._flip[0].dataset.pair===s._flip[1].dataset.pair){ s._flip.forEach(c=>{c.classList.remove('open');c.classList.add('done');}); } else { s._flip.forEach(c=>c.classList.remove('open')); } s._flip=[]; s._lock=false; },750); } }
+
+/* 6 Flashcards */
+function fcBuild(s){ s._idx=0; s._back=false; fcRender(s); }
+function fcRender(s){ let cards=[]; try{ cards=JSON.parse(s.dataset.cards||'[]'); }catch(e){} const i=s._idx; s.querySelector('.fc-face').innerHTML = fracify(s._back?cards[i][1]:cards[i][0]);  /* Karten dürfen <i>, <sub> und Brüche enthalten */ s.querySelector('.fc-count').textContent=(i+1)+' / '+cards.length; }
+function fcFlip(el){ const s=bs(el); s._back=!s._back; fcRender(s); }
+function fcStep(btn,d){ const s=bs(btn); const n=JSON.parse(s.dataset.cards).length; s._idx=(s._idx+d+n)%n; s._back=false; fcRender(s); }
+
+/* 7 Kreuzworträtsel */
+function cwBuild(s){ const rows=(s.dataset.rows||'').split('/'); const W=rows[0].length; const grid=s.querySelector('.cw-grid'); grid.style.gridTemplateColumns='repeat('+W+',36px)';
+  const L=(r,c)=> (r>=0&&r<rows.length&&c>=0&&c<rows[r].length)?rows[r][c]:'.';
+  const nums={}; let n=0;
+  for(let r=0;r<rows.length;r++)for(let c=0;c<W;c++){ if(L(r,c)==='.')continue; const aStart=(L(r,c-1)==='.'&&L(r,c+1)!=='.'); const dStart=(L(r-1,c)==='.'&&L(r+1,c)!=='.'); if(aStart||dStart){ n++; nums[r+'-'+c]=n; } }
+  let html=''; for(let r=0;r<rows.length;r++)for(let c=0;c<W;c++){ const ch=L(r,c); if(ch==='.'){ html+='<div class="cw-cell block"></div>'; } else { const num=nums[r+'-'+c]; html+='<div class="cw-cell">'+(num?'<span class="cw-num">'+num+'</span>':'')+'<input maxlength="1" data-sol="'+ch+'"></div>'; } }
+  grid.innerHTML=html; }
+function cwCheck(btn){ const s=bs(btn); let ok=0,total=0; s.querySelectorAll('.cw-cell input').forEach(inp=>{ total++; const good=(inp.value||'').toUpperCase()===inp.dataset.sol; inp.classList.remove('c-ok','c-err'); inp.classList.add(good?'c-ok':'c-err'); if(good)ok++; }); setFb(s,ok+' von '+total+' Feldern richtig.',ok===total); }
+function cwReveal(btn){ const s=bs(btn); s.querySelectorAll('.cw-cell input').forEach(inp=>{ inp.value=inp.dataset.sol; inp.classList.remove('c-err'); inp.classList.add('c-ok'); }); }
+
+/* 8 Wortsuche */
+function wsBuild(s){ const words=(s.dataset.words||'').split(',').map(w=>w.trim().toUpperCase()).filter(Boolean); const size=+(s.dataset.size||10);
+  const grid=[]; for(let r=0;r<size;r++){ grid.push(new Array(size).fill(null)); }
+  const place=function(word){ const Lw=word.length; for(let t=0;t<300;t++){ const hor=Math.random()<0.5, dr=hor?0:1, dc=hor?1:0; const r=Math.floor(Math.random()*(size-dr*(Lw-1))), c=Math.floor(Math.random()*(size-dc*(Lw-1))); let fit=true; for(let i=0;i<Lw;i++){ const g=grid[r+dr*i][c+dc*i]; if(g&&g!==word[i]){fit=false;break;} } if(fit){ for(let i=0;i<Lw;i++)grid[r+dr*i][c+dc*i]=word[i]; return true; } } return false; };
+  words.forEach(place); const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ'; for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(!grid[r][c])grid[r][c]=A[Math.floor(Math.random()*26)];
+  s._grid=grid; s._words=words; s._found=[]; s._start=null;
+  const host=s.querySelector('.ws-grid'); host.style.gridTemplateColumns='repeat('+size+',30px)';
+  let html=''; for(let r=0;r<size;r++)for(let c=0;c<size;c++)html+='<button class="ws-cell" data-r="'+r+'" data-c="'+c+'">'+grid[r][c]+'</button>'; host.innerHTML=html;
+  wsWire(s,host);
+  const f=s.querySelector('.fb'); f.textContent=''; f.className='fb grp-fb'; wsWordList(s); }
+function wsWordList(s){ s.querySelector('.ws-words').innerHTML=s._words.map(w=>'<span class="ws-w'+(s._found.includes(w)?' found':'')+'">'+w+'</span>').join(''); }
+function wsShuffle(btn){ wsBuild(bs(btn)); }
+function wsRC(c){ return [+c.dataset.r,+c.dataset.c]; }
+function wsPath(a,b){ const [sr,sc]=a,[er,ec]=b;
+  if(!(sr===er||sc===ec||Math.abs(er-sr)===Math.abs(ec-sc))) return null;
+  const dr=Math.sign(er-sr),dc=Math.sign(ec-sc),n=Math.max(Math.abs(er-sr),Math.abs(ec-sc)), out=[];
+  for(let i=0;i<=n;i++) out.push([sr+dr*i,sc+dc*i]); return out; }
+function wsCellAt(s,rc){ return s.querySelector('.ws-cell[data-r="'+rc[0]+'"][data-c="'+rc[1]+'"]'); }
+function wsMark(s,cells){ s.querySelectorAll('.ws-cell.ws-sel').forEach(c=>c.classList.remove('ws-sel')); (cells||[]).forEach(rc=>{ const el=wsCellAt(s,rc); if(el) el.classList.add('ws-sel'); }); }
+/* Auswahl von Zelle a bis Zelle b auswerten (waagerecht, senkrecht, diagonal, auch rückwärts) */
+function wsFinish(s,a,b){ wsMark(s,null); const cells=wsPath(wsRC(a),wsRC(b)); if(!cells) return;
+  const letters=cells.map(rc=>s._grid[rc[0]][rc[1]]).join(''), rev=letters.split('').reverse().join('');
+  const word=s._words.includes(letters)?letters:(s._words.includes(rev)?rev:null);
+  if(word&&!s._found.includes(word)){ s._found.push(word);
+    cells.forEach(rc=>{ const el=wsCellAt(s,rc); if(el){ el.classList.add('ws-found'); bsPop(el); } }); wsWordList(s);
+    if(s._found.length===s._words.length) setFb(s,'🎉 Alle Wörter gefunden!',true);
+  } else if(!word){ cells.forEach(rc=>{ const el=wsCellAt(s,rc); if(el){ el.classList.remove('ws-miss'); el.getBoundingClientRect(); el.classList.add('ws-miss'); setTimeout(()=>el.classList.remove('ws-miss'),450); } }); } }
+function wsClick(cell){ const s=bs(cell);   /* Tastatur / Klick-Klick: erstes und letztes Feld */
+  if(!s._start){ s._start=cell; cell.classList.add('ws-start'); return; }
+  const a=s._start; a.classList.remove('ws-start'); s._start=null; if(a!==cell) wsFinish(s,a,cell); }
+function wsWire(s,host){
+  if(host.dataset.wired) return; host.dataset.wired='1';
+  host.addEventListener('pointerdown',e=>{
+    const a=e.target.closest('.ws-cell'); if(!a||(e.pointerType==='mouse'&&e.button!==0)) return;
+    e.preventDefault();
+    if(s._start&&s._start!==a){ wsClick(a); return; }          /* zweiter Klick im Klick-Klick-Modus */
+    let b=a; wsMark(s,[wsRC(a)]);
+    const move=ev=>{ const el=document.elementFromPoint(ev.clientX,ev.clientY), c=el&&el.closest('.ws-cell');
+      if(!c||!host.contains(c)||c===b) return; b=c; wsMark(s,wsPath(wsRC(a),wsRC(b))||[wsRC(a)]); };
+    const up=()=>{ document.removeEventListener('pointermove',move); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',up);
+      if(b!==a){ if(s._start){ s._start.classList.remove('ws-start'); s._start=null; } wsFinish(s,a,b); }
+      else { wsMark(s,null); wsClick(a); } };
+    document.addEventListener('pointermove',move); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',up);
+  });
+  host.addEventListener('click',e=>{ if(e.detail!==0) return; const c=e.target.closest('.ws-cell'); if(c) wsClick(c); });  /* Enter/Leertaste */
+}
+
+/* ---------- Kurze „Plopp"-Animation für gefüllte Lücken/Zonen ---------- */
+function bsPop(el){ el.classList.remove('bs-pop'); el.getBoundingClientRect(); el.classList.add('bs-pop'); setTimeout(()=>el.classList.remove('bs-pop'),380); }
+
+/* ---------- Ziehen von Wortkarten (Lückentext) und Begriffen (Zuordnung) ----------
+   Klicken bleibt die barrierearme Grundbedienung. Zusätzlich: Karte mit Maus oder
+   Finger greifen, über die Lücke/Zone ziehen (sie leuchtet auf) und loslassen – die
+   Karte gleitet hinein. Daneben losgelassen gleitet sie zurück. */
+function chipDrag(s,chipSel,targetSel,placeFn){
+  if(s.dataset.chipdrag) return; s.dataset.chipdrag='1';
+  s.addEventListener('pointerdown',e=>{
+    const chip=e.target.closest(chipSel);
+    if(!chip||!s.contains(chip)||chip.classList.contains('used')||(e.pointerType==='mouse'&&e.button!==0)) return;
+    const sx=e.clientX, sy=e.clientY, r=chip.getBoundingClientRect(); let ghost=null, over=null;
+    const move=ev=>{
+      if(!ghost){ if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6) return;
+        ghost=chip.cloneNode(true); ghost.removeAttribute('onclick'); ghost.classList.remove('sel'); ghost.classList.add('drag-ghost');
+        ghost.style.left=r.left+'px'; ghost.style.top=r.top+'px'; ghost.style.width=r.width+'px';
+        document.body.appendChild(ghost); chip.classList.add('drag-src'); }
+      ev.preventDefault();
+      ghost.style.transform='translate('+(ev.clientX-sx)+'px,'+(ev.clientY-sy)+'px) rotate(-2deg) scale(1.05)';
+      const el=document.elementFromPoint(ev.clientX,ev.clientY), t=el?el.closest(targetSel):null, ok=(t&&s.contains(t))?t:null;
+      if(ok!==over){ if(over) over.classList.remove('dragover'); over=ok; if(over) over.classList.add('dragover'); }
+    };
+    const up=()=>{
+      document.removeEventListener('pointermove',move); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',up);
+      if(!ghost) return;                                   /* nur geklickt – onclick übernimmt */
+      s._noClick=true; setTimeout(()=>{ s._noClick=false; },60);
+      chip.classList.remove('drag-src');
+      if(over){ const tr=over.getBoundingClientRect(); over.classList.remove('dragover');
+        s._sel=chip; placeFn(over);
+        ghost.style.transition='transform .18s ease, opacity .18s ease';
+        ghost.style.transform='translate('+(tr.left+tr.width/2-r.left-r.width/2)+'px,'+(tr.top+tr.height/2-r.top-r.height/2)+'px) scale(.85)';
+        ghost.style.opacity='0';
+      } else { ghost.style.transition='transform .25s ease'; ghost.style.transform='translate(0,0)'; }
+      const g=ghost; setTimeout(()=>g.remove(),280);
+    };
+    document.addEventListener('pointermove',move,{passive:false}); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',up);
+  });
+  /* den Klick unterdrücken, den der Browser nach dem Loslassen noch schickt */
+  s.addEventListener('click',e=>{ if(s._noClick){ e.stopPropagation(); e.preventDefault(); s._noClick=false; } },true);
+}
+function initMatchDnD(s){ chipDrag(s,'.m-chip','.m-zone',matchPlace); }
+function initDtwDnD(s){ chipDrag(s,'.dtw-word','.dtw-gap',dtwPlace); }
+
+/* ---------- Sortieren per Ziehen (Maus und Touch), Nachbarn gleiten animiert zur Seite ---------- */
+function initSortDnD(s){
+  const list=s.querySelector('.sort-list'); if(!list||list.dataset.dnd) return; list.dataset.dnd='1';
+  list.addEventListener('pointerdown',e=>{
+    const item=e.target.closest('.sort-item');
+    if(!item||e.target.closest('button')||(e.pointerType==='mouse'&&e.button!==0)) return;
+    e.preventDefault();
+    const startY=e.clientY, startTop=item.offsetTop;
+    item.classList.add('dragging'); item.style.transition='none';
+    s.querySelectorAll('.sort-item').forEach(i=>i.classList.remove('s-ok'));
+    const move=ev=>{
+      const want=startTop+(ev.clientY-startY);
+      for(let guard=0;guard<20;guard++){
+        const prev=item.previousElementSibling, next=item.nextElementSibling;
+        if(prev && want < prev.offsetTop+prev.offsetHeight/2) sortFlip(list,()=>list.insertBefore(item,prev));
+        else if(next && want+item.offsetHeight > next.offsetTop+next.offsetHeight/2) sortFlip(list,()=>list.insertBefore(next,item));
+        else break;
+      }
+      item.style.transform='translateY('+(want-item.offsetTop)+'px)';
+    };
+    const up=()=>{
+      document.removeEventListener('pointermove',move); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',up);
+      item.classList.remove('dragging'); item.style.transition='transform .2s ease'; item.style.transform='';
+    };
+    document.addEventListener('pointermove',move); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',up);
+  });
+}
+
+/* ---------- Init: alle Bausteine initialisieren ---------- */
+function initBausteine(){ document.querySelectorAll('.baustein').forEach(function(s){ const t=s.dataset.type;
+  if(t==='memory') memBuild(s); else if(t==='flashcards') fcBuild(s); else if(t==='crossword') cwBuild(s); else if(t==='wordsearch') wsBuild(s);
+  else if(t==='match') initMatchDnD(s); else if(t==='sort') initSortDnD(s); else if(t==='dtw') initDtwDnD(s); }); }
+if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',initBausteine); } else { initBausteine(); }
+
+
+quizFeedback["kbq1"] = {"ok": "✅ <strong>Richtig!</strong> Osmose: Wasser strömt durch die selektiv permeable Membran zur höheren Konzentration gelöster Teilchen.", "ng": "❌ <strong>Nicht ganz.</strong> Wasser wird nicht aktiv gepumpt und nicht in Vesikeln aufgenommen.", "hint": "Denken Sie an die Plasmolyse."};
+quizFeedback["kbq4"] = {"ok": "✅ <strong>Richtig!</strong> Aktiver Transport ist selektiv und funktioniert auch gegen das Gefälle.", "ng": "❌ <strong>Nicht ganz.</strong> Ionen passieren Membranen über Kanäle und Carrier; Wasser wird nicht mit ATP transportiert.", "hint": "Was ist der Vorteil von Carriern und Pumpen gegenüber Diffusion?"};
+quizFeedback["kbq5"] = {"ok": "✅ <strong>Richtig!</strong> Die Bodenluft wird verdrängt – ohne Sauerstoff keine Zellatmung.", "ng": "❌ <strong>Nicht ganz.</strong> Die Zellwand verhindert das Platzen.", "hint": "Auch Wurzeln atmen."};
+quizFeedback["kbq9"] = {"ok": "✅ <strong>Richtig!</strong> Kohäsion hält die Wassermoleküle zusammen.", "ng": "❌ <strong>Nicht ganz.</strong> Gefäße sind tot; der Wurzeldruck reicht nur etwa 10 m.", "hint": "Welche Kraft wirkt zwischen den Wassermolekülen?"};
+quizFeedback["kbq13"] = {"ok": "✅ <strong>Richtig!</strong> Das ist der Zielkonflikt: Wasser sparen kostet Fotosynthese.", "ng": "❌ <strong>Nicht ganz.</strong> CO₂ gelangt nur über die Spaltöffnungen ins Blatt.", "hint": "Was kommt durch den Spalt herein?"};
+quizFeedback["kbq20"] = {"ok": "✅ <strong>Richtig!</strong> Nur der Transpirationssog (mit Kohäsion) reicht über 100 m.", "ng": "❌ <strong>Nicht ganz.</strong> Wurzeldruck ≈ 10 m, Kapillarkräfte ≈ 0,8 m.", "hint": "Welche Kraft hat die größte Reichweite?"};
+quizFeedback["kbq21"] = {"ok": "✅ <strong>Richtig!</strong> Der Caspary-Streifen sperrt den Weg durch die Zellwände.", "ng": "❌ <strong>Nicht ganz.</strong> Wurzelhaube und Mark liegen nicht auf diesem Weg.", "hint": "Welche Zellschicht hat einen korkartigen Streifen?"};
+
+</script>
+</body>
+</html>
