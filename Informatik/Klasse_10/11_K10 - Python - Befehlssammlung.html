@@ -1868,9 +1868,9 @@ print(meine_liste)</div>
 fenster = turtle.Screen()     # Zeichenfenster öffnen
 fenster.bgcolor("white")      # Hintergrundfarbe festlegen
 
-t = turtle.Turtle()           # Schildkröte erzeugen und in t speichern
-t.shape("turtle")             # als Schildkröte anzeigen
-t.speed(3)                    # Tempo: 1 = langsam, 10 = schnell, 0 = sofort
+jeremy = turtle.Turtle()      # Schildkröte Jeremy erzeugen
+jeremy.shape("turtle")        # als Schildkröte anzeigen
+jeremy.speed(3)               # Tempo: 1 = langsam, 10 = schnell, 0 = sofort
 
 # ---------- Hier kommt dein Programm hin ----------
 
@@ -1885,7 +1885,7 @@ turtle.done()                 # Fenster offen lassen (immer die letzte Zeile)</d
           <table>
             <tr><td><code>import turtle</code></td><td>lädt das Modul, damit seine Befehle bekannt sind</td></tr>
             <tr><td><code>turtle.Screen()</code></td><td>öffnet das Zeichenfenster</td></tr>
-            <tr><td><code>turtle.Turtle()</code></td><td>erzeugt eine Schildkröte, die in der Variable <code>t</code> gespeichert wird</td></tr>
+            <tr><td><code>turtle.Turtle()</code></td><td>erzeugt die Schildkröte Jeremy, die in der Variable <code>jeremy</code> gespeichert wird</td></tr>
             <tr><td><code>turtle.done()</code></td><td>hält das Fenster offen, bis man es schließt</td></tr>
           </table>
         </div>
@@ -1896,7 +1896,7 @@ turtle.done()                 # Fenster offen lassen (immer die letzte Zeile)</d
               ^^^^^^^^^^^^^
 AttributeError: partially initialized module 'turtle' has no attribute 'Screen' (most likely due to a circular import)</div>
         <p class="caption">So sieht die Fehlermeldung aus, wenn die Datei <code>turtle.py</code> heißt. Je nach Python-Version kann der Text etwas anders lauten.</p>
-        <div class="callout callout-info"><span>Python unterscheidet Groß- und Kleinschreibung: <code>turtle.Turtle()</code> und <code>turtle.Screen()</code> beginnen mit einem <strong>großen</strong> Buchstaben, alle Methoden wie <code>t.forward()</code> werden <strong>klein</strong> geschrieben.</span></div>
+        <div class="callout callout-info"><span>Python unterscheidet Groß- und Kleinschreibung: <code>turtle.Turtle()</code> und <code>turtle.Screen()</code> beginnen mit einem <strong>großen</strong> Buchstaben, alle Methoden wie <code>jeremy.forward()</code> werden <strong>klein</strong> geschrieben.</span></div>
       </div>
     </section>
 
@@ -1918,12 +1918,12 @@ AttributeError: partially initialized module 'turtle' has no attribute 'Screen' 
           <div class="hefter-label">Definition</div>
           <p>Ein <strong>Modul</strong> ist eine Sammlung fertiger Befehle, die schon jemand anderes programmiert hat. Mit <code>import</code> wird ein Modul in das eigene Programm geladen, danach kann man seine Befehle nutzen.</p>
           <p>Das Modul <strong>turtle</strong> gehört fest zu Python. Damit steuert man eine Schildkröte über eine Zeichenfläche. Sie trägt einen Stift und zeichnet beim Laufen eine Linie. So entstehen aus einfachen Befehlen ganze Bilder.</p>
-          <p>Mit <code>t = turtle.Turtle()</code> entsteht eine Schildkröte, ein sogenanntes <span class="tt" data-tip="Ein Ding im Programm, das Daten speichert und eigene Befehle (Methoden) mitbringt. Die Schildkröte t merkt sich z. B. ihre Position, Richtung und Stiftfarbe.">Objekt</span>. Was sie kann, steckt in ihren <strong>Methoden</strong>. Eine Methode wird mit einem <strong>Punkt</strong> an das Objekt angehängt.</p>
+          <p>Mit <code>jeremy = turtle.Turtle()</code> entsteht eine Schildkröte namens Jeremy, ein sogenanntes <span class="tt" data-tip="Ein Ding im Programm, das Daten speichert und eigene Befehle (Methoden) mitbringt. Jeremy merkt sich z. B. ihre Position, Richtung und Stiftfarbe.">Objekt</span>. Was sie kann, steckt in ihren <strong>Methoden</strong>. Eine Methode wird mit einem <strong>Punkt</strong> an das Objekt angehängt.</p>
         </div>
         <p class="code-label">Beispiel: Objekt . Methode ( Wert )</p>
         <div class="code-wrap">
-          <div class="code">t.forward(100)    # „Schildkröte t, geh 100 Schritte vorwärts!“
-t.left(90)        # „Schildkröte t, dreh dich um 90 Grad nach links!“</div>
+          <div class="code">jeremy.forward(100)    # „Jeremy, geh 100 Schritte vorwärts!“
+jeremy.left(90)        # „Jeremy, dreh dich um 90 Grad nach links!“</div>
           <button class="code-copy-btn">kopieren</button>
         </div>
         <p class="caption">Die Schreibweise mit dem Punkt kennst du schon von den <a class="fach" href="#def-listenmethoden" onclick="gotoBegriff(event,1,'def-listenmethoden')" data-tip="Listenmethoden werden mit einem Punkt an die Liste angehängt, z. B. meine_liste.append(a).">Listenmethoden</a> wie <code>meine_liste.append(a)</code>.</p>
@@ -1984,10 +1984,10 @@ t.left(90)        # „Schildkröte t, dreh dich um 90 Grad nach links!“</div>
           <div class="hefter-label">Übersicht</div>
           <table class="vergleich-tabelle">
             <tr><th>Methode</th><th>Kurzform</th><th>Bedeutung</th></tr>
-            <tr><td><code>t.forward(strecke)</code></td><td><code>t.fd()</code></td><td>geht die Strecke in Blickrichtung vorwärts</td></tr>
-            <tr><td><code>t.backward(strecke)</code></td><td><code>t.bk()</code></td><td>geht die Strecke rückwärts, ohne sich umzudrehen</td></tr>
-            <tr><td><code>t.left(winkel)</code></td><td><code>t.lt()</code></td><td>dreht sich um den Winkel nach links</td></tr>
-            <tr><td><code>t.right(winkel)</code></td><td><code>t.rt()</code></td><td>dreht sich um den Winkel nach rechts</td></tr>
+            <tr><td><code>jeremy.forward(strecke)</code></td><td><code>jeremy.fd()</code></td><td>geht die Strecke in Blickrichtung vorwärts</td></tr>
+            <tr><td><code>jeremy.backward(strecke)</code></td><td><code>jeremy.bk()</code></td><td>geht die Strecke rückwärts, ohne sich umzudrehen</td></tr>
+            <tr><td><code>jeremy.left(winkel)</code></td><td><code>jeremy.lt()</code></td><td>dreht sich um den Winkel nach links</td></tr>
+            <tr><td><code>jeremy.right(winkel)</code></td><td><code>jeremy.rt()</code></td><td>dreht sich um den Winkel nach rechts</td></tr>
           </table>
         </div>
 
@@ -1995,14 +1995,14 @@ t.left(90)        # „Schildkröte t, dreh dich um 90 Grad nach links!“</div>
         <div class="algo-row">
           <div class="algo-text">
             <div class="code-wrap">
-              <div class="code">t.forward(100)   # Seite 1
-t.left(90)
-t.forward(100)   # Seite 2
-t.left(90)
-t.forward(100)   # Seite 3
-t.left(90)
-t.forward(100)   # Seite 4
-t.left(90)</div>
+              <div class="code">jeremy.forward(100)   # Seite 1
+jeremy.left(90)
+jeremy.forward(100)   # Seite 2
+jeremy.left(90)
+jeremy.forward(100)   # Seite 3
+jeremy.left(90)
+jeremy.forward(100)   # Seite 4
+jeremy.left(90)</div>
               <button class="code-copy-btn">kopieren</button>
             </div>
           </div>
@@ -2019,8 +2019,8 @@ t.left(90)</div>
         <p class="code-label">2 · Dasselbe Quadrat mit einer Zählschleife</p>
         <div class="code-wrap">
           <div class="code">for i in range(4):     # 4 Seiten, also 4 Wiederholungen
-    t.forward(100)
-    t.left(90)</div>
+    jeremy.forward(100)
+    jeremy.left(90)</div>
           <button class="code-copy-btn">kopieren</button>
         </div>
         <p class="caption">Mit einer <a class="fach" href="#def-for" onclick="gotoBegriff(event,0,'def-for')" data-tip="Zählschleife: wiederholt Anweisungen eine festgelegte Anzahl von Malen; i durchläuft die Werte von range().">Zählschleife</a> werden aus acht Zeilen drei. Für ein Vieleck mit mehr Ecken ändert man nur die Zahl in <code>range()</code> und den Winkel.</p>
@@ -2049,24 +2049,24 @@ t.left(90)</div>
           <div class="hefter-label">Übersicht</div>
           <table class="vergleich-tabelle">
             <tr><th>Methode</th><th>Kurzform</th><th>Bedeutung</th></tr>
-            <tr><td><code>t.penup()</code></td><td><code>t.up()</code></td><td>Stift anheben: Die Schildkröte läuft, ohne zu zeichnen</td></tr>
-            <tr><td><code>t.pendown()</code></td><td><code>t.down()</code></td><td>Stift absetzen: Ab jetzt wird wieder gezeichnet</td></tr>
-            <tr><td><code>t.pensize(breite)</code></td><td><code>t.width()</code></td><td>legt die Strichdicke in Pixeln fest</td></tr>
-            <tr><td><code>t.pencolor(farbe)</code></td><td></td><td>legt die Stiftfarbe fest</td></tr>
+            <tr><td><code>jeremy.penup()</code></td><td><code>jeremy.up()</code></td><td>Stift anheben: Die Schildkröte läuft, ohne zu zeichnen</td></tr>
+            <tr><td><code>jeremy.pendown()</code></td><td><code>jeremy.down()</code></td><td>Stift absetzen: Ab jetzt wird wieder gezeichnet</td></tr>
+            <tr><td><code>jeremy.pensize(breite)</code></td><td><code>jeremy.width()</code></td><td>legt die Strichdicke in Pixeln fest</td></tr>
+            <tr><td><code>jeremy.pencolor(farbe)</code></td><td></td><td>legt die Stiftfarbe fest</td></tr>
           </table>
         </div>
         <p class="code-label">Beispiel: zwei Striche mit einer Lücke</p>
         <div class="code-wrap">
-          <div class="code">t.pensize(5)          # dicker Stift
-t.pencolor("red")
-t.forward(80)         # roter Strich
+          <div class="code">jeremy.pensize(5)          # dicker Stift
+jeremy.pencolor("red")
+jeremy.forward(80)         # roter Strich
 
-t.penup()             # Stift hoch
-t.forward(40)         # Lücke, hier wird nicht gezeichnet
-t.pendown()           # Stift wieder runter
+jeremy.penup()             # Stift hoch
+jeremy.forward(40)         # Lücke, hier wird nicht gezeichnet
+jeremy.pendown()           # Stift wieder runter
 
-t.pencolor("blue")
-t.forward(80)         # blauer Strich</div>
+jeremy.pencolor("blue")
+jeremy.forward(80)         # blauer Strich</div>
           <button class="code-copy-btn">kopieren</button>
         </div>
         <div class="callout callout-info"><span><strong>Farben</strong> werden als englisches Wort in Anführungszeichen angegeben, z. B. <code>"red"</code>, <code>"blue"</code>, <code>"green"</code>, <code>"yellow"</code>, <code>"orange"</code>, <code>"purple"</code>, <code>"pink"</code>, <code>"brown"</code>, <code>"black"</code>, <code>"white"</code> oder <code>"gold"</code>.</span></div>
@@ -2083,20 +2083,20 @@ t.forward(80)         # blauer Strich</div>
           <div class="hefter-label">Übersicht</div>
           <table class="vergleich-tabelle">
             <tr><th>Methode</th><th>Bedeutung</th></tr>
-            <tr><td><code>t.fillcolor(farbe)</code></td><td>legt die Füllfarbe fest</td></tr>
-            <tr><td><code>t.color(stift, füllung)</code></td><td>legt Stiftfarbe und Füllfarbe auf einmal fest</td></tr>
-            <tr><td><code>t.begin_fill()</code></td><td>vor dem Zeichnen der Figur: „Ab hier wird gefüllt.“</td></tr>
-            <tr><td><code>t.end_fill()</code></td><td>nach dem Zeichnen der Figur: Jetzt wird die Fläche ausgemalt.</td></tr>
+            <tr><td><code>jeremy.fillcolor(farbe)</code></td><td>legt die Füllfarbe fest</td></tr>
+            <tr><td><code>jeremy.color(stift, füllung)</code></td><td>legt Stiftfarbe und Füllfarbe auf einmal fest</td></tr>
+            <tr><td><code>jeremy.begin_fill()</code></td><td>vor dem Zeichnen der Figur: „Ab hier wird gefüllt.“</td></tr>
+            <tr><td><code>jeremy.end_fill()</code></td><td>nach dem Zeichnen der Figur: Jetzt wird die Fläche ausgemalt.</td></tr>
           </table>
         </div>
         <p class="code-label">Beispiel: ein goldener Kreis</p>
         <div class="algo-row">
           <div class="algo-text">
             <div class="code-wrap">
-              <div class="code">t.color("black", "gold")   # Stift schwarz, Füllung gold
-t.begin_fill()             # Füllen beginnen
-t.circle(50)               # Figur zeichnen
-t.end_fill()               # Fläche ausmalen</div>
+              <div class="code">jeremy.color("black", "gold")   # Stift schwarz, Füllung gold
+jeremy.begin_fill()             # Füllen beginnen
+jeremy.circle(50)               # Figur zeichnen
+jeremy.end_fill()               # Fläche ausmalen</div>
               <button class="code-copy-btn">kopieren</button>
             </div>
           </div>
@@ -2109,7 +2109,7 @@ t.end_fill()               # Fläche ausmalen</div>
             </svg>
           </div>
         </div>
-        <div class="callout callout-warn"><span>Ohne <code>t.end_fill()</code> wird die Figur zwar gezeichnet, aber <strong>nicht ausgemalt</strong>. Die Figur, die gefüllt werden soll, muss komplett zwischen <code>begin_fill()</code> und <code>end_fill()</code> stehen.</span></div>
+        <div class="callout callout-warn"><span>Ohne <code>jeremy.end_fill()</code> wird die Figur zwar gezeichnet, aber <strong>nicht ausgemalt</strong>. Die Figur, die gefüllt werden soll, muss komplett zwischen <code>begin_fill()</code> und <code>end_fill()</code> stehen.</span></div>
       </div>
 
       </div>
@@ -2132,9 +2132,9 @@ t.end_fill()               # Fläche ausmalen</div>
           <div class="hefter-label">Übersicht</div>
           <table class="vergleich-tabelle">
             <tr><th>Methode</th><th>Bedeutung</th></tr>
-            <tr><td><code>t.goto(x, y)</code></td><td>läuft direkt zum Punkt <code>(x | y)</code></td></tr>
-            <tr><td><code>t.home()</code></td><td>läuft zurück zur Mitte <code>(0 | 0)</code> und schaut wieder nach rechts</td></tr>
-            <tr><td><code>t.setheading(winkel)</code></td><td>dreht sich in eine feste Richtung, egal wohin sie vorher geschaut hat</td></tr>
+            <tr><td><code>jeremy.goto(x, y)</code></td><td>läuft direkt zum Punkt <code>(x | y)</code></td></tr>
+            <tr><td><code>jeremy.home()</code></td><td>läuft zurück zur Mitte <code>(0 | 0)</code> und schaut wieder nach rechts</td></tr>
+            <tr><td><code>jeremy.setheading(winkel)</code></td><td>dreht sich in eine feste Richtung, egal wohin sie vorher geschaut hat</td></tr>
           </table>
           <table class="vergleich-tabelle">
             <tr><th>Winkel bei <code>setheading()</code></th><th><code>0</code></th><th><code>90</code></th><th><code>180</code></th><th><code>270</code></th></tr>
@@ -2143,17 +2143,17 @@ t.end_fill()               # Fläche ausmalen</div>
         </div>
         <p class="code-label">Beispiel: an einer anderen Stelle weiterzeichnen</p>
         <div class="code-wrap">
-          <div class="code">t.forward(100)        # Linie von (0 | 0) nach (100 | 0)
+          <div class="code">jeremy.forward(100)        # Linie von (0 | 0) nach (100 | 0)
 
-t.penup()             # Stift hoch, damit beim Springen keine Linie entsteht
-t.goto(-100, 50)      # zum Punkt (-100 | 50)
-t.pendown()
+jeremy.penup()             # Stift hoch, damit beim Springen keine Linie entsteht
+jeremy.goto(-100, 50)      # zum Punkt (-100 | 50)
+jeremy.pendown()
 
-t.setheading(270)     # nach unten schauen
-t.forward(100)        # senkrechte Linie nach unten</div>
+jeremy.setheading(270)     # nach unten schauen
+jeremy.forward(100)        # senkrechte Linie nach unten</div>
           <button class="code-copy-btn">kopieren</button>
         </div>
-        <div class="callout callout-warn"><span>Auch bei <code>goto()</code> und <code>home()</code> zeichnet die Schildkröte, solange der Stift unten ist. Wer nur springen will, hebt vorher mit <code>t.penup()</code> den Stift an.</span></div>
+        <div class="callout callout-warn"><span>Auch bei <code>goto()</code> und <code>home()</code> zeichnet die Schildkröte, solange der Stift unten ist. Wer nur springen will, hebt vorher mit <code>jeremy.penup()</code> den Stift an.</span></div>
       </div>
 
       </div>
@@ -2176,25 +2176,25 @@ t.forward(100)        # senkrechte Linie nach unten</div>
           <div class="hefter-label">Übersicht</div>
           <table class="vergleich-tabelle">
             <tr><th>Methode</th><th>Bedeutung</th></tr>
-            <tr><td><code>t.circle(radius)</code></td><td>zeichnet einen Kreis mit dem angegebenen Radius</td></tr>
-            <tr><td><code>t.circle(radius, winkel)</code></td><td>zeichnet nur einen Kreisbogen, z. B. mit <code>180</code> einen Halbkreis</td></tr>
-            <tr><td><code>t.dot(groesse, farbe)</code></td><td>setzt einen ausgefüllten Punkt mit dem angegebenen Durchmesser</td></tr>
-            <tr><td><code>t.write(text)</code></td><td>schreibt einen Text an die aktuelle Position</td></tr>
+            <tr><td><code>jeremy.circle(radius)</code></td><td>zeichnet einen Kreis mit dem angegebenen Radius</td></tr>
+            <tr><td><code>jeremy.circle(radius, winkel)</code></td><td>zeichnet nur einen Kreisbogen, z. B. mit <code>180</code> einen Halbkreis</td></tr>
+            <tr><td><code>jeremy.dot(groesse, farbe)</code></td><td>setzt einen ausgefüllten Punkt mit dem angegebenen Durchmesser</td></tr>
+            <tr><td><code>jeremy.write(text)</code></td><td>schreibt einen Text an die aktuelle Position</td></tr>
           </table>
         </div>
         <p class="code-label">Beispiel</p>
         <div class="code-wrap">
-          <div class="code">t.circle(80)                  # Kreis mit Radius 80
+          <div class="code">jeremy.circle(80)                  # Kreis mit Radius 80
 
-t.penup()
-t.goto(0, 80)                 # in die Kreismitte springen
-t.dot(20, "red")              # roter Punkt, 20 Pixel groß
+jeremy.penup()
+jeremy.goto(0, 80)                 # in die Kreismitte springen
+jeremy.dot(20, "red")              # roter Punkt, 20 Pixel groß
 
-t.goto(0, -40)                # unter den Kreis springen
-t.write("Hallo!", align="center", font=("Arial", 16, "normal"))</div>
+jeremy.goto(0, -40)                # unter den Kreis springen
+jeremy.write("Hallo!", align="center", font=("Arial", 16, "normal"))</div>
           <button class="code-copy-btn">kopieren</button>
         </div>
-        <div class="callout callout-info"><span><strong>Wo liegt der Kreis?</strong> Die Kreismitte liegt immer um den Radius <strong>links</strong> von der Schildkröte. Schaut sie nach rechts, entsteht der Kreis also <strong>oberhalb</strong> von ihr. Mit einem negativen Radius, z. B. <code>t.circle(-80)</code>, liegt er rechts von ihr.</span></div>
+        <div class="callout callout-info"><span><strong>Wo liegt der Kreis?</strong> Die Kreismitte liegt immer um den Radius <strong>links</strong> von der Schildkröte. Schaut sie nach rechts, entsteht der Kreis also <strong>oberhalb</strong> von ihr. Mit einem negativen Radius, z. B. <code>jeremy.circle(-80)</code>, liegt er rechts von ihr.</span></div>
         <p class="caption">Bei <code>write()</code> gibt <code>align</code> an, wie der Text ausgerichtet wird (<code>"left"</code>, <code>"center"</code>, <code>"right"</code>). <code>font</code> legt Schriftart, Schriftgröße und Stil (<code>"normal"</code>, <code>"bold"</code>, <code>"italic"</code>) fest.</p>
       </div>
 
@@ -2219,13 +2219,13 @@ t.write("Hallo!", align="center", font=("Arial", 16, "normal"))</div>
           <div class="hefter-label">Übersicht</div>
           <table class="vergleich-tabelle">
             <tr><th>Methode</th><th>Kurzform</th><th>Bedeutung</th></tr>
-            <tr><td><code>t.shape(form)</code></td><td></td><td>Aussehen: <code>"turtle"</code>, <code>"arrow"</code>, <code>"circle"</code>, <code>"square"</code>, <code>"triangle"</code> oder <code>"classic"</code></td></tr>
-            <tr><td><code>t.speed(tempo)</code></td><td></td><td>Tempo von <code>1</code> (langsam) bis <code>10</code> (schnell)</td></tr>
-            <tr><td><code>t.hideturtle()</code></td><td><code>t.ht()</code></td><td>versteckt die Schildkröte, die Zeichnung bleibt</td></tr>
-            <tr><td><code>t.showturtle()</code></td><td><code>t.st()</code></td><td>zeigt die Schildkröte wieder an</td></tr>
+            <tr><td><code>jeremy.shape(form)</code></td><td></td><td>Aussehen: <code>"turtle"</code>, <code>"arrow"</code>, <code>"circle"</code>, <code>"square"</code>, <code>"triangle"</code> oder <code>"classic"</code></td></tr>
+            <tr><td><code>jeremy.speed(tempo)</code></td><td></td><td>Tempo von <code>1</code> (langsam) bis <code>10</code> (schnell)</td></tr>
+            <tr><td><code>jeremy.hideturtle()</code></td><td><code>jeremy.ht()</code></td><td>versteckt die Schildkröte, die Zeichnung bleibt</td></tr>
+            <tr><td><code>jeremy.showturtle()</code></td><td><code>jeremy.st()</code></td><td>zeigt die Schildkröte wieder an</td></tr>
           </table>
         </div>
-        <div class="callout callout-info"><span><strong>Sonderfall:</strong> <code>t.speed(0)</code> ist <strong>nicht</strong> die langsamste Stufe, sondern die schnellste. Die Schildkröte zeichnet dann ohne Animation, das Bild ist sofort fertig. Praktisch bei großen Bildern.</span></div>
+        <div class="callout callout-info"><span><strong>Sonderfall:</strong> <code>jeremy.speed(0)</code> ist <strong>nicht</strong> die langsamste Stufe, sondern die schnellste. Die Schildkröte zeichnet dann ohne Animation, das Bild ist sofort fertig. Praktisch bei großen Bildern.</span></div>
       </div>
 
       <!-- ---------- Fenster ---------- -->
@@ -2273,8 +2273,8 @@ fenster.title("Mein erstes Turtle-Bild")</div>
         <div class="quiz-item">
           <div class="quiz-q">1. Was zeichnet dieses Programm?</div>
           <div class="code">for i in range(6):
-    t.forward(50)
-    t.left(60)</div>
+    jeremy.forward(50)
+    jeremy.left(60)</div>
           <div class="quiz-opts" style="margin-top:12px;">
             <button class="quiz-btn" onclick="quizCheck('tu1', this, 'w')">ein gleichseitiges Dreieck</button>
             <button class="quiz-btn" onclick="quizCheck('tu1', this, 'c')">ein regelmäßiges Sechseck</button>
@@ -2286,8 +2286,8 @@ fenster.title("Mein erstes Turtle-Bild")</div>
         <div class="quiz-item">
           <div class="quiz-q">2. Was zeichnet dieses Programm?</div>
           <div class="code">for i in range(3):
-    t.forward(100)
-    t.left(60)</div>
+    jeremy.forward(100)
+    jeremy.left(60)</div>
           <div class="quiz-opts" style="margin-top:12px;">
             <button class="quiz-btn" onclick="quizCheck('tu2', this, 'w')">ein geschlossenes, gleichseitiges Dreieck</button>
             <button class="quiz-btn" onclick="quizCheck('tu2', this, 'c')">eine offene Figur: ein halbes Sechseck</button>
@@ -2299,10 +2299,10 @@ fenster.title("Mein erstes Turtle-Bild")</div>
         <div class="quiz-item">
           <div class="quiz-q">3. Was zeichnet dieses Programm?</div>
           <div class="code">for i in range(5):
-    t.forward(20)
-    t.penup()
-    t.forward(20)
-    t.pendown()</div>
+    jeremy.forward(20)
+    jeremy.penup()
+    jeremy.forward(20)
+    jeremy.pendown()</div>
           <div class="quiz-opts" style="margin-top:12px;">
             <button class="quiz-btn" onclick="quizCheck('tu3', this, 'w')">eine durchgezogene Linie, 200 Pixel lang</button>
             <button class="quiz-btn" onclick="quizCheck('tu3', this, 'c')">eine gestrichelte Linie aus 5 Strichen</button>
@@ -4648,6 +4648,310 @@ else:
     if guthaben &lt; 5:                            # 2. Verzweigung, liegt im else-Zweig
         print("Bitte bald aufladen!")</div>
                   <p>24.3: 10 / 30 → Neues Guthaben: 7.3 € · 10 / 70 → Neues Guthaben: 3.7 € und „Bitte bald aufladen!“ · 3 / 50 → Es fehlen 1.5 € · 9 / 44 → Neues Guthaben: 5.04 €, ganz knapp ohne Hinweis. Dieser Test liegt direkt an der 5-€-Grenze und zeigt, ob <code>&lt;</code> richtig gewählt ist.</p></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         KATEGORIE: Aufgaben Turtle
+         ============================================================ -->
+    <section class="kategorie" id="kat-uebung-turtle">
+      <h2>Aufgaben Turtle <span class="tag-neu">❗ Neu</span></h2>
+
+      <!-- ---------- Aufgabe 25 ---------- -->
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>25. Geometrische Grundformen <span class="tag-neu">❗ Neu</span></span><span class="acc-icon">▼</span>
+          </button>
+          <div class="acc-body"><div class="acc-body-inner">
+
+            <p><strong>Situation:</strong> Jeremy soll geometrische Grundformen zeichnen. Für jede Form brauchst du eine Schleife, die die Seiten nacheinander zeichnet.</p>
+
+            <p>Zeichne mithilfe des Moduls turtle folgende Grundformen. Verwende für jede Form eine Schleife.</p>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">25.1</span>Quadrat mit der Seitenlänge <code>a = 100</code></p>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">25.2</span>Rechteck mit den Seitenlängen <code>a = 100</code> und <code>b = 200</code></p>
+            </div>
+
+            <div class="niveau">
+              <div class="algo-row">
+                <div class="algo-text">
+                  <p><span class="aufgaben-nr">25.3</span>Gleichschenkliges Dreieck mit der Schenkellänge <code>a = 100</code> und dem Winkel <code>alpha = 120</code> zwischen den beiden Schenkeln</p>
+                </div>
+                <div class="algo-pap">
+                  <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skizze: gleichschenkliges Dreieck, zwei Schenkel der Länge a, zwischen ihnen oben der Winkel alpha gleich 120 Grad, unten die Basis">
+                    <rect x="4" y="4" width="292" height="142" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+                    <polygon points="55,118 245,118 150,63" fill="none" stroke="var(--text)" stroke-width="2.5"/>
+                    <path d="M134.4,72 A18,18 0 0,0 165.6,72" fill="none" stroke="var(--accent)" stroke-width="2"/>
+                    <text x="150" y="100" text-anchor="middle" font-size="12" fill="var(--accent-hover)">α = 120°</text>
+                    <text x="88" y="82" text-anchor="middle" font-size="13" fill="var(--text-2)">a</text>
+                    <text x="212" y="82" text-anchor="middle" font-size="13" fill="var(--text-2)">a</text>
+                    <text x="150" y="136" text-anchor="middle" font-size="11" fill="var(--text-3)">Basis</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-info"><span><strong>Lernziel:</strong> mit einer Zählschleife geometrische Formen zeichnen und den passenden Drehwinkel bestimmen.</span></div>
+
+
+            <button class="btn btn-ghost hilfe-trigger" onclick="zeigeHilfe(this)">Hilfestellungen</button>
+            <div class="hilfe-box" data-aufgabe="a25">
+              <div class="hilfe-label">Hilfestellung</div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="2" disabled onclick="toggleHilfe(this)">Tipp 1 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Fang mit dem Quadrat an: Es hat 4 gleich lange Seiten, und nach jeder Seite dreht sich Jeremy um 90°. Diese zwei Befehle kommen in eine <a class="fach" href="#def-for" onclick="gotoBegriff(event,0,'def-for')" data-tip="Zählschleife: wiederholt Anweisungen eine festgelegte Anzahl von Malen; i durchläuft die Werte von range().">Zählschleife</a>. Wie oft muss sie laufen?</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="4" disabled onclick="toggleHilfe(this)">Tipp 2 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Beim Rechteck wechseln sich die Seiten ab: lang, kurz, lang, kurz. Zeichne deshalb in jedem Schleifendurchlauf eine Seite mit 100 <strong>und</strong> eine Seite mit 200. Wie oft muss die Schleife dann laufen?</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="6" disabled onclick="toggleHilfe(this)">Tipp 3 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Beim Dreieck zeichnet die Schleife die beiden gleich langen Schenkel, läuft also 2-mal. Jeremy dreht sich dabei nicht um 120°, sondern um den Winkel, um den er seine Laufrichtung ändert: 180° − 120° = 60°. Für die Basis merkst du dir vor der Schleife den Startpunkt mit <code>start = jeremy.pos()</code> und läufst am Ende mit <code>jeremy.goto(start)</code> dorthin zurück.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="10" disabled onclick="toggleHilfe(this)">Musterlösung <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text"><div class="code">import turtle
+
+fenster = turtle.Screen()
+jeremy = turtle.Turtle()
+jeremy.shape("turtle")
+
+# 25.1 Quadrat
+for i in range(0, 4):              # 4 gleich lange Seiten
+    jeremy.forward(100)
+    jeremy.right(90)
+
+jeremy.penup()                     # an eine freie Stelle springen
+jeremy.goto(150, 0)
+jeremy.pendown()
+
+# 25.2 Rechteck
+for i in range(0, 2):              # 2-mal: lange und kurze Seite
+    jeremy.forward(100)
+    jeremy.right(90)
+    jeremy.forward(200)
+    jeremy.right(90)
+
+jeremy.penup()
+jeremy.goto(-250, 0)
+jeremy.pendown()
+
+# 25.3 Gleichschenkliges Dreieck
+start = jeremy.pos()               # Startpunkt merken
+for i in range(0, 2):              # die 2 gleich langen Schenkel
+    jeremy.forward(100)
+    jeremy.right(60)               # 180° - 120° = 60°
+jeremy.goto(start)                 # Basis: zurück zum Start
+
+turtle.done()</div>
+                  <p>25.1: Das Quadrat liegt rechts unterhalb vom Start, weil Jeremy nach rechts abbiegt.</p>
+                  <p>25.2: Bei einem Durchlauf entstehen zwei Seiten, also reichen 2 Durchläufe für alle 4 Seiten.</p>
+                  <p>25.3: Weil sich Jeremy jeweils um 60° dreht, entsteht an der Spitze der Winkel 120°, die beiden anderen Winkel sind je 30° groß. Die Basis ist etwa 173,2 lang. Wer sie direkt mit <code>forward()</code> zeichnen möchte, dreht Jeremy nach dem zweiten Schenkel um 150° und lässt ihn 173,2 Schritte laufen.</p></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+
+      <!-- ---------- Aufgabe 26 ---------- -->
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>26. Das Haus vom Nikolaus <span class="tag-neu">❗ Neu</span></span><span class="acc-icon">▼</span>
+          </button>
+          <div class="acc-body"><div class="acc-body-inner">
+
+            <p><strong>Situation:</strong> „Das – ist – das – Haus – vom – Ni – ko – laus.“ Bei diesem Rätsel zeichnet man ein Haus in einem Zug, also <strong>ohne den Stift abzusetzen</strong> und <strong>ohne eine Linie doppelt</strong> zu fahren. Jede Silbe ist eine Linie. Schafft Jeremy das auch?</p>
+
+            <div class="algo-row">
+              <div class="algo-text">
+                <div class="callout callout-info"><span><strong>Maße des Hauses:</strong> Die Wände bilden ein Quadrat mit der Seitenlänge 100. Die beiden Diagonalen sind etwa <code>141.4</code> lang, jede Dachseite etwa <code>70.7</code>. An der Dachspitze ist ein rechter Winkel. Jeremy startet unten links und schaut nach rechts.</span></div>
+              </div>
+              <div class="algo-pap">
+                <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Haus vom Nikolaus: Quadrat mit beiden Diagonalen und einem Dach mit rechtwinkliger Spitze, Start unten links mit Blick nach rechts">
+                  <rect x="4" y="4" width="212" height="192" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+                  <polygon points="60,170 160,170 160,70 60,70" fill="none" stroke="var(--text)" stroke-width="2.5"/>
+                  <line x1="60" y1="170" x2="160" y2="70" stroke="var(--text)" stroke-width="2.5"/>
+                  <line x1="60" y1="70" x2="160" y2="170" stroke="var(--text)" stroke-width="2.5"/>
+                  <polyline points="60,70 110,20 160,70" fill="none" stroke="var(--text)" stroke-width="2.5"/>
+                  <polygon points="72,170 50,161 55,170 50,179" fill="var(--accent)"/>
+                  <text x="42" y="190" text-anchor="middle" font-size="11" fill="var(--text-3)">Start</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">26.1</span>Plane zuerst auf Papier: In welcher Reihenfolge zeichnet Jeremy die 8 Linien? Notiere zu jeder Linie, wie lang sie ist und wie weit sich Jeremy vorher drehen muss.</p>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">26.2</span>Programmiere das Haus vom Nikolaus. Stelle das Tempo mit <code>jeremy.speed(1)</code> langsam ein, damit du verfolgen kannst, ob Jeremy wirklich in einem Zug zeichnet.</p>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">26.3</span>★ Male das Haus bunt: Wände schwarz, Diagonalen blau, Dach rot.</p>
+            </div>
+
+            <div class="callout callout-info"><span><strong>Lernziel:</strong> eine Figur in eine Folge aus Bewegungen und Drehungen zerlegen und als Sequenz programmieren.</span></div>
+
+
+            <button class="btn btn-ghost hilfe-trigger" onclick="zeigeHilfe(this)">Hilfestellungen</button>
+            <div class="hilfe-box" data-aufgabe="a26">
+              <div class="hilfe-label">Hilfestellung</div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="2" disabled onclick="toggleHilfe(this)">Tipp 1 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Nicht jede Reihenfolge klappt. Wenn du unten links startest, musst du unten rechts ankommen. Fahre mit dem Finger auf der Skizze verschiedene Wege ab, bevor du programmierst.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="4" disabled onclick="toggleHilfe(this)">Tipp 2 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Ein Weg, der klappt: einmal ringsherum um das Quadrat (unten nach rechts, rechte Wand hoch, oben nach links, linke Wand runter), dann die Diagonale nach rechts oben, das Dach hinauf zur Spitze, das Dach hinunter nach links und zum Schluss die Diagonale nach rechts unten.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="6" disabled onclick="toggleHilfe(this)">Tipp 3 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Bei diesem Weg dreht sich Jeremy immer nach links: nach jeder Wand um 90°. Vor der ersten Diagonale schaut er nach unten und muss sich um 135° drehen. Vor den letzten drei Linien sind es jeweils wieder 90°.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="10" disabled onclick="toggleHilfe(this)">Musterlösung <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text"><div class="code">import turtle
+
+fenster = turtle.Screen()
+jeremy = turtle.Turtle()
+jeremy.shape("turtle")
+jeremy.speed(1)
+
+jeremy.forward(100)      # Boden nach rechts
+jeremy.left(90)
+jeremy.forward(100)      # rechte Wand hoch
+jeremy.left(90)
+jeremy.forward(100)      # Decke nach links
+jeremy.left(90)
+jeremy.forward(100)      # linke Wand runter
+
+jeremy.left(135)
+jeremy.forward(141.4)    # Diagonale nach rechts oben
+jeremy.left(90)
+jeremy.forward(70.7)     # Dach hinauf zur Spitze
+jeremy.left(90)
+jeremy.forward(70.7)     # Dach hinunter nach links
+jeremy.left(90)
+jeremy.forward(141.4)    # Diagonale nach rechts unten
+
+turtle.done()</div>
+                  <p>26.1: Die 8 Linien in dieser Reihenfolge: 4 × Länge 100 mit je 90° links, dann 135° links und 141,4, dann jeweils 90° links und 70,7, 70,7 und 141,4. Jeremy endet unten rechts.</p>
+                  <p>26.3: Vor den Linien die Farbe wechseln: <code>jeremy.pencolor("black")</code> vor den Wänden, <code>jeremy.pencolor("blue")</code> vor jeder Diagonale und <code>jeremy.pencolor("red")</code> vor den beiden Dachseiten.</p>
+                  <p>Woher die Längen kommen: Die Diagonale eines Quadrats ist nach dem Satz des Pythagoras √(100² + 100²) ≈ 141,4 lang. Jede Dachseite ist halb so lang wie eine Diagonale, also etwa 70,7.</p></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- ---------- Aufgabe 27 ---------- -->
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>27. Der Weihnachtsstern <span class="tag-neu">❗ Neu</span></span><span class="acc-icon">▼</span>
+          </button>
+          <div class="acc-body"><div class="acc-body-inner">
+
+            <p><strong>Situation:</strong> Bald ist Weihnachten, und Jeremy will das Fenster schmücken. Er zeichnet einen Stern mit 5 Zacken, und zwar in einem Zug aus 5 gleich langen Linien.</p>
+
+            <div class="algo-row">
+              <div class="algo-text">
+                <div class="niveau">
+                  <p><span class="aufgaben-nr">27.1</span>Zeichne mit einer Schleife einen Stern mit 5 Zacken. Jede Linie ist 150 lang. Finde heraus, um wie viel Grad sich Jeremy nach jeder Linie drehen muss.</p>
+                </div>
+              </div>
+              <div class="algo-pap">
+                <svg viewBox="0 0 200 183" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ziel: ein Stern mit 5 Zacken aus 5 gleich langen Linien, die sich überkreuzen">
+                  <rect x="4" y="4" width="192" height="175" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+                  <polygon points="25,74.5 175,74.5 53.6,162.7 100,20 146.4,162.7" fill="none" stroke="#C9A227" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">27.2</span>Mach den Stern festlich: Die Linien sollen goldfarben (<code>"gold"</code>) und 5 Pixel dick sein.</p>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">27.3</span>★ Zeichne einen Sternenhimmel: Der Hintergrund ist dunkelblau (<code>"midnightblue"</code>), und am Himmel stehen drei Sterne in unterschiedlichen Größen an verschiedenen Stellen.</p>
+            </div>
+
+            <div class="callout callout-info"><span><strong>Lernziel:</strong> mit einer Zählschleife eine Figur zeichnen und den Drehwinkel aus der Gesamtdrehung bestimmen.</span></div>
+
+
+            <button class="btn btn-ghost hilfe-trigger" onclick="zeigeHilfe(this)">Hilfestellungen</button>
+            <div class="hilfe-box" data-aufgabe="a27">
+              <div class="hilfe-label">Hilfestellung</div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="2" disabled onclick="toggleHilfe(this)">Tipp 1 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Der Stern besteht aus 5 gleichen Schritten: eine Linie zeichnen, dann drehen. Diese zwei Befehle kommen in eine Zählschleife, die 5-mal läuft. Der Winkel ist größer als 90°, Jeremy dreht sich also sehr spitz.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="4" disabled onclick="toggleHilfe(this)">Tipp 2 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Beim Quadrat dreht sich Jeremy insgesamt einmal ganz herum, also um 360°. Fahre den Stern mit dem Finger ab: Hier dreht er sich insgesamt <strong>zweimal</strong> herum, also um 720°. Diese Drehung verteilt sich gleichmäßig auf die 5 Spitzen.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="6" disabled onclick="toggleHilfe(this)">Tipp 3 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">720° geteilt durch 5 ergibt 144°. Jeremy dreht sich also nach jeder Linie um 144° nach rechts. Zu 27.3: Den Hintergrund färbst du mit <code>fenster.bgcolor("midnightblue")</code>. Vor jedem Stern springst du mit <code>penup()</code>, <code>goto(x, y)</code> und <code>pendown()</code> an eine neue Stelle.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="10" disabled onclick="toggleHilfe(this)">Musterlösung <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text"><div class="code">import turtle
+
+fenster = turtle.Screen()
+jeremy = turtle.Turtle()
+jeremy.shape("turtle")
+
+jeremy.pencolor("gold")        # 27.2
+jeremy.pensize(5)
+
+for i in range(0, 5):          # 5 Zacken
+    jeremy.forward(150)
+    jeremy.right(144)          # 720° geteilt durch 5
+
+turtle.done()</div>
+                  <p>27.1: Jeremy dreht sich nach jeder Linie um 144°. Insgesamt sind das 5 · 144° = 720°, also zwei ganze Umdrehungen.</p>
+                  <p>27.3: Drei Schleifen hintereinander, vor jeder springt Jeremy an eine neue Stelle:</p>
+                  <div class="code">fenster.bgcolor("midnightblue")
+jeremy.pencolor("gold")
+jeremy.pensize(3)
+
+jeremy.penup()
+jeremy.goto(-300, 150)
+jeremy.pendown()
+for i in range(0, 5):          # kleiner Stern
+    jeremy.forward(100)
+    jeremy.right(144)
+
+jeremy.penup()
+jeremy.goto(50, 200)
+jeremy.pendown()
+for i in range(0, 5):          # großer Stern
+    jeremy.forward(150)
+    jeremy.right(144)
+
+jeremy.penup()
+jeremy.goto(-100, -150)
+jeremy.pendown()
+for i in range(0, 5):          # winziger Stern
+    jeremy.forward(60)
+    jeremy.right(144)
+
+jeremy.hideturtle()            # Jeremy versteckt sich zum Schluss</div></div>
               </div>
             </div>
           </div></div>
