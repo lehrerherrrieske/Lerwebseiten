@@ -172,6 +172,8 @@ body.lehrermodus-aktiv .acc.ausgeblendet .acc-icon{order:2;margin-left:12px;}
 .acc-body-inner{overflow:hidden;padding:0 14px;font-size:var(--fs-base);color:var(--text-2);
   line-height:1.7;transition:padding .28s ease;}
 .acc-head.open + .acc-body .acc-body-inner{padding:10px 14px;}
+/* verschachtelte Dropdowns (Übungskomplex): geschlossene innere Aufgaben ganz zuklappen */
+.acc-head:not(.open) + .acc-body > .acc-body-inner{padding:0 14px;}
 
 /* ── Reiter-Navigation (weitere Reiter folgen künftig) ── */
 .phase-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
@@ -359,6 +361,24 @@ body.lehrermodus-aktiv .lehrer-nur-aktiv{display:inline-block;}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
 .lh-foot{margin:28px 0 8px;padding-top:10px;border-top:1px solid var(--border-light, #EEEBE5);text-align:center;font-size:var(--fs-sm);color:var(--text-3, #7A736E);}@media print{.lh-foot{display:block !important;}}.lh-warn{margin:0 0 14px;padding:10px 14px;border:1.5px solid var(--warn, #C2410C);border-radius:10px;background:var(--warn-bg, #FBF1E9);color:var(--text, #111);font-size:var(--fs-base);}
+
+/* ---------- Eingabefelder mit Prüfen-Button ---------- */
+.pruef-block{margin:8px 0 4px;}
+.pruef-block p{margin:6px 0;}
+.ein{font-family:var(--mono, monospace);font-size:var(--fs-base);width:4.5em;padding:3px 8px;margin:0 2px;
+  border:1.5px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);text-align:center;}
+.ein.ein-text{width:9em;font-family:var(--font);text-align:left;}
+select.ein{width:auto;font-family:var(--font);text-align:left;}
+.ein:focus{outline:2px solid var(--accent);outline-offset:1px;}
+.ein.ok{border-color:var(--ok);background:var(--ok-bg);}
+.ein.err{border-color:var(--err);background:var(--err-bg);}
+.ein-mark{font-weight:700;margin-right:4px;}
+.ein-mark.ok{color:var(--ok);} .ein-mark.err{color:var(--err);}
+.pruef-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px;}
+.pruef-fb{font-size:var(--fs-base);font-weight:600;}
+.pruef-fb.ok{color:var(--ok);} .pruef-fb.err{color:var(--err);}
+.pruef-tabelle td{padding:4px 10px;}
+@media print{.pruef-zeile{display:none !important;}}
 </style>
 </head>
 <body>
@@ -4872,6 +4892,10 @@ turtle.done()</div>
               <div class="algo-text">
                 <div class="niveau">
                   <p><span class="aufgaben-nr">27.1</span>Zeichne mit einer Schleife einen Stern mit 5 Zacken. Jede Linie ist 150 lang. Finde heraus, um wie viel Grad sich Jeremy nach jeder Linie drehen muss.</p>
+                  <div class="pruef-block">
+                    <p>Drehwinkel nach jeder Linie: <input class="ein" type="text" data-soll="144" data-fehler="72=>Bei 72° entsteht ein Fünfeck. Beim Stern dreht sich Jeremy insgesamt zweimal herum.||36=>Das ist der Winkel in einer Sternspitze. Gesucht ist, wie weit sich Jeremy dreht." inputmode="decimal" autocomplete="off" aria-label="Drehwinkel in Grad"> °</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+                  </div>
                 </div>
               </div>
               <div class="algo-pap">
@@ -4952,6 +4976,728 @@ for i in range(0, 5):          # winziger Stern
     jeremy.right(144)
 
 jeremy.hideturtle()            # Jeremy versteckt sich zum Schluss</div></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+
+      <!-- ============================================================
+           ÜBUNGSKOMPLEX: Schleifen mit Turtle (Aufgaben 28–32)
+           ============================================================ -->
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>Übungskomplex Schleifen mit Turtle <span class="tag-neu">❗ Neu</span></span><span class="acc-icon">▼</span>
+          </button>
+          <div class="acc-body"><div class="acc-body-inner">
+
+            <p>Hier übst du Schritt für Schritt, wie Schleifen funktionieren: <strong>warum</strong> man sie braucht, <strong>was</strong> wiederholt wird und was die Zählvariable <code>i</code> macht. Bearbeite die fünf Aufgaben der Reihe nach.</p>
+            <div class="callout callout-info"><span>Bei vielen Teilaufgaben sollst du <strong>zuerst vorhersagen</strong>, was Jeremy zeichnet, und erst danach das Programm ausführen. Schummeln bringt hier nichts: Gerade dort, wo deine Vorhersage nicht stimmt, lernst du am meisten.</span></div>
+
+      <!-- ---------- Aufgabe 28 ---------- -->
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>28. Die Treppe <span class="tag-neu">❗ Neu</span></span><span class="acc-icon">▼</span>
+          </button>
+          <div class="acc-body"><div class="acc-body-inner">
+
+            <p><strong>Situation:</strong> Jeremy soll eine Treppe mit 4 Stufen zeichnen. Ein Mitschüler hat das so gelöst:</p>
+            <div class="code-wrap">
+              <div class="code">jeremy.forward(30)
+jeremy.left(90)
+jeremy.forward(30)
+jeremy.right(90)
+jeremy.forward(30)
+jeremy.left(90)
+jeremy.forward(30)
+jeremy.right(90)
+jeremy.forward(30)
+jeremy.left(90)
+jeremy.forward(30)
+jeremy.right(90)
+jeremy.forward(30)
+jeremy.left(90)
+jeremy.forward(30)
+jeremy.right(90)</div>
+              <button class="code-copy-btn">kopieren</button>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">28.1</span>Führe das Programm aus. Markiere dann den Teil des Codes, der sich immer wiederholt. Wie viele Zeilen hat dieser Teil, und wie oft kommt er vor?</p>
+              <div class="pruef-block">
+                <p>Der wiederholte Teil ist <input class="ein" type="text" data-soll="4" data-fehler="2=>Eine Stufe besteht aus einem waagerechten und einem senkrechten Stück, jeweils mit Drehung.||16=>Gesucht ist nur der Teil, der sich wiederholt, nicht das ganze Programm." inputmode="decimal" autocomplete="off" aria-label="Anzahl der Zeilen des wiederholten Teils"> Zeilen lang und kommt <input class="ein" type="text" data-soll="4" data-fehler="16=>Zähle nicht die Zeilen, sondern wie oft der ganze Block vorkommt." inputmode="decimal" autocomplete="off" aria-label="Wie oft der Teil vorkommt"> -mal vor.</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">28.2</span>Schreibe das Programm mit einer Zählschleife neu. Es darf höchstens 5 Zeilen lang sein.</p>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">28.3</span>Die Treppe soll jetzt 15 Stufen haben. Wie viele Zeilen müsste dein Mitschüler dafür schreiben? Was musst du in deinem Programm ändern?</p>
+              <div class="pruef-block">
+                <p>Ohne Schleife bräuchte man <input class="ein" type="text" data-soll="60" data-fehler="15=>Jede Stufe braucht mehrere Zeilen.||16=>Jede Stufe braucht mehrere Zeilen.||30=>Zähle noch einmal, wie viele Zeilen eine Stufe braucht." inputmode="decimal" autocomplete="off" aria-label="Anzahl der Zeilen ohne Schleife"> Zeilen.</p>
+                <p>In meinem Programm steht dann <code>for i in range(0,</code> <input class="ein" type="text" data-soll="15" data-fehler="16=>range(0, …) hört vor dem zweiten Wert auf, beginnt aber bei 0. Wie viele Durchläufe ergibt das?||14=>range(0, …) beginnt bei 0. Wie viele Durchläufe ergibt das?" inputmode="decimal" autocomplete="off" aria-label="Zahl in range"> <code>):</code></p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">28.4</span>★ Baue die Treppe so um, dass sie nach rechts unten führt.</p>
+            </div>
+
+            <div class="callout callout-info"><span><strong>Lernziel:</strong> in einer Sequenz den Teil erkennen, der sich wiederholt, und ihn mit einer Zählschleife zusammenfassen.</span></div>
+
+
+            <button class="btn btn-ghost hilfe-trigger" onclick="zeigeHilfe(this)">Hilfestellungen</button>
+            <div class="hilfe-box" data-aufgabe="a28">
+              <div class="hilfe-label">Hilfestellung</div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="2" disabled onclick="toggleHilfe(this)">Tipp 1 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Lies den Code in Blöcken: Ab welcher Zeile fängt alles wieder von vorn an? Eine Stufe besteht aus einem waagerechten und einem senkrechten Stück.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="4" disabled onclick="toggleHilfe(this)">Tipp 2 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">In die Schleife kommt der wiederholte Teil <strong>genau einmal</strong>, eingerückt. Die Zahl in <code>range()</code> legt fest, wie oft er ausgeführt wird.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="6" disabled onclick="toggleHilfe(this)">Tipp 3 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Der wiederholte Teil sind die ersten 4 Zeilen: <code>forward(30)</code>, <code>left(90)</code>, <code>forward(30)</code>, <code>right(90)</code>. Darüber steht <code>for i in range(0, 4):</code>. Zu 28.4: Tausche <code>left</code> und <code>right</code>.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="10" disabled onclick="toggleHilfe(this)">Musterlösung <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text"><p>28.1: Der wiederholte Teil ist 4 Zeilen lang und kommt 4-mal vor, einmal pro Stufe.</p>
+                  <p>28.2:</p>
+                  <div class="code">for i in range(0, 4):      # 4 Stufen
+    jeremy.forward(30)     # waagerecht
+    jeremy.left(90)
+    jeremy.forward(30)     # senkrecht nach oben
+    jeremy.right(90)</div>
+                  <p>28.3: Ohne Schleife bräuchte man 15 · 4 = 60 Zeilen. Mit Schleife ändert man nur eine Zahl: <code>range(0, 15)</code>.</p>
+                  <p>28.4: Treppe nach rechts unten:</p>
+                  <div class="code">for i in range(0, 4):
+    jeremy.forward(30)
+    jeremy.right(90)       # nach unten drehen
+    jeremy.forward(30)
+    jeremy.left(90)        # wieder nach rechts drehen</div></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- ---------- Aufgabe 29 ---------- -->
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>29. Drinnen oder draußen? <span class="tag-neu">❗ Neu</span></span><span class="acc-icon">▼</span>
+          </button>
+          <div class="acc-body"><div class="acc-body-inner">
+
+            <p><strong>Situation:</strong> Die vier Programme unterscheiden sich nur darin, welche Zeilen eingerückt sind.</p>
+            <div class="callout callout-warn"><span>Zeichne für jedes Programm <strong>zuerst auf Papier</strong>, was Jeremy zeichnen wird. Erst danach führst du es aus.</span></div>
+
+            <p class="code-label">Programm 1</p>
+            <div class="code-wrap">
+              <div class="code">for i in range(0, 4):
+    jeremy.forward(100)
+    jeremy.left(90)</div>
+              <button class="code-copy-btn">kopieren</button>
+            </div>
+            <p class="code-label">Programm 2</p>
+            <div class="code-wrap">
+              <div class="code">for i in range(0, 4):
+    jeremy.forward(100)
+jeremy.left(90)</div>
+              <button class="code-copy-btn">kopieren</button>
+            </div>
+            <p class="code-label">Programm 3</p>
+            <div class="code-wrap">
+              <div class="code">for i in range(0, 4):
+    jeremy.forward(100)
+    jeremy.left(90)
+jeremy.dot(20, "red")</div>
+              <button class="code-copy-btn">kopieren</button>
+            </div>
+            <p class="code-label">Programm 4</p>
+            <div class="code-wrap">
+              <div class="code">for i in range(0, 4):
+    jeremy.forward(100)
+    jeremy.left(90)
+    jeremy.dot(20, "red")</div>
+              <button class="code-copy-btn">kopieren</button>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">29.1</span>Zeichne deine Vorhersagen für alle vier Programme auf. Halte sie zusätzlich hier fest und prüfe sie.</p>
+              <div class="pruef-block">
+                <table class="vergleich-tabelle pruef-tabelle">
+                  <tr><th>Programm</th><th>Meine Vorhersage: Jeremy zeichnet …</th></tr>
+                  <tr><td>1</td><td><select class="ein" data-soll="q" aria-label="Vorhersage Programm 1"><option value="">– bitte wählen –</option><option value="q">ein Quadrat</option><option value="l">eine gerade Linie</option><option value="q1">ein Quadrat mit einem roten Punkt</option><option value="q4">ein Quadrat mit vier roten Punkten</option></select></td></tr>
+                  <tr><td>2</td><td><select class="ein" data-soll="l" aria-label="Vorhersage Programm 2"><option value="">– bitte wählen –</option><option value="q">ein Quadrat</option><option value="l">eine gerade Linie</option><option value="q1">ein Quadrat mit einem roten Punkt</option><option value="q4">ein Quadrat mit vier roten Punkten</option></select></td></tr>
+                  <tr><td>3</td><td><select class="ein" data-soll="q1" aria-label="Vorhersage Programm 3"><option value="">– bitte wählen –</option><option value="q">ein Quadrat</option><option value="l">eine gerade Linie</option><option value="q1">ein Quadrat mit einem roten Punkt</option><option value="q4">ein Quadrat mit vier roten Punkten</option></select></td></tr>
+                  <tr><td>4</td><td><select class="ein" data-soll="q4" aria-label="Vorhersage Programm 4"><option value="">– bitte wählen –</option><option value="q">ein Quadrat</option><option value="l">eine gerade Linie</option><option value="q1">ein Quadrat mit einem roten Punkt</option><option value="q4">ein Quadrat mit vier roten Punkten</option></select></td></tr>
+                </table>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">29.2</span>Führe die Programme aus und vergleiche mit deinen Vorhersagen. Wo lagst du falsch? Erkläre die Unterschiede mit dem Wort „eingerückt“.</p>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">29.3</span>Vervollständige den Merksatz und übertrage ihn in dein Heft.</p>
+              <div class="pruef-block">
+                <p>„Zur Schleife gehören alle Zeilen, die unter dem <code>for</code> <input class="ein ein-text" type="text" data-soll="eingerückt|eingeruckt|eingerueckt" autocomplete="off" aria-label="fehlendes Wort im Merksatz"> sind. Sie werden bei jedem Durchlauf ausgeführt.“</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">29.4</span>★ Schreibe ein Programm, das ein Quadrat zeichnet und an jeder Ecke einen blauen Punkt setzt. Erst wenn das Quadrat fertig ist, soll Jeremy einen großen roten Punkt in die Mitte des Quadrats setzen.</p>
+            </div>
+
+            <div class="callout callout-info"><span><strong>Lernziel:</strong> an der Einrückung erkennen, welche Anweisungen zur Schleife gehören und wiederholt werden.</span></div>
+
+
+            <button class="btn btn-ghost hilfe-trigger" onclick="zeigeHilfe(this)">Hilfestellungen</button>
+            <div class="hilfe-box" data-aufgabe="a29">
+              <div class="hilfe-label">Hilfestellung</div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="2" disabled onclick="toggleHilfe(this)">Tipp 1 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Eingerückte Zeilen gehören zur Schleife und werden in <strong>jedem</strong> Durchlauf ausgeführt. Nicht eingerückte Zeilen nach der Schleife werden erst danach ausgeführt, und zwar nur <strong>einmal</strong>.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="4" disabled onclick="toggleHilfe(this)">Tipp 2 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Schau dir Programm 2 genau an: Welche Zeile wird 4-mal wiederholt? Wenn Jeremy sich während der Schleife nie dreht, in welche Richtung läuft er dann die ganze Zeit?</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="6" disabled onclick="toggleHilfe(this)">Tipp 3 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Vergleiche Programm 3 und 4: Zähle, wie oft <code>dot()</code> ausgeführt wird. Zu 29.4: Der blaue Punkt gehört in die Schleife. Für den roten Punkt springst du nach der Schleife mit <code>penup()</code> und <code>goto(50, 50)</code> in die Mitte.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="10" disabled onclick="toggleHilfe(this)">Musterlösung <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">
+                  <table class="vergleich-tabelle">
+                    <tr><th>Programm</th><th>Was Jeremy zeichnet</th><th>Warum</th></tr>
+                    <tr><td>1</td><td>ein Quadrat</td><td>Vorwärts und Drehen werden beide 4-mal wiederholt.</td></tr>
+                    <tr><td>2</td><td>eine gerade Linie, 400 lang, danach dreht er sich einmal</td><td>Nur <code>forward(100)</code> ist eingerückt. <code>left(90)</code> kommt erst nach der Schleife.</td></tr>
+                    <tr><td>3</td><td>ein Quadrat mit <strong>einem</strong> roten Punkt am Ende</td><td><code>dot()</code> ist nicht eingerückt und wird nur einmal nach der Schleife ausgeführt.</td></tr>
+                    <tr><td>4</td><td>ein Quadrat mit <strong>vier</strong> roten Punkten an den Ecken</td><td><code>dot()</code> ist eingerückt und wird in jedem Durchlauf ausgeführt.</td></tr>
+                  </table>
+                  <p>29.3: „Zur Schleife gehören alle Zeilen, die unter dem <code>for</code> eingerückt sind. Sie werden bei jedem Durchlauf ausgeführt.“</p>
+                  <p>29.4:</p>
+                  <div class="code">for i in range(0, 4):
+    jeremy.forward(100)
+    jeremy.left(90)
+    jeremy.dot(15, "blue")     # eingerückt: an jeder Ecke
+
+jeremy.penup()                 # nicht eingerückt: erst danach
+jeremy.goto(50, 50)
+jeremy.dot(40, "red")</div></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- ---------- Aufgabe 30 ---------- -->
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>30. Die Zählvariable arbeitet mit <span class="tag-neu">❗ Neu</span></span><span class="acc-icon">▼</span>
+          </button>
+          <div class="acc-body"><div class="acc-body-inner">
+
+            <p><strong>Situation:</strong> Bisher stand das <code>i</code> in <code>for i in range(...)</code> einfach nur da. Dabei hat <code>i</code> in jedem Durchlauf einen anderen Wert, und Jeremy kann damit arbeiten.</p>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">30.1</span>Sag voraus, welche Ausgabe erscheint. Führe das Programm dann aus. Welchen Wert hat <code>i</code> beim ersten und welchen beim letzten Durchlauf?</p>
+              <div class="code-wrap">
+                <div class="code">for i in range(0, 5):
+    print("Durchlauf mit i =", i)</div>
+                <button class="code-copy-btn">kopieren</button>
+              </div>
+              <div class="pruef-block">
+                <p>Erster Wert von <code>i</code>: <input class="ein" type="text" data-soll="0" data-fehler="1=>range(0, 5) beginnt beim ersten Wert in der Klammer." inputmode="decimal" autocomplete="off" aria-label="erster Wert von i"> &nbsp; Letzter Wert von <code>i</code>: <input class="ein" type="text" data-soll="4" data-fehler="5=>range hört vor dem zweiten Wert in der Klammer auf." inputmode="decimal" autocomplete="off" aria-label="letzter Wert von i"> &nbsp; Anzahl der Durchläufe: <input class="ein" type="text" data-soll="5" data-fehler="4=>Zähle alle Werte von i, auch die 0." inputmode="decimal" autocomplete="off" aria-label="Anzahl der Durchläufe"></p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">30.2</span>Sag voraus, was Jeremy jetzt zeichnet. Übertrage dazu die Tabelle in dein Heft und fülle sie für die ersten 5 Durchläufe aus. Führe das Programm danach aus. Warum zeichnet Jeremy im ersten Durchlauf gar nichts?</p>
+              <div class="code-wrap">
+                <div class="code">for i in range(0, 20):
+    jeremy.forward(i * 10)
+    jeremy.left(90)</div>
+                <button class="code-copy-btn">kopieren</button>
+              </div>
+              <div class="pruef-block">
+                <table class="vergleich-tabelle pruef-tabelle">
+                  <tr><th>Durchlauf</th><th>Wert von <code>i</code></th><th>Strecke <code>i * 10</code></th></tr>
+                  <tr><td>1</td><td><input class="ein" type="text" data-soll="0" data-fehler="1=>range(0, 20) beginnt bei 0." inputmode="decimal" autocomplete="off" aria-label="Wert von i im Durchlauf 1"></td><td><input class="ein" type="text" data-soll="0" data-fehler="10=>Setze den Wert von i aus derselben Zeile ein. Mit welchem Wert beginnt i?" inputmode="decimal" autocomplete="off" aria-label="Strecke im Durchlauf 1"></td></tr>
+                  <tr><td>2</td><td><input class="ein" type="text" data-soll="1" data-fehler="2=>range(0, 20) beginnt bei 0." inputmode="decimal" autocomplete="off" aria-label="Wert von i im Durchlauf 2"></td><td><input class="ein" type="text" data-soll="10" data-fehler="20=>Setze den Wert von i aus derselben Zeile ein. Mit welchem Wert beginnt i?" inputmode="decimal" autocomplete="off" aria-label="Strecke im Durchlauf 2"></td></tr>
+                  <tr><td>3</td><td><input class="ein" type="text" data-soll="2" data-fehler="3=>range(0, 20) beginnt bei 0." inputmode="decimal" autocomplete="off" aria-label="Wert von i im Durchlauf 3"></td><td><input class="ein" type="text" data-soll="20" data-fehler="30=>Setze den Wert von i aus derselben Zeile ein. Mit welchem Wert beginnt i?" inputmode="decimal" autocomplete="off" aria-label="Strecke im Durchlauf 3"></td></tr>
+                  <tr><td>4</td><td><input class="ein" type="text" data-soll="3" data-fehler="4=>range(0, 20) beginnt bei 0." inputmode="decimal" autocomplete="off" aria-label="Wert von i im Durchlauf 4"></td><td><input class="ein" type="text" data-soll="30" data-fehler="40=>Setze den Wert von i aus derselben Zeile ein. Mit welchem Wert beginnt i?" inputmode="decimal" autocomplete="off" aria-label="Strecke im Durchlauf 4"></td></tr>
+                  <tr><td>5</td><td><input class="ein" type="text" data-soll="4" data-fehler="5=>range(0, 20) beginnt bei 0." inputmode="decimal" autocomplete="off" aria-label="Wert von i im Durchlauf 5"></td><td><input class="ein" type="text" data-soll="40" data-fehler="50=>Setze den Wert von i aus derselben Zeile ein. Mit welchem Wert beginnt i?" inputmode="decimal" autocomplete="off" aria-label="Strecke im Durchlauf 5"></td></tr>
+                </table>
+                <p>Die letzte und längste Linie ist <input class="ein" type="text" data-soll="190" data-fehler="200=>Welchen Wert hat i im letzten Durchlauf? range(0, 20) hört vor der 20 auf.||20=>Gesucht ist die Strecke i * 10 im letzten Durchlauf." inputmode="decimal" autocomplete="off" aria-label="Länge der letzten Linie"> lang.</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">30.3</span>Ändere den Winkel nacheinander auf <code>left(91)</code>, <code>left(60)</code> und <code>left(120)</code>. Beschreibe jeweils, was passiert.</p>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">30.4</span>★ Gestalte deine eigene Spirale, zum Beispiel mit mehr Durchläufen, <code>jeremy.speed(0)</code>, einem dickeren Stift oder Farbe.</p>
+            </div>
+
+            <div class="callout callout-info"><span><strong>Lernziel:</strong> verstehen, dass die Zählvariable in jedem Durchlauf einen neuen Wert hat, und diesen Wert im Schleifenkörper nutzen.</span></div>
+
+
+            <button class="btn btn-ghost hilfe-trigger" onclick="zeigeHilfe(this)">Hilfestellungen</button>
+            <div class="hilfe-box" data-aufgabe="a30">
+              <div class="hilfe-label">Hilfestellung</div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="2" disabled onclick="toggleHilfe(this)">Tipp 1 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text"><code>range(0, 5)</code> beginnt beim ersten Wert und hört <strong>vor</strong> dem zweiten Wert auf. Welche Zahlen durchläuft <code>i</code> also?</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="4" disabled onclick="toggleHilfe(this)">Tipp 2 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Für die Tabelle setzt du den Wert von <code>i</code> in <code>i * 10</code> ein. Im ersten Durchlauf ist <code>i</code> gleich 0. Was ergibt dann <code>0 * 10</code>? Von Durchlauf zu Durchlauf werden die Linien länger.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="6" disabled onclick="toggleHilfe(this)">Tipp 3 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Bei <code>left(90)</code> entsteht eine eckige Spirale, weil Jeremy sich wie beim Quadrat dreht, die Linien aber immer länger werden. Überlege für 30.3: Bei welchem Winkel entsteht ein Sechseck, bei welchem ein Dreieck?</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="10" disabled onclick="toggleHilfe(this)">Musterlösung <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text"><p>30.1: Es erscheinen 5 Zeilen von „Durchlauf mit i = 0“ bis „Durchlauf mit i = 4“. Beim ersten Durchlauf ist <code>i</code> gleich 0, beim letzten gleich 4.</p>
+                  <p>30.2:</p>
+                  <table class="vergleich-tabelle">
+                    <tr><th>Durchlauf</th><th>Wert von <code>i</code></th><th>Strecke <code>i * 10</code></th></tr>
+                    <tr><td>1</td><td>0</td><td>0</td></tr>
+                    <tr><td>2</td><td>1</td><td>10</td></tr>
+                    <tr><td>3</td><td>2</td><td>20</td></tr>
+                    <tr><td>4</td><td>3</td><td>30</td></tr>
+                    <tr><td>5</td><td>4</td><td>40</td></tr>
+                  </table>
+                  <p>Jeremy zeichnet eine eckige Spirale, die von innen nach außen wächst. Im ersten Durchlauf ist <code>i</code> gleich 0, also läuft er 0 Schritte und dreht sich nur. Die längste Linie ist 190 lang, weil <code>i</code> zuletzt 19 ist.</p>
+                  <p>30.3: Bei <code>left(91)</code> dreht sich die eckige Spirale bei jeder Runde ein Stück weiter und wirkt verdreht. Bei <code>left(60)</code> entsteht eine sechseckige Spirale, bei <code>left(120)</code> eine dreieckige.</p>
+                  <p>30.4: Ein Beispiel:</p>
+                  <div class="code">jeremy.speed(0)
+jeremy.pensize(2)
+jeremy.pencolor("purple")
+for i in range(0, 60):
+    jeremy.forward(i * 5)
+    jeremy.left(91)</div></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- ---------- Aufgabe 31 ---------- -->
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>31. Wie oft? Erst denken, dann ausführen <span class="tag-neu">❗ Neu</span></span><span class="acc-icon">▼</span>
+          </button>
+          <div class="acc-body"><div class="acc-body-inner">
+
+            <p><strong>Situation:</strong> Gute Programmiererinnen und Programmierer wissen schon <strong>vor</strong> dem Ausführen, was ihr Programm tut. Spiele die Programme im Kopf oder auf Papier durch, Durchlauf für Durchlauf. Führe sie erst aus, wenn du alle Felder geprüft hast.</p>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">31.1</span>Programm A</p>
+              <div class="code-wrap">
+                <div class="code">for i in range(0, 6):
+    jeremy.forward(50)
+    jeremy.left(60)</div>
+                <button class="code-copy-btn">kopieren</button>
+              </div>
+              <div class="pruef-block">
+                <p>Jeremy zeichnet <input class="ein" type="text" data-soll="6" data-fehler="5=>Zähle die Durchläufe noch einmal: range(0, 6) beginnt bei 0." inputmode="decimal" autocomplete="off" aria-label="Anzahl der Linien"> Linien. Sein Weg ist insgesamt <input class="ein" type="text" data-soll="300" data-fehler="50=>Gesucht ist der ganze Weg, also alle Linien zusammen.||250=>Wie oft läuft die Schleife? range(0, 6) beginnt bei 0." inputmode="decimal" autocomplete="off" aria-label="Weglänge insgesamt"> lang. Er dreht sich insgesamt um <input class="ein" type="text" data-soll="360" data-fehler="60=>Gesucht ist die Drehung aller Durchläufe zusammen.||300=>Wie oft läuft die Schleife? range(0, 6) beginnt bei 0." inputmode="decimal" autocomplete="off" aria-label="Gesamtdrehung in Grad"> °.</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">31.2</span>Programm B</p>
+              <div class="code-wrap">
+                <div class="code">for i in range(0, 3):
+    jeremy.forward(100)
+    jeremy.dot(10, "red")
+jeremy.dot(30, "blue")</div>
+                <button class="code-copy-btn">kopieren</button>
+              </div>
+              <div class="pruef-block">
+                <p>Am Ende sieht man <input class="ein" type="text" data-soll="3" data-fehler="1=>Ist die Zeile mit dem roten Punkt eingerückt?||4=>Wie oft läuft die Schleife?" inputmode="decimal" autocomplete="off" aria-label="Anzahl roter Punkte"> rote und <input class="ein" type="text" data-soll="1" data-fehler="3=>Ist die Zeile mit dem blauen Punkt eingerückt?" inputmode="decimal" autocomplete="off" aria-label="Anzahl blauer Punkte"> blaue Punkte. Jeremy steht <input class="ein" type="text" data-soll="300" data-fehler="100=>Jeremy dreht sich nie. Wie oft läuft er 100 vorwärts?" inputmode="decimal" autocomplete="off" aria-label="Abstand vom Start"> vom Start entfernt.</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">31.3</span>Programm C</p>
+              <div class="code-wrap">
+                <div class="code">for i in range(2, 7):
+    jeremy.forward(10)</div>
+                <button class="code-copy-btn">kopieren</button>
+              </div>
+              <div class="pruef-block">
+                <p>Die Schleife läuft <input class="ein" type="text" data-soll="5" data-fehler="7=>Die Schleife beginnt diesmal nicht bei 0, sondern bei 2.||6=>Der zweite Wert in range() gehört nicht mehr dazu." inputmode="decimal" autocomplete="off" aria-label="Anzahl der Durchläufe"> -mal. Jeremy läuft insgesamt <input class="ein" type="text" data-soll="50" data-fehler="70=>Die Schleife beginnt diesmal nicht bei 0, sondern bei 2.||60=>Der zweite Wert in range() gehört nicht mehr dazu." inputmode="decimal" autocomplete="off" aria-label="Weglänge"> weit. Im letzten Durchlauf hat <code>i</code> den Wert <input class="ein" type="text" data-soll="6" data-fehler="7=>range hört vor dem zweiten Wert auf." inputmode="decimal" autocomplete="off" aria-label="letzter Wert von i">.</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">31.4</span>Führe die drei Programme aus und überprüfe deine Antworten an der Zeichnung.</p>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">31.5</span>★ Schreibe ein eigenes Programm, bei dem Jeremy genau 12 gleich lange Linien zeichnet und sich dabei insgesamt genau einmal ganz herumdreht.</p>
+              <div class="pruef-block">
+                <p>Dafür muss sich Jeremy nach jeder Linie um <input class="ein" type="text" data-soll="30" data-fehler="12=>Gesucht ist ein Winkel. Wie viel Grad sind einmal ganz herum?" inputmode="decimal" autocomplete="off" aria-label="Drehwinkel in Grad"> ° drehen.</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="callout callout-info"><span><strong>Lernziel:</strong> ein Programm mit Schleife ohne Computer Durchlauf für Durchlauf nachvollziehen und vorhersagen, wie oft Anweisungen ausgeführt werden.</span></div>
+
+            <button class="btn btn-ghost hilfe-trigger" onclick="zeigeHilfe(this)">Hilfestellungen</button>
+            <div class="hilfe-box" data-aufgabe="a31">
+              <div class="hilfe-label">Hilfestellung</div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="2" disabled onclick="toggleHilfe(this)">Tipp 1 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Lege dir eine Tabelle an: In jede Zeile kommt ein Durchlauf mit dem Wert von <code>i</code> und dem, was Jeremy in diesem Durchlauf tut. Zähle danach zusammen.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="4" disabled onclick="toggleHilfe(this)">Tipp 2 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Eingerückte Zeilen werden in jedem Durchlauf ausgeführt, nicht eingerückte nur einmal nach der Schleife. Das ist bei Programm B wichtig.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="6" disabled onclick="toggleHilfe(this)">Tipp 3 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text"><code>range(a, b)</code> beginnt bei <code>a</code> und hört <strong>vor</strong> <code>b</code> auf. <code>range(2, 7)</code> liefert also 2, 3, 4, 5, 6. Für 31.5: Einmal ganz herum sind 360°, verteilt auf 12 Linien.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="10" disabled onclick="toggleHilfe(this)">Musterlösung <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text"><p>31.1: 6 Linien, Weg 6 · 50 = 300, Drehung 6 · 60° = 360°. Jeremy zeichnet ein Sechseck.</p>
+                  <p>31.2: 3 rote Punkte (eingerückt, also in jedem Durchlauf) und 1 blauer Punkt (nicht eingerückt, also nur einmal am Ende). Jeremy dreht sich nie und steht 3 · 100 = 300 vom Start entfernt.</p>
+                  <p>31.3: <code>i</code> hat die Werte 2, 3, 4, 5, 6. Die Schleife läuft also 5-mal, Jeremy läuft 5 · 10 = 50 weit. Der letzte Wert von <code>i</code> ist 6.</p>
+                  <p>31.5: 360° geteilt durch 12 ergibt 30°.</p>
+                  <div class="code">for i in range(0, 12):
+    jeremy.forward(40)
+    jeremy.left(30)</div></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- ---------- Aufgabe 32 ---------- -->
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>32. Fehlersuche: Jeremy zeichnet Quatsch <span class="tag-neu">❗ Neu</span></span><span class="acc-icon">▼</span>
+          </button>
+          <div class="acc-body"><div class="acc-body-inner">
+
+            <p><strong>Situation:</strong> Jeremys Freunde wollten jeweils ein regelmäßiges <strong>Sechseck</strong> mit der Seitenlänge 80 zeichnen. In jedem der vier Programme steckt genau <strong>ein</strong> Fehler.</p>
+
+            <p class="code-label">Programm 1</p>
+            <div class="code-wrap">
+                <div class="code">for i in range(0, 5):
+    jeremy.forward(80)
+    jeremy.left(60)</div>
+                <button class="code-copy-btn">kopieren</button>
+              </div>
+            <p class="code-label">Programm 2</p>
+            <div class="code-wrap">
+                <div class="code">for i in range(0, 6):
+    jeremy.forward(80)
+    jeremy.left(120)</div>
+                <button class="code-copy-btn">kopieren</button>
+              </div>
+            <p class="code-label">Programm 3</p>
+            <div class="code-wrap">
+                <div class="code">for i in range(0, 6):
+    jeremy.forward(80)
+jeremy.left(60)</div>
+                <button class="code-copy-btn">kopieren</button>
+              </div>
+            <p class="code-label">Programm 4</p>
+            <div class="code-wrap">
+                <div class="code">for i in range(1, 6):
+    jeremy.forward(80)
+    jeremy.left(60)</div>
+                <button class="code-copy-btn">kopieren</button>
+              </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">32.1</span>Finde ohne Computer heraus, welcher Fehler in welchem Programm steckt.</p>
+              <div class="pruef-block">
+                <table class="vergleich-tabelle pruef-tabelle">
+                  <tr><th>Programm</th><th>Der Fehler ist …</th></tr>
+                  <tr><td>1</td><td><select class="ein" data-soll="anzahl" aria-label="Fehler in Programm 1"><option value="">– bitte wählen –</option><option value="anzahl">falsche Anzahl der Durchläufe</option><option value="winkel">falscher Drehwinkel</option><option value="einrueckung">falsche Einrückung</option></select></td></tr>
+                  <tr><td>2</td><td><select class="ein" data-soll="winkel" aria-label="Fehler in Programm 2"><option value="">– bitte wählen –</option><option value="anzahl">falsche Anzahl der Durchläufe</option><option value="winkel">falscher Drehwinkel</option><option value="einrueckung">falsche Einrückung</option></select></td></tr>
+                  <tr><td>3</td><td><select class="ein" data-soll="einrueckung" aria-label="Fehler in Programm 3"><option value="">– bitte wählen –</option><option value="anzahl">falsche Anzahl der Durchläufe</option><option value="winkel">falscher Drehwinkel</option><option value="einrueckung">falsche Einrückung</option></select></td></tr>
+                  <tr><td>4</td><td><select class="ein" data-soll="anzahl" aria-label="Fehler in Programm 4"><option value="">– bitte wählen –</option><option value="anzahl">falsche Anzahl der Durchläufe</option><option value="winkel">falscher Drehwinkel</option><option value="einrueckung">falsche Einrückung</option></select></td></tr>
+                </table>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">32.2</span>Gib die richtigen Werte an.</p>
+              <div class="pruef-block">
+                <p>Programm 1: <code>for i in range(0,</code> <input class="ein" type="text" data-soll="6" data-fehler="5=>Ein Sechseck hat wie viele Seiten?||7=>range(0, …) beginnt bei 0. Wie viele Durchläufe brauchst du?" inputmode="decimal" autocomplete="off" aria-label="richtiger Wert in Programm 1"> <code>):</code></p>
+                <p>Programm 2: <code>jeremy.left(</code><input class="ein" type="text" data-soll="60" data-fehler="120=>So entsteht ein Dreieck. Einmal herum sind 360°, verteilt auf 6 Ecken." inputmode="decimal" autocomplete="off" aria-label="richtiger Drehwinkel in Programm 2"><code>)</code></p>
+                <p>Programm 4 zeichnet nur <input class="ein" type="text" data-soll="5" data-fehler="6=>Welche Werte durchläuft i bei range(1, 6)?" inputmode="decimal" autocomplete="off" aria-label="Anzahl der Seiten in Programm 4"> Seiten.</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">32.3</span>Korrigiere alle vier Programme und teste sie. Zeichnet Jeremy jetzt jedes Mal ein Sechseck?</p>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">32.4</span>★ Baue selbst einen Fehler in ein Schleifen-Programm ein und lass deine Nachbarin oder deinen Nachbarn suchen.</p>
+            </div>
+
+            <div class="callout callout-info"><span><strong>Lernziel:</strong> typische Fehler in Schleifen erkennen (Anzahl der Durchläufe, Drehwinkel, Einrückung) und verbessern.</span></div>
+
+            <button class="btn btn-ghost hilfe-trigger" onclick="zeigeHilfe(this)">Hilfestellungen</button>
+            <div class="hilfe-box" data-aufgabe="a32">
+              <div class="hilfe-label">Hilfestellung</div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="2" disabled onclick="toggleHilfe(this)">Tipp 1 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Ein regelmäßiges Sechseck hat 6 gleich lange Seiten. Jeremy muss also 6-mal eine Linie zeichnen und sich danach drehen. Prüfe bei jedem Programm: Läuft die Schleife oft genug? Stimmt der Winkel? Steht alles an der richtigen Stelle?</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="4" disabled onclick="toggleHilfe(this)">Tipp 2 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Für eine geschlossene Figur dreht sich Jeremy insgesamt einmal ganz herum, also um 360°. Bei 6 Ecken ist das an jeder Ecke ein Sechstel davon.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="6" disabled onclick="toggleHilfe(this)">Tipp 3 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Achte bei Programm 3 auf die Einrückung der letzten Zeile. Bei Programm 4 lohnt es sich, die Werte von <code>i</code> aufzuschreiben, die <code>range(1, 6)</code> liefert.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="10" disabled onclick="toggleHilfe(this)">Musterlösung <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text"><table class="vergleich-tabelle">
+                    <tr><th>Programm</th><th>Fehler</th><th>Was Jeremy zeichnet</th><th>Korrektur</th></tr>
+                    <tr><td>1</td><td>Anzahl der Durchläufe</td><td>nur 5 Seiten, das Sechseck bleibt offen</td><td><code>range(0, 6)</code></td></tr>
+                    <tr><td>2</td><td>Drehwinkel</td><td>ein Dreieck, das zweimal nachgefahren wird</td><td><code>left(60)</code></td></tr>
+                    <tr><td>3</td><td>Einrückung</td><td>eine gerade Linie, 480 lang</td><td><code>left(60)</code> einrücken</td></tr>
+                    <tr><td>4</td><td>Anzahl der Durchläufe</td><td>nur 5 Seiten, weil <code>i</code> nur die Werte 1 bis 5 annimmt</td><td><code>range(0, 6)</code> oder <code>range(1, 7)</code></td></tr>
+                  </table></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+          </div></div>
+        </div>
+      </div>
+
+
+      <!-- ---------- Aufgabe 33 ---------- -->
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>33. Der VieleckStern <span class="tag-neu">❗ Neu</span></span><span class="acc-icon">▼</span>
+          </button>
+          <div class="acc-body"><div class="acc-body-inner">
+
+            <p><strong>Situation:</strong> Ein VieleckStern sieht kompliziert aus, besteht aber nur aus 12 gleichen Quadraten. Nach jedem Quadrat dreht sich Jeremy ein Stück weiter. Dafür brauchst du eine <strong>Schleife in einer Schleife</strong>: Die innere Schleife zeichnet ein Quadrat, die äußere wiederholt das Ganze.</p>
+
+            <div class="algo-row">
+              <div class="algo-text">
+                <div class="niveau">
+                  <p><span class="aufgaben-nr">33.1</span>Wie arbeitet eine Schleife in einer Schleife? Spiele das Programm ohne Computer durch.</p>
+                  <div class="code-wrap">
+                <div class="code">for i in range(0, 3):        # außen
+    print("Runde", i)
+    for j in range(0, 2):    # innen
+        print("Schritt", j)</div>
+                <button class="code-copy-btn">kopieren</button>
+              </div>
+                </div>
+              </div>
+              <div class="algo-pap">
+                <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ziel: VieleckStern aus 12 Quadraten, die um einen gemeinsamen Eckpunkt jeweils um 30 Grad gedreht sind">
+                    <rect x="2" y="2" width="216" height="216" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+                    <g fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"><polygon points="110.0,110.0 172.0,110.0 172.0,48.0 110.0,48.0"/><polygon points="110.0,110.0 163.7,79.0 132.7,25.3 79.0,56.3"/><polygon points="110.0,110.0 141.0,56.3 87.3,25.3 56.3,79.0"/><polygon points="110.0,110.0 110.0,48.0 48.0,48.0 48.0,110.0"/><polygon points="110.0,110.0 79.0,56.3 25.3,87.3 56.3,141.0"/><polygon points="110.0,110.0 56.3,79.0 25.3,132.7 79.0,163.7"/><polygon points="110.0,110.0 48.0,110.0 48.0,172.0 110.0,172.0"/><polygon points="110.0,110.0 56.3,141.0 87.3,194.7 141.0,163.7"/><polygon points="110.0,110.0 79.0,163.7 132.7,194.7 163.7,141.0"/><polygon points="110.0,110.0 110.0,172.0 172.0,172.0 172.0,110.0"/><polygon points="110.0,110.0 141.0,163.7 194.7,132.7 163.7,79.0"/><polygon points="110.0,110.0 163.7,141.0 194.7,87.3 141.0,56.3"/></g>
+                  </svg>
+              </div>
+            </div>
+            <div class="pruef-block">
+              <p>Das Programm gibt insgesamt <input class="ein" type="text" data-soll="9" data-fehler="6=>Die Zeilen mit „Runde“ zählen auch mit.||5=>Die innere Schleife läuft in jeder Runde komplett durch.||3=>Die Zeilen mit „Schritt“ zählen auch mit." inputmode="decimal" autocomplete="off" aria-label="Anzahl der Ausgabezeilen"> Zeilen aus. Davon beginnen <input class="ein" type="text" data-soll="6" data-fehler="2=>Die innere Schleife läuft in jeder Runde der äußeren Schleife komplett durch.||3=>Wie oft läuft die innere Schleife pro Runde?" inputmode="decimal" autocomplete="off" aria-label="Anzahl der Zeilen mit Schritt"> Zeilen mit „Schritt“.</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">33.2</span>Plane den VieleckStern, bevor du programmierst. Jedes Quadrat hat die Seitenlänge 100.</p>
+              <div class="pruef-block">
+                <p>Damit 12 Quadrate einmal ganz herum reichen, dreht sich Jeremy nach jedem Quadrat um <input class="ein" type="text" data-soll="30" data-fehler="90=>90° ist die Drehung innerhalb eines Quadrats. Gesucht ist die Drehung zwischen zwei Quadraten.||12=>Gesucht ist ein Winkel. Wie viel Grad sind einmal ganz herum?" inputmode="decimal" autocomplete="off" aria-label="Drehwinkel zwischen zwei Quadraten"> °. Insgesamt zeichnet er <input class="ein" type="text" data-soll="48" data-fehler="12=>Jedes Quadrat besteht aus mehreren Linien.||16=>Wie viele Quadrate sind es?" inputmode="decimal" autocomplete="off" aria-label="Anzahl der Linien insgesamt"> Linien.</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">33.3</span>Programmiere den VieleckStern. Stelle <code>jeremy.speed(0)</code> ein, sonst dauert es lange.</p>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">33.4</span>★ Baue deinen eigenen VieleckStern: Nimm statt Quadraten zum Beispiel Sechsecke oder Dreiecke und wähle die Anzahl so, dass Jeremy wieder genau einmal ganz herumkommt. Wie wäre es mit 36 Figuren?</p>
+            </div>
+
+            <div class="callout callout-info"><span><strong>Lernziel:</strong> verschachtelte Schleifen nachvollziehen und nutzen, um eine Figur mehrfach gedreht zu wiederholen.</span></div>
+
+            <button class="btn btn-ghost hilfe-trigger" onclick="zeigeHilfe(this)">Hilfestellungen</button>
+            <div class="hilfe-box" data-aufgabe="a33">
+              <div class="hilfe-label">Hilfestellung</div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="2" disabled onclick="toggleHilfe(this)">Tipp 1 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Zu 33.1: Die innere Schleife läuft in <strong>jeder</strong> Runde der äußeren Schleife komplett von vorn durch. Schreibe die Ausgabe Zeile für Zeile auf.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="4" disabled onclick="toggleHilfe(this)">Tipp 2 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Zu 33.3: Beginne mit einem einzelnen Quadrat in einer Schleife. Wenn es klappt, rücke diese Schleife ein und setze eine äußere Schleife darüber, die 12-mal läuft. Die innere Schleife braucht eine eigene Zählvariable, zum Beispiel <code>j</code>.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="6" disabled onclick="toggleHilfe(this)">Tipp 3 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Die Drehung um 30° gehört in die äußere Schleife, aber <strong>nicht</strong> in die innere. Sie steht also nach der inneren Schleife und ist nur einmal eingerückt.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="10" disabled onclick="toggleHilfe(this)">Musterlösung <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text"><p>33.1: Die Ausgabe lautet Runde 0, Schritt 0, Schritt 1, Runde 1, Schritt 0, Schritt 1, Runde 2, Schritt 0, Schritt 1. Das sind 9 Zeilen, davon 3 · 2 = 6 mit „Schritt“.</p>
+                  <p>33.2: 360° geteilt durch 12 ergibt 30°. Insgesamt sind es 12 · 4 = 48 Linien.</p>
+                  <p>33.3:</p>
+                  <div class="code">jeremy.speed(0)
+
+for i in range(0, 12):             # äußere Schleife: 12 Quadrate
+    for j in range(0, 4):          # innere Schleife: ein Quadrat
+        jeremy.forward(100)
+        jeremy.left(90)
+    jeremy.left(30)                # nach jedem Quadrat weiterdrehen</div>
+                  <p>33.4: Beispiel mit 36 Sechsecken. Damit Jeremy einmal herumkommt, dreht er sich nach jedem Sechseck um 360° geteilt durch 36, also um 10°.</p>
+                  <div class="code">jeremy.speed(0)
+
+for i in range(0, 36):
+    for j in range(0, 6):
+        jeremy.forward(60)
+        jeremy.left(60)
+    jeremy.left(10)</div></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- ---------- Aufgabe 34 ---------- -->
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>34. Der Vielecke-Turm <span class="tag-neu">❗ Neu</span></span><span class="acc-icon">▼</span>
+          </button>
+          <div class="acc-body"><div class="acc-body-inner">
+
+            <p><strong>Situation:</strong> Jeremy zeichnet nacheinander alle regelmäßigen Vielecke vom Dreieck bis zum Zehneck. Alle haben die Seitenlänge 50 und beginnen am selben Startpunkt. So entsteht ein Turm aus Vielecken.</p>
+
+            <div class="algo-row">
+              <div class="algo-text">
+                <div class="niveau">
+                  <p><span class="aufgaben-nr">34.1</span>Um wie viel Grad muss sich Jeremy an jeder Ecke drehen?</p>
+                  <div class="pruef-block">
+                    <table class="vergleich-tabelle pruef-tabelle">
+                      <tr><th>Anzahl der Ecken</th><th>Drehwinkel</th></tr>
+                      <tr><td>3</td><td><input class="ein" type="text" data-soll="120" data-fehler="60=>60° ist der Winkel im Dreieck. Jeremy dreht sich aber um den Winkel, um den er seine Richtung ändert." inputmode="decimal" autocomplete="off" aria-label="Drehwinkel beim 3-Eck"> °</td></tr>
+                      <tr><td>4</td><td><input class="ein" type="text" data-soll="90" inputmode="decimal" autocomplete="off" aria-label="Drehwinkel beim 4-Eck"> °</td></tr>
+                      <tr><td>5</td><td><input class="ein" type="text" data-soll="72" data-fehler="108=>108° ist der Winkel im Fünfeck. Jeremy dreht sich aber um den Winkel, um den er seine Richtung ändert." inputmode="decimal" autocomplete="off" aria-label="Drehwinkel beim 5-Eck"> °</td></tr>
+                      <tr><td>6</td><td><input class="ein" type="text" data-soll="60" data-fehler="120=>120° ist der Winkel im Sechseck. Jeremy dreht sich aber um den Winkel, um den er seine Richtung ändert." inputmode="decimal" autocomplete="off" aria-label="Drehwinkel beim 6-Eck"> °</td></tr>
+                      <tr><td>8</td><td><input class="ein" type="text" data-soll="45" data-fehler="135=>135° ist der Winkel im Achteck. Jeremy dreht sich aber um den Winkel, um den er seine Richtung ändert." inputmode="decimal" autocomplete="off" aria-label="Drehwinkel beim 8-Eck"> °</td></tr>
+                      <tr><td>10</td><td><input class="ein" type="text" data-soll="36" data-fehler="144=>144° ist der Winkel im Zehneck. Jeremy dreht sich aber um den Winkel, um den er seine Richtung ändert." inputmode="decimal" autocomplete="off" aria-label="Drehwinkel beim 10-Eck"> °</td></tr>
+                    </table>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="algo-pap">
+                <svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ziel: Vielecke vom Dreieck bis zum Zehneck mit gemeinsamer unterer Seite, ineinander gezeichnet">
+                    <rect x="2" y="2" width="196" height="181" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+                    <g fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"><polygon points="75.0,170.0 125.0,170.0 100.0,126.7"/><polygon points="75.0,170.0 125.0,170.0 125.0,120.0 75.0,120.0"/><polygon points="75.0,170.0 125.0,170.0 140.5,122.4 100.0,93.1 59.5,122.4"/><polygon points="75.0,170.0 125.0,170.0 150.0,126.7 125.0,83.4 75.0,83.4 50.0,126.7"/><polygon points="75.0,170.0 125.0,170.0 156.2,130.9 145.0,82.2 100.0,60.5 55.0,82.2 43.8,130.9"/><polygon points="75.0,170.0 125.0,170.0 160.4,134.6 160.4,84.6 125.0,49.3 75.0,49.3 39.6,84.6 39.6,134.6"/><polygon points="75.0,170.0 125.0,170.0 163.3,137.9 172.0,88.6 147.0,45.3 100.0,28.2 53.0,45.3 28.0,88.6 36.7,137.9"/><polygon points="75.0,170.0 125.0,170.0 165.5,140.6 180.9,93.1 165.5,45.5 125.0,16.1 75.0,16.1 34.5,45.5 19.1,93.1 34.5,140.6"/></g>
+                  </svg>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">34.2</span>Schreibe ein Programm, das mit einer Variable <code>n</code> arbeitet: <code>n = 5</code> soll ein Fünfeck zeichnen, <code>n = 8</code> ein Achteck. Ändern musst du dafür nur die erste Zeile. Die Schleife und den Winkel berechnet das Programm aus <code>n</code>.</p>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">34.3</span>Jetzt soll Jeremy alle Vielecke von 3 bis 10 Ecken nacheinander zeichnen. Statt <code>n</code> von Hand zu ändern, lässt du <code>n</code> von einer äußeren Schleife durchlaufen.</p>
+              <div class="pruef-block">
+                <p>Die äußere Schleife lautet <code>for n in range(3,</code> <input class="ein" type="text" data-soll="11" data-fehler="10=>range hört vor dem zweiten Wert auf. Dann fehlt das Zehneck." inputmode="decimal" autocomplete="off" aria-label="zweiter Wert in range"> <code>):</code></p>
+                <p>Insgesamt zeichnet Jeremy <input class="ein" type="text" data-soll="52" data-fehler="8=>Gesucht sind alle Linien, nicht die Anzahl der Vielecke.||55=>Das Vieleck mit 1 und 2 Ecken gibt es nicht. Es geht bei 3 los.||42=>Das Zehneck zählt mit." inputmode="decimal" autocomplete="off" aria-label="Anzahl der Linien insgesamt"> Linien.</p>
+                <div class="pruef-zeile"><button class="btn btn-primary btn-sm" onclick="pruefeEingaben(this)">Prüfen</button><span class="pruef-fb" aria-live="polite"></span></div>
+              </div>
+            </div>
+
+            <div class="niveau">
+              <p><span class="aufgaben-nr">34.4</span>★ Zeichne jedes Vieleck in einer anderen Farbe. Lege dazu vor der Schleife eine Liste mit 8 Farben an und wähle die Farbe passend zu <code>n</code> aus.</p>
+            </div>
+
+            <div class="callout callout-info"><span><strong>Lernziel:</strong> die Anzahl der Durchläufe und den Drehwinkel aus einer Variable berechnen und eine innere Schleife von einer äußeren Zählvariable abhängig machen.</span></div>
+
+            <button class="btn btn-ghost hilfe-trigger" onclick="zeigeHilfe(this)">Hilfestellungen</button>
+            <div class="hilfe-box" data-aufgabe="a34">
+              <div class="hilfe-label">Hilfestellung</div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="2" disabled onclick="toggleHilfe(this)">Tipp 1 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Zu 34.1: Bei einem geschlossenen Vieleck dreht sich Jeremy insgesamt einmal ganz herum, also um 360°. Diese Drehung verteilt sich gleichmäßig auf alle Ecken.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="4" disabled onclick="toggleHilfe(this)">Tipp 2 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Zu 34.2: Der Drehwinkel ist 360 geteilt durch die Anzahl der Ecken. In Python kannst du damit direkt rechnen: <code>jeremy.left(360 / n)</code>. Auch in <code>range()</code> darf eine Variable stehen: <code>range(0, n)</code>.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="6" disabled onclick="toggleHilfe(this)">Tipp 3 <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text">Zu 34.3: Setze über dein Programm aus 34.2 eine äußere Schleife <code>for n in range(3, …):</code> und rücke alles andere ein. Die Zeile <code>n = 5</code> brauchst du dann nicht mehr. Zu 34.4: Bei <code>n = 3</code> soll die erste Farbe kommen, also <code>farben[n - 3]</code>.</div>
+              </div>
+              <div class="hilfe-item">
+                <button class="hilfe-btn" data-min="10" disabled onclick="toggleHilfe(this)">Musterlösung <span class="hilfe-timer"></span></button>
+                <div class="hilfe-text"><p>34.1: Der Winkel ist jeweils 360° geteilt durch die Anzahl der Ecken: 120°, 90°, 72°, 60°, 45° und 36°.</p>
+                  <p>34.2:</p>
+                  <div class="code">n = 5                          # Anzahl der Ecken
+
+for i in range(0, n):
+    jeremy.forward(50)
+    jeremy.left(360 / n)</div>
+                  <p>34.3: <code>range(3, 11)</code> liefert die Werte 3 bis 10. Insgesamt sind es 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = 52 Linien.</p>
+                  <div class="code">jeremy.speed(0)
+
+for n in range(3, 11):             # äußere Schleife: Dreieck bis Zehneck
+    for i in range(0, n):          # innere Schleife: ein n-Eck
+        jeremy.forward(50)
+        jeremy.left(360 / n)</div>
+                  <p>34.4:</p>
+                  <div class="code">farben = ["red", "orange", "gold", "green", "blue", "purple", "brown", "black"]
+jeremy.speed(0)
+jeremy.pensize(2)
+
+for n in range(3, 11):
+    jeremy.pencolor(farben[n - 3])   # n = 3 bekommt farben[0]
+    for i in range(0, n):
+        jeremy.forward(50)
+        jeremy.left(360 / n)</div></div>
               </div>
             </div>
           </div></div>
@@ -5409,6 +6155,80 @@ function dndReset(btn){
   box._sel=null; const fb=box.querySelector('.dnd-fb'); fb.textContent=''; fb.className='dnd-fb';
 }
 
+
+/* ---------- Eingabefelder prüfen ----------
+   <input class="ein" data-soll="4|vier" data-fehler="5=>Hinweis||6=>Hinweis">
+   Vergleich: Groß-/Kleinschreibung, Leerzeichen, Komma/Punkt, Gradzeichen und
+   Umlaut-Schreibweise egal; Zahlen werden als Zahl verglichen. */
+function einNorm(v){
+  return String(v).trim().toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue')
+    .replace(/ß/g,'ss').replace(/,/g,'.').replace(/°/g,'').replace(/\s+/g,'').replace(/\.+$/,'');
+}
+function einGleich(eingabe, soll){
+  const e=einNorm(eingabe);
+  return String(soll).split('|').some(s=>{
+    const n=einNorm(s);
+    if(e===n) return true;
+    const zahl=/^-?\d+(\.\d+)?$/;
+    return zahl.test(e) && zahl.test(n) && parseFloat(e)===parseFloat(n);
+  });
+}
+function einFehlerHinweis(feld){
+  const roh=feld.dataset.fehler; if(!roh) return '';
+  for(const teil of roh.split('||')){
+    const [wert,text]=teil.split('=>');
+    if(text && einGleich(feld.value, wert)) return text;
+  }
+  return '';
+}
+function einMarke(feld){
+  let m=feld.nextElementSibling;
+  if(!m || !m.classList.contains('ein-mark')){
+    m=document.createElement('span'); m.className='ein-mark'; m.setAttribute('aria-hidden','true');
+    feld.insertAdjacentElement('afterend', m);
+  }
+  return m;
+}
+function pruefeEingaben(btn){
+  const block=btn.closest('.pruef-block');
+  const felder=[...block.querySelectorAll('.ein')];
+  const fb=block.querySelector('.pruef-fb');
+  const leer=felder.filter(f=>f.value.trim()==='');
+  if(leer.length){
+    fb.textContent='Fülle zuerst alle Felder aus ('+leer.length+' noch leer).';
+    fb.className='pruef-fb err'; leer[0].focus(); return false;
+  }
+  let ok=0, hinweis='';
+  felder.forEach(f=>{
+    const gut=einGleich(f.value, f.dataset.soll);
+    f.classList.remove('ok','err'); f.classList.add(gut?'ok':'err');
+    f.setAttribute('aria-invalid', gut?'false':'true');
+    const m=einMarke(f); m.textContent=gut?'✓':'✗'; m.className='ein-mark '+(gut?'ok':'err');
+    if(gut) ok++; else if(!hinweis) hinweis=einFehlerHinweis(f);
+  });
+  if(ok===felder.length){
+    fb.textContent = felder.length===1 ? '✓ Richtig!' : '✓ Alles richtig!';
+    fb.className='pruef-fb ok';
+  }else{
+    const falsch=felder.length-ok;
+    fb.textContent='✗ '+(falsch===1?'1 Feld stimmt':falsch+' Felder stimmen')+' noch nicht. Prüfe die rot markierten Felder.'+(hinweis?' Tipp: '+hinweis:'');
+    fb.className='pruef-fb err';
+  }
+  return ok===felder.length;
+}
+function initEingaben(){
+  document.querySelectorAll('.ein').forEach(f=>{
+    const zuruecksetzen=()=>{
+      f.classList.remove('ok','err'); f.removeAttribute('aria-invalid');
+      const m=f.nextElementSibling; if(m && m.classList.contains('ein-mark')){ m.textContent=''; m.className='ein-mark'; }
+    };
+    f.addEventListener('input', zuruecksetzen); f.addEventListener('change', zuruecksetzen);
+    if(f.tagName==='INPUT') f.addEventListener('keydown', e=>{
+      if(e.key==='Enter'){ const b=f.closest('.pruef-block').querySelector('.pruef-zeile .btn'); if(b) b.click(); }
+    });
+  });
+}
+
 /* ---------- Init ---------- */
 /* ---------- Karten in einklappbaren Kategorien ebenfalls einklappbar machen ----------
    Alles nach dem Kartenkopf wandert in .card-body; Start: zugeklappt. */
@@ -5430,7 +6250,7 @@ function initKlappKarten(){
   });
 }
 
-function initSeite(){ initKlappKarten(); initHefter(); initCodeCopy(); initTooltips(); initLehrermodus(); initTocLinks(); initDnd(); }
+function initSeite(){ initEingaben(); initKlappKarten(); initHefter(); initCodeCopy(); initTooltips(); initLehrermodus(); initTocLinks(); initDnd(); }
 if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',initSeite); } else { initSeite(); }
 </script>
 

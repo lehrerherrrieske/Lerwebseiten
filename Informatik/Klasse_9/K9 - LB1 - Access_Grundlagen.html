@@ -436,10 +436,30 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
 .hl-line{background:var(--accent-light);border-radius:4px;padding:2px 6px;}
 .mock-folder{cursor:default;}
 @media print{ .step-content{display:block !important;} .step-nav{display:none !important;} .ft-sol{display:flex !important;} }
-.svg-t{font-family:var(--font);font-size:var(--fs-sm);}
-.svg-h{font-family:var(--font);font-size:var(--fs-base);font-weight:700;}
-.svg-l{font-family:var(--font);font-size:var(--fs-lg);font-weight:700;}
 /* <<< SEITE ACCESS */
+/* >>> SCREENSHOTS (Ordner images/) */
+.shot{margin:12px 0;}
+.shot>img{display:none;max-width:100%;height:auto;border:1.5px solid var(--border);border-radius:8px;cursor:zoom-in;box-shadow:0 2px 6px rgba(0,0,0,.08);}
+.shot.da>img{display:block;}
+.shot.da>.mock,.shot.da>svg{display:none;}
+.shot>figcaption{display:none;margin-top:4px;}
+.shot.da>figcaption{display:block;}
+.shot.da>.shot-ph{display:none !important;}
+.shot-ph{border:2px dashed var(--warn);background:var(--warn-bg);border-radius:var(--radius);padding:8px 12px;margin:6px 0;color:var(--text-2);}
+li .shot{margin:8px 0 10px;}
+.shot-paar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;}
+.shot-paar .shot{flex:1 1 260px;margin:6px 0;}
+.shot-zoom{position:fixed;inset:0;background:rgba(20,24,32,.85);display:flex;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;padding:20px;}
+.shot-zoom img{max-width:100%;max-height:100%;border-radius:8px;background:#fff;}
+@media print{ .shot>img{cursor:auto;box-shadow:none;} }
+.weg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;}
+.weg-k{background:var(--accent);color:#fff;border-radius:var(--radius);padding:10px 12px;font-weight:700;display:flex;align-items:center;gap:8px;min-height:56px;}
+.weg-n{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.25);font-size:var(--fs-sm);}
+@media (max-width:700px){ .weg{grid-template-columns:repeat(2,1fr);} }
+h2 .badge{vertical-align:middle;}
+ol.steps{list-style:decimal;padding-left:1.8em;margin:8px 0;}
+.card ul{list-style:disc;padding-left:1.6em;margin:8px 0;}
+/* <<< SCREENSHOTS */
 /* >>> FORTSCHRITT */
 .prog{border:1.5px solid var(--border);border-radius:var(--radius);padding:10px 14px;margin:10px 0 14px;background:var(--surface-2);}
 .prog-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
@@ -484,8 +504,8 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
   <nav class="phase-nav" id="phase-nav">
   <button class="pnav active" id="pn0" onclick="showPhase(0)"><span class="pnum">Einstieg</span>Turnier-Chaos</button>
   <button class="pnav" id="pn1" onclick="showPhase(1)"><span class="pnum">Phase 1</span>Datenbank anlegen</button>
-  <button class="pnav" id="pn2" onclick="showPhase(2)"><span class="pnum">Phase 2</span>Tabellen speichern</button>
-  <button class="pnav" id="pn3" onclick="showPhase(3)"><span class="pnum">Phase 3</span>Datentypen</button>
+  <button class="pnav" id="pn2" onclick="showPhase(2)"><span class="pnum">Phase 2</span>Tabellen entwerfen</button>
+  <button class="pnav" id="pn3" onclick="showPhase(3)"><span class="pnum">Phase 3</span>Daten hinzufügen</button>
   <button class="pnav" id="pn4" onclick="showPhase(4)"><span class="pnum">Phase 4</span>Tabellen verknüpfen</button>
   <button class="pnav" id="pn5" onclick="showPhase(5)"><span class="pnum">Sicherung</span>Exit-Ticket</button>
   </nav>
@@ -545,20 +565,25 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
           <button class="btn btn-ghost btn-sm" onclick="matchReset(this)">↺ Zurücksetzen</button>
           <div class="fb grp-fb"></div>
         </div>
-        <div class="hs" id="hs-e1">
+        <div class="hs" id="hs-begriffe">
           <div data-tipp>Denk an eine Bibliothek: Was sind die Bücher, und was ist die Bibliothekarin, die alles ordnet?</div>
           <div data-tipp>Datenbasis = die Daten, Datenbankmanagementsystem = das Programm. Zeile und Spalte einer Tabelle haben eigene Namen.</div>
           <div data-tipp>Eine <em>Zeile</em> heißt Datensatz, eine <em>Spalte</em> heißt Attribut. Was übrig bleibt, beschreibt die ganze Tabelle.</div>
           <div data-muster><p>Datenbasis → die gespeicherten Daten selbst<br>Datenbankmanagementsystem → das Programm (Access)<br>Datensatz → eine Zeile<br>Attribut → eine Spalte / Eigenschaft<br>Tabelle → fasst gleichartige Datensätze zusammen</p><p>Datenbasis und Datenbankmanagementsystem zusammen bilden das <strong>Datenbanksystem</strong>.</p></div>
         </div>
       </div>
-      <h3>Dein Fahrplan für heute</h3>
-      <ol class="steps">
-        <li><strong>Datenbank anlegen</strong> – eine leere Access-Datei für das Turnier erzeugen.</li>
-        <li><strong>Tabellen speichern und sichern</strong> – Tabellen bauen, ohne dass Daten verloren gehen.</li>
-        <li><strong>Datentypen festlegen</strong> – damit „zwölf“ und der 30. Februar gar nicht erst hineinkommen.</li>
-        <li><strong>Tabellen verknüpfen</strong> – damit jeder Spieler eindeutig zu einem Team gehört.</li>
-      </ol>
+      <h3>Dein Weg in 8 Schritten</h3>
+      <div class="weg" aria-label="Die acht Schritte der Anleitung">
+        <div class="weg-k"><span class="weg-n">1</span>Access öffnen</div>
+        <div class="weg-k"><span class="weg-n">2</span>Datei speichern</div>
+        <div class="weg-k"><span class="weg-n">3</span>Entwurfsansicht öffnen</div>
+        <div class="weg-k"><span class="weg-n">4</span>Attribute definieren</div>
+        <div class="weg-k"><span class="weg-n">5</span>n Tabellen hinzufügen</div>
+        <div class="weg-k"><span class="weg-n">6</span>Daten hinzufügen</div>
+        <div class="weg-k"><span class="weg-n">7</span>Alle Tabellen schließen</div>
+        <div class="weg-k"><span class="weg-n">8</span>Beziehungen anlegen</div>
+      </div>
+      <p>Die Schritte sind genau dieselben wie auf deiner Papier-Anleitung. Phase 1 deckt Schritt 1–2 ab, Phase 2 Schritt 3–5, Phase 3 Schritt 6 und Phase 4 Schritt 7–8.</p>
       <div class="subphase-next"><button class="btn btn-primary" onclick="showPhase(1)">Los geht's: Access öffnen →</button></div>
     </div>
   </div>
@@ -566,13 +591,13 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
 
 <section class="phase" id="ph1">
   <div class="card">
-    <h2>Datenbank anlegen</h2>
+    <h2>Datenbank anlegen <span class="badge">Schritt 1–2</span></h2>
     <p>In Word schreibst du erst und speicherst am Ende. Access ist anders: <strong>Bevor du überhaupt etwas eintragen darfst, will Access einen Dateinamen.</strong> Warum eigentlich? Das klären wir in diesem Abschnitt.</p>
     <div class="substep-nav" id="ph1-stepper" data-phase="1" data-total="3">
       <span class="substep-label">Teile:</span>
       <button class="substep-chip active" onclick="revealSub(1,1)">1 · Vermuten</button>
-      <button class="substep-chip locked" onclick="revealSub(1,2)">2 · Schritt für Schritt</button>
-      <button class="substep-chip locked" onclick="revealSub(1,3)">3 · Eine Datei, viele Objekte</button>
+      <button class="substep-chip locked" onclick="revealSub(1,2)">2 · Schritt 1 und 2</button>
+      <button class="substep-chip locked" onclick="revealSub(1,3)">3 · Weitere Tabellen und Objekte</button>
       <button class="substep-all" onclick="revealSub(1,3)">Alle Teile anzeigen</button>
     </div>
     <div class="subphase on" id="ph1-sub-1">
@@ -582,11 +607,11 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
           <div class="sort-list">
             <div class="sort-item" data-v="4"><span>Auf „Erstellen“ klicken</span>
               <span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div>
-            <div class="sort-item" data-v="2"><span>Auf der Startseite „Leere Datenbank“ wählen</span>
+            <div class="sort-item" data-v="2"><span>„Leere Datenbank“ wählen</span>
               <span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div>
-            <div class="sort-item" data-v="5"><span>In der automatisch geöffneten „Tabelle1“ zur Entwurfsansicht wechseln</span>
+            <div class="sort-item" data-v="5"><span>Die automatisch geöffnete „Tabelle1“ mit Strg+S speichern und benennen</span>
               <span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div>
-            <div class="sort-item" data-v="1"><span>Access starten</span>
+            <div class="sort-item" data-v="1"><span>Access öffnen</span>
               <span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div>
             <div class="sort-item" data-v="3"><span>Dateinamen eingeben und über das Ordnersymbol den Speicherort wählen</span>
               <span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div>
@@ -594,25 +619,28 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
           <button class="btn btn-primary btn-sm" onclick="sortCheck(this)">✓ Prüfen</button>
           <div class="fb grp-fb"></div>
         </div>
-        <div class="hs" id="hs-1-1">
+        <div class="hs" id="hs-anlegen">
           <div data-tipp>Was muss passieren, bevor du überhaupt irgendetwas anklicken kannst?</div>
           <div data-tipp>Erst das Programm, dann die Art der Datei, dann Name und Ort – und erst ganz zum Schluss kommst du an die Tabelle.</div>
-          <div data-tipp>„Erstellen“ geht erst, wenn Access weiß, <em>wie</em> die Datei heißen und <em>wo</em> sie liegen soll.</div>
-          <div data-muster><ol><li>Access starten</li><li>„Leere Datenbank“ wählen</li><li>Dateinamen eingeben und Speicherort wählen</li><li>„Erstellen“ klicken</li><li>In „Tabelle1“ zur Entwurfsansicht wechseln</li></ol></div>
+          <div data-tipp>„Erstellen“ geht erst, wenn Access weiß, <em>wie</em> die Datei heißen und <em>wo</em> sie liegen soll. Eine Tabelle gibt es erst danach.</div>
+          <div data-muster><ol><li>Access öffnen</li><li>„Leere Datenbank“ wählen</li><li>Dateinamen eingeben und Speicherort wählen</li><li>„Erstellen“ klicken</li><li>„Tabelle1“ mit Strg+S speichern und benennen</li></ol></div>
         </div>
       </div>
       <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(1,2)">Steht deine Reihenfolge? Dann schau Access über die Schulter ↓</button></div>
     </div>
 
     <div class="subphase" id="ph1-sub-2">
-      <p>Klick dich durch die vier Bildschirme. Die Bilder sind vereinfacht – je nach Access-Version sehen Knöpfe leicht anders aus, die Namen sind aber gleich.</p>
+      <div class="callout callout-info">📸 <span>Die Bildschirmfotos stammen aus einer Beispiel-Datenbank, die etwas einfacher ist als unser Turnier-Modell (z. B. <code>Spieler_Name</code> statt Vor- und Nachname). Die Klickwege sind genau dieselben. Klick auf ein Bild vergrößert es.</span></div>
       <div class="step-nav" role="tablist">
-        <button class="step-btn active" onclick="showStep('an',1,this)">1 · Startseite</button>
-        <button class="step-btn" onclick="showStep('an',2,this)">2 · Name &amp; Ort</button>
-        <button class="step-btn" onclick="showStep('an',3,this)">3 · Erstellt!</button>
-        <button class="step-btn" onclick="showStep('an',4,this)">4 · Entwurfsansicht</button>
+        <button class="step-btn active" onclick="showStep('an',1,this)">Schritt 1 · Access öffnen</button>
+        <button class="step-btn" onclick="showStep('an',2,this)">Schritt 2 · Datei speichern</button>
+        <button class="step-btn" onclick="showStep('an',3,this)">2b · Tabelle benennen</button>
+        <button class="step-btn" onclick="showStep('an',4,this)">2c · ggf. Inhalt aktivieren</button>
       </div>
       <div class="step-content on" id="an-step-1">
+        <figure class="shot"><img src="images/s1_access_oeffnen.png" alt="Windows-Suche mit dem Treffer Access App" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s1_access_oeffnen.png</code><br>Access über das Startmenü bzw. die Suche öffnen</div><figcaption>Access über das Startmenü bzw. die Suche öffnen</figcaption></figure>
+        <p>Öffne Access über das Startmenü (oder tippe „Access“ in die Suche). Auf der Startseite klickst du dann auf <strong>„Leere Datenbank“</strong>. Vorlagen brauchst du nicht – du baust deine Datenbank selbst.</p>
+        <figure class="shot"><img src="images/s1_startseite_leere_datenbank.png" alt="Access-Startseite, die Kachel Leere Datenbank ist markiert" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')">
         <div class="mock" aria-label="Vereinfachte Access-Startseite">
           <div class="mock-bar">Access</div>
           <div class="mock-body mock-start">
@@ -620,41 +648,29 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
             <div class="mock-main"><div class="mock-tile hl">🗄️<br><strong>Leere Datenbank</strong></div><div class="mock-tile">📑<br>Vorlagen …</div></div>
           </div>
         </div>
-        <p>Nach dem Start zeigt Access die Startseite. Klicke auf <strong>„Leere Datenbank“</strong>. Vorlagen brauchst du nicht – du baust deine Datenbank selbst.</p>
+        <div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s1_startseite_leere_datenbank.png</code><br>Startseite: Klick auf „Leere Datenbank“</div><figcaption>Startseite: Klick auf „Leere Datenbank“</figcaption></figure>
       </div>
       <div class="step-content" id="an-step-2">
-        <div class="mock" aria-label="Vereinfachter Dialog Leere Datenbank">
-          <div class="mock-bar">Leere Datenbank</div>
-          <div class="mock-body mock-dialog">
-            <p>Dateiname</p>
-            <div class="mock-field">Turnier.accdb <span class="mock-folder hl" title="Speicherort wählen">📁</span></div>
-            <p class="caption">H:\Informatik\Datenbanken\</p>
-            <div class="mock-button hl">Erstellen</div>
-          </div>
-        </div>
-        <p>Jetzt verlangt Access den <strong>Dateinamen</strong> (Endung <code>.accdb</code>). Über das <strong>Ordnersymbol 📁</strong> wählst du den Speicherort – am besten dein Netzlaufwerk oder deinen Schulordner, nicht den Desktop eines Schulrechners. Dann <strong>„Erstellen“</strong>.</p>
-      </div>
-      <div class="step-content" id="an-step-3">
-        <div class="mock" aria-label="Vereinfachte Access-Oberfläche nach dem Erstellen">
-          <div class="mock-bar">Turnier : Datenbank – H:\Informatik\Datenbanken\Turnier.accdb</div>
-          <div class="mock-ribbon"><span>Datei</span><span class="on">Start</span><span>Erstellen</span><span>Externe Daten</span><span>Datenbanktools</span></div>
-          <div class="mock-body mock-start">
-            <div class="mock-side"><div class="caption">Alle Access-Objekte</div><div><strong>Tabellen</strong></div><div class="sel">▦ Tabelle1</div></div>
-            <div class="mock-main"><table class="dtab mini"><tr><th>ID</th><th>Zum Hinzufügen klicken ▾</th></tr><tr><td>(Neu)</td><td></td></tr></table></div>
-          </div>
-        </div>
+        <figure class="shot"><img src="images/s2_leere_datenbank_dialog.png" alt="Dialog Leere Datenbank mit Feld Dateiname, Ordnersymbol und Schaltfläche Erstellen" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s2_leere_datenbank_dialog.png</code><br>Dateiname eintragen, über das Ordnersymbol den Ort wählen, dann „Erstellen“</div><figcaption>Dateiname eintragen, über das Ordnersymbol den Ort wählen, dann „Erstellen“</figcaption></figure>
+        <ol class="steps">
+          <li>Trage unter <strong>Dateiname</strong> einen Namen ein, z. B. <code>Turnier.accdb</code>. Statt „Database3“ also ein Name, den du wiederfindest.</li>
+          <li>Klicke auf das <strong>Ordnersymbol 📁</strong> neben dem Namen und wähle deinen Schulordner bzw. dein Netzlaufwerk – nicht den Desktop eines Schulrechners.</li>
+          <li>Klicke auf <strong>Erstellen</strong>.</li>
+        </ol>
+        <figure class="shot"><img src="images/s2_nach_erstellen.png" alt="Access-Fenster direkt nach dem Erstellen mit Navigationsbereich links und leerer Tabelle1" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s2_nach_erstellen.png</code><br>So sieht Access direkt nach „Erstellen“ aus: links der Navigationsbereich, rechts „Tabelle1“</div><figcaption>So sieht Access direkt nach „Erstellen“ aus: links der Navigationsbereich, rechts „Tabelle1“</figcaption></figure>
         <p>Die Datei existiert jetzt schon auf dem Laufwerk. Access öffnet automatisch eine leere <strong>„Tabelle1“</strong> in der <span class="tt" data-tip="Ansicht zum Eintragen der Daten, sieht aus wie eine Tabelle in Excel">Datenblattansicht</span>. Links siehst du den <span class="tt" data-tip="Liste aller Objekte der Datenbank: Tabellen, Abfragen, Formulare, Berichte">Navigationsbereich</span>.</p>
       </div>
-      <div class="step-content" id="an-step-4">
-        <div class="mock" aria-label="Vereinfachter Speichern-Dialog beim Wechsel in die Entwurfsansicht">
-          <div class="mock-bar">Speichern unter</div>
-          <div class="mock-body mock-dialog">
-            <p>Tabellenname:</p>
-            <div class="mock-field">Team</div>
-            <div class="mock-button hl">OK</div>
-          </div>
+      <div class="step-content" id="an-step-3">
+        <p>„Tabelle1“ ist kein guter Name. Drücke <kbd>Strg</kbd>+<kbd>S</kbd> – Access fragt nach dem Tabellennamen:</p>
+        <div class="shot-paar">
+          <figure class="shot"><img src="images/s2_tabellenname_vorher.png" alt="Dialog Speichern unter mit vorgeschlagenem Namen Tabelle1" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s2_tabellenname_vorher.png</code><br>Vorher: Access schlägt „Tabelle1“ vor</div><figcaption>Vorher: Access schlägt „Tabelle1“ vor</figcaption></figure>
+          <figure class="shot"><img src="images/s2_tabellenname_team.png" alt="Dialog Speichern unter mit Tabellenname Team" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s2_tabellenname_team.png</code><br>Nachher: sinnvoller Name „Team“, dann „OK“</div><figcaption>Nachher: sinnvoller Name „Team“, dann „OK“</figcaption></figure>
         </div>
-        <p>Über <strong>Start → Ansicht → Entwurfsansicht</strong> wechselst du in die <span class="tt" data-tip="Ansicht zum Festlegen der Struktur: Feldnamen, Datentypen, Primärschlüssel">Entwurfsansicht</span>. Access fragt sofort nach einem <strong>Tabellennamen</strong> – aus „Tabelle1“ wird z. B. „Team“. Wie es dort weitergeht, siehst du in Phase 2.</p>
+        <p>Überschreibe den Vorschlag mit einem sinnvollen Namen, z. B. <strong>Team</strong>, und bestätige mit <strong>OK</strong>.</p>
+      </div>
+      <div class="step-content" id="an-step-4">
+        <figure class="shot"><img src="images/s2_inhalt_aktivieren.png" alt="Gelbe Leiste Sicherheitswarnung mit der Schaltfläche Inhalt aktivieren" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s2_inhalt_aktivieren.png</code><br>Gelbe Sicherheitswarnung: rechts auf „Inhalt aktivieren“ klicken</div><figcaption>Gelbe Sicherheitswarnung: rechts auf „Inhalt aktivieren“ klicken</figcaption></figure>
+        <p>Öffnest du später eine <strong>schon vorhandene</strong> Datenbank, erscheint unter dem Menüband eine gelbe Leiste <strong>Sicherheitswarnung</strong>. Klicke dort auf <strong>Inhalt aktivieren</strong>, sonst funktionieren manche Befehle nicht. Bei einer ganz neuen Datenbank kommt die Leiste nicht.</p>
       </div>
       <div class="quiz-item">
         <div class="quiz-q">Warum will Access den Dateinamen schon ganz am Anfang wissen – und nicht erst am Ende wie Word?</div>
@@ -666,15 +682,20 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
         <div class="quiz-fb" id="qfb-p1-name"></div>
       </div>
       <div class="hefter-box">
-        <div class="hefter-label">📓 Heftereintrag — Datenbank in Access anlegen</div>
-        <p>1. Access starten → <strong>Leere Datenbank</strong><br>2. <strong>Dateinamen</strong> (Endung .accdb) eingeben und <strong>Speicherort</strong> wählen<br>3. <strong>Erstellen</strong> → Access öffnet „Tabelle1“<br>4. Ansicht → <strong>Entwurfsansicht</strong>, Tabellennamen vergeben</p>
+        <div class="hefter-label">📓 Heftereintrag — Datenbank anlegen (Schritt 1–2)</div>
+        <p>1. <strong>Access öffnen</strong> → Leere Datenbank<br>2. <strong>Datei speichern:</strong> Dateiname (.accdb) eingeben, Speicherort über 📁 wählen, Erstellen<br>&nbsp;&nbsp;&nbsp;– erste Tabelle mit Strg+S benennen (z. B. Team)<br>&nbsp;&nbsp;&nbsp;– ggf. „Inhalt aktivieren“ (bei vorhandenen Datenbanken)<br>&nbsp;&nbsp;&nbsp;– ggf. neue Tabelle: Erstellen → Tabellenentwurf</p>
         <p><strong>Merke:</strong> Access legt die Datei sofort an und schreibt während der Arbeit laufend hinein. Deshalb wird der Name <em>zuerst</em> festgelegt.</p>
       </div>
-      <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(1,3)">Eine Datei – aber was steckt alles darin? ↓</button></div>
+      <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(1,3)">Eine Tabelle steht – wie kommt die nächste dazu? ↓</button></div>
     </div>
 
     <div class="subphase" id="ph1-sub-3">
-      <p>Eine Excel-Datei enthält Tabellenblätter. Eine Access-Datei ist eher ein <strong>Schrank mit vier Schubladen</strong>: Im Navigationsbereich findest du alle Objekte deiner Datenbank.</p>
+      <h3>Ggf. neue Tabelle hinzufügen</h3>
+      <p>Ist gerade keine Tabelle geöffnet oder brauchst du eine weitere: Registerkarte <strong>Erstellen → Tabellenentwurf</strong>.</p>
+      <figure class="shot"><img src="images/s2_erstellen_tabellenentwurf.png" alt="Registerkarte Erstellen mit den Schaltflächen Tabelle und Tabellenentwurf" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s2_erstellen_tabellenentwurf.png</code><br>Erstellen → „Tabellenentwurf“ (das rechte der beiden Tabellen-Symbole)</div><figcaption>Erstellen → „Tabellenentwurf“ (das rechte der beiden Tabellen-Symbole)</figcaption></figure>
+      <h3>Eine Datei, viele Objekte</h3>
+      <p>Eine Excel-Datei enthält Tabellenblätter. Eine Access-Datei ist eher ein <strong>Schrank mit vier Schubladen</strong>: Im Navigationsbereich „Alle Access-Objekte“ findest du alle Objekte deiner Datenbank.</p>
+      <figure class="shot"><img src="images/s2_navigationsbereich.png" alt="Navigationsbereich mit der Überschrift Alle Access-Objekte und Suchfeld" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s2_navigationsbereich.png</code><br>Der Navigationsbereich listet alle Objekte der Datenbank</div><figcaption>Der Navigationsbereich listet alle Objekte der Datenbank</figcaption></figure>
       <table class="dtab">
         <tr><th>Objekt</th><th>Wozu?</th></tr>
         <tr><td>▦ Tabelle</td><td>speichert die eigentlichen Daten</td></tr>
@@ -699,7 +720,7 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
           <button class="btn btn-ghost btn-sm" onclick="matchReset(this)">↺ Zurücksetzen</button>
           <div class="fb grp-fb"></div>
         </div>
-        <div class="hs" id="hs-1-2">
+        <div class="hs" id="hs-objekte">
           <div data-tipp>Achte auf die Schlüsselwörter in den Wünschen: „nur die …“, „zum Aushängen“, „dauerhaft gespeichert“, „Eingabemaske“.</div>
           <div data-tipp>Filtern und Suchen erledigt die Abfrage, Drucken der Bericht.</div>
           <div data-tipp>Speichern = Tabelle, Eingeben über eine Maske = Formular.</div>
@@ -707,45 +728,33 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
         </div>
       </div>
       <div class="callout callout-info">🔒 <span>Solange eine Datenbank geöffnet ist, legt Access im selben Ordner eine kleine Sperrdatei mit der Endung <code>.laccdb</code> an. Sie verschwindet beim Schließen wieder. Siehst du sie, ist die Datenbank gerade irgendwo geöffnet.</span></div>
-      <p class="connector-text">Die Datei steht. Doch wann landen deine Eingaben eigentlich wirklich darin – und was passiert, wenn mittendrin der Akku leer ist?</p>
-      <div class="subphase-next"><button class="btn btn-primary" onclick="showPhase(2)">Weiter zu: Tabellen speichern →</button></div>
+      <p class="connector-text">Die Tabelle „Team“ hat einen Namen – aber noch keinen Bauplan. Welche Spalten soll sie haben, und was darf hinein?</p>
+      <div class="subphase-next"><button class="btn btn-primary" onclick="showPhase(2)">Weiter zu: Tabellen entwerfen →</button></div>
     </div>
   </div>
 </section>
 
 <section class="phase" id="ph2">
   <div class="card">
-    <h2>Tabellen anlegen, speichern und sichern</h2>
-    <p>Stell dir vor: Du hast 20 Spieler eingetippt, nie auf „Speichern“ geklickt – und plötzlich ist der Laptop-Akku leer. Alles weg? Bevor du das beantwortest, baust du die erste Tabelle.</p>
-    <div class="substep-nav" id="ph2-stepper" data-phase="2" data-total="3">
+    <h2>Tabellen entwerfen <span class="badge">Schritt 3–5</span></h2>
+    <p>Mit dem <span class="tt" data-tip="legt fest, welche Art von Werten ein Feld aufnehmen darf und was man mit ihnen tun kann">Datentyp</span> entscheidest du, <strong>was in ein Feld hinein darf</strong> und <strong>was Access damit tun kann</strong>. Steht bei „Punkte“ der richtige Datentyp, kann dort nie wieder „zwölf“ landen. Diesen Bauplan legst du in der Entwurfsansicht fest.</p>
+    <div class="substep-nav" id="ph2-stepper" data-phase="2" data-total="4">
       <span class="substep-label">Teile:</span>
-      <button class="substep-chip active" onclick="revealSub(2,1)">1 · Tabellenentwurf</button>
-      <button class="substep-chip locked" onclick="revealSub(2,2)">2 · Was wird wann gespeichert?</button>
-      <button class="substep-chip locked" onclick="revealSub(2,3)">3 · Datenbank sichern</button>
-      <button class="substep-all" onclick="revealSub(2,3)">Alle Teile anzeigen</button>
+      <button class="substep-chip active" onclick="revealSub(2,1)">1 · Entwurfsansicht</button>
+      <button class="substep-chip locked" onclick="revealSub(2,2)">2 · Feldnamen &amp; Datentypen</button>
+      <button class="substep-chip locked" onclick="revealSub(2,3)">3 · Die PLZ-Falle</button>
+      <button class="substep-chip locked" onclick="revealSub(2,4)">4 · Feldlänge, Schlüssel, weitere Tabellen</button>
+      <button class="substep-all" onclick="revealSub(2,4)">Alle Teile anzeigen</button>
     </div>
     <div class="subphase on" id="ph2-sub-1">
-      <p>Eine Tabelle hat in Access zwei Gesichter: In der <strong>Entwurfsansicht</strong> legst du die Struktur fest, in der <strong>Datenblattansicht</strong> trägst du die Daten ein. Neue Tabellen legst du am besten so an: <strong>Erstellen → Tabellenentwurf</strong>.</p>
-      <div class="mock" aria-label="Vereinfachte Entwurfsansicht der Tabelle Team">
-        <div class="mock-bar">Team (Entwurfsansicht)</div>
-        <div class="mock-body">
-          <table class="dtab mini">
-            <tr><th></th><th>Feldname</th><th>Felddatentyp</th><th>Beschreibung (optional)</th></tr>
-            <tr><td>🔑</td><td>TeamID</td><td>Kurzer Text</td><td>z. B. T01</td></tr>
-            <tr><td></td><td>Teamname</td><td>Kurzer Text</td><td></td></tr>
-            <tr><td></td><td>Schule</td><td>Kurzer Text</td><td></td></tr>
-          </table>
-          <p class="caption">Feldeigenschaften (unten): Feldgröße <strong>3</strong> · Eingabe erforderlich <strong>Ja</strong></p>
-        </div>
-      </div>
+      <h3>Schritt 3 · Entwurfsansicht öffnen</h3>
+      <p>Eine Tabelle hat in Access zwei Gesichter: In der <span class="tt" data-tip="Ansicht zum Festlegen der Struktur: Feldnamen, Datentypen, Primärschlüssel">Entwurfsansicht</span> legst du fest, wie die Tabelle aufgebaut ist, in der <strong>Datenblattansicht</strong> trägst du später die Daten ein.</p>
       <ol class="steps">
-        <li><strong>Feldnamen</strong> eintragen – ohne Leerzeichen und Umlaute, z. B. <code>istKapitaen</code>.</li>
-        <li>Für jedes Feld den <strong>Felddatentyp</strong> wählen (dazu mehr in Phase 3).</li>
-        <li>Zeile <code>TeamID</code> markieren → Registerkarte <strong>Tabellenentwurf</strong> (ältere Versionen: „Entwurf“) → <strong>🔑 Primärschlüssel</strong>.</li>
-        <li><kbd>Strg</kbd>+<kbd>S</kbd> → Tabellennamen eingeben (z. B. <code>Team</code>) → OK.</li>
-        <li>Über <strong>Ansicht → Datenblattansicht</strong> die Daten eintragen.</li>
+        <li>Registerkarte <strong>Start → Ansicht → Entwurfsansicht</strong>.</li>
+        <li>Alternative: Rechtsklick auf die Tabelle im Navigationsbereich → <strong>Entwurfsansicht</strong>.</li>
       </ol>
-      <div class="callout">🔑 <span>Der <span class="tt" data-tip="Attribut, dessen Wert jeden Datensatz eindeutig kennzeichnet">Primärschlüssel</span> kennzeichnet jeden Datensatz eindeutig. Access lässt keinen doppelten und keinen leeren Primärschlüssel zu.</span></div>
+      <figure class="shot"><img src="images/s3_ansicht_entwurfsansicht.png" alt="Registerkarte Start, Menü Ansicht aufgeklappt mit Datenblattansicht und Entwurfsansicht" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s3_ansicht_entwurfsansicht.png</code><br>Start → Ansicht → „Entwurfsansicht“</div><figcaption>Start → Ansicht → „Entwurfsansicht“</figcaption></figure>
+      <div class="callout">💡 <span>Access hat schon ein Feld <strong>ID</strong> mit dem Datentyp AutoWert angelegt. Benenne es nach deinem Datenmodell um, z. B. in <strong>Team_ID</strong>, und stelle den Datentyp auf <strong>Kurzer Text</strong>.</span></div>
       <div class="ex" data-lvl="2">
         <p><strong>Aufgabe 2.1:</strong> Was brauchst du in welcher Situation? Ordne zu.</p>
         <div class="baustein" data-type="match" id="match-ansichten">
@@ -753,134 +762,34 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
             <span class="m-chip" data-id="ent" onclick="matchSelect(this)">Entwurfsansicht</span>
             <span class="m-chip" data-id="dat" onclick="matchSelect(this)">Datenblattansicht</span>
             <span class="m-chip" data-id="nav" onclick="matchSelect(this)">Navigationsbereich</span>
-            <span class="m-chip" data-id="pk" onclick="matchSelect(this)">Primärschlüssel</span>
+            <span class="m-chip" data-id="tbe" onclick="matchSelect(this)">Erstellen → Tabellenentwurf</span>
           </div>
           <div class="m-zone" data-correct="dat" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">Du willst den 21. Spieler eintragen.</span></div>
-          <div class="m-zone" data-correct="pk" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">Zwei Spieler heißen „Max Müller“ – trotzdem muss jeder eindeutig zu erkennen sein.</span></div>
+          <div class="m-zone" data-correct="tbe" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">Die Tabelle Team ist fertig. Jetzt brauchst du noch eine Tabelle für die Spieler.</span></div>
           <div class="m-zone" data-correct="ent" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">Du willst beim Feld „Punkte“ den Datentyp ändern.</span></div>
           <div class="m-zone" data-correct="nav" onclick="matchPlace(this)"><span class="m-drop">?</span><span class="m-def">Du hast die Tabelle „Team“ geschlossen und willst sie wieder öffnen.</span></div>
           <button class="btn btn-primary btn-sm" onclick="matchCheck(this)">✓ Prüfen</button>
           <button class="btn btn-ghost btn-sm" onclick="matchReset(this)">↺ Zurücksetzen</button>
           <div class="fb grp-fb"></div>
         </div>
-        <div class="hs" id="hs-2-1">
-          <div data-tipp>Frag dich bei jeder Situation: Geht es um die <em>Daten</em>, um die <em>Struktur</em> oder darum, etwas <em>wiederzufinden</em>?</div>
+        <div class="hs" id="hs-ansichten">
+          <div data-tipp>Frag dich bei jeder Situation: Geht es um die <em>Daten</em>, um die <em>Struktur</em>, um eine <em>neue</em> Tabelle oder darum, etwas <em>wiederzufinden</em>?</div>
           <div data-tipp>Daten eintragen → Datenblattansicht. Struktur ändern (Feldnamen, Datentypen) → Entwurfsansicht.</div>
-          <div data-tipp>Die Liste aller Tabellen steht links im Navigationsbereich. Eindeutig unterscheiden kann man gleichnamige Spieler nur über ein besonderes Feld.</div>
-          <div data-muster><p>21. Spieler eintragen → <strong>Datenblattansicht</strong><br>Zwei „Max Müller“ unterscheiden → <strong>Primärschlüssel</strong> (z. B. SpielerID)<br>Datentyp von „Punkte“ ändern → <strong>Entwurfsansicht</strong><br>Tabelle „Team“ wieder öffnen → <strong>Navigationsbereich</strong></p></div>
+          <div data-tipp>Die Liste aller Tabellen steht links im Navigationsbereich. Eine ganz neue Tabelle legst du über die Registerkarte „Erstellen“ an.</div>
+          <div data-muster><p>21. Spieler eintragen → <strong>Datenblattansicht</strong><br>Neue Tabelle für die Spieler → <strong>Erstellen → Tabellenentwurf</strong><br>Datentyp von „Punkte“ ändern → <strong>Entwurfsansicht</strong><br>Tabelle „Team“ wieder öffnen → <strong>Navigationsbereich</strong></p></div>
         </div>
       </div>
-      <div class="poe-box" id="poe-akku">
-        <div class="poe-label">🤔 Was passiert wohl? Du hast in der Datenblattansicht 20 Spieler eingetippt und nie <kbd>Strg</kbd>+<kbd>S</kbd> gedrückt. Dann ist der Akku leer. Was ist beim nächsten Öffnen noch da?</div>
-        <textarea id="poe-akku-in" rows="2" placeholder="Deine Vermutung …"></textarea>
-        <button class="btn btn-primary btn-sm" onclick="lockPredict('poe-akku')">Vermutung festhalten</button>
-        <div class="poe-locked" id="poe-akku-out" hidden></div>
-      </div>
-      <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(2,2)">Vermutung notiert? Dann lüften wir das Geheimnis ↓</button></div>
+      <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(2,2)">Die Entwurfsansicht ist offen – was trägst du ein? ↓</button></div>
     </div>
 
     <div class="subphase" id="ph2-sub-2">
-      <p>Die Auflösung überrascht viele: <strong>Fast alle 20 Spieler sind noch da.</strong> Access speichert jeden <span class="tt" data-tip="eine Zeile der Tabelle, z. B. alle Angaben zu einem Spieler">Datensatz</span> automatisch, sobald du ihn verlässt – also in die nächste Zeile springst oder die Tabelle schließt.</p>
-      <div class="mock" aria-label="Datenblatt mit Stift-Symbol am Datensatz, der gerade bearbeitet wird">
-        <div class="mock-bar">Spieler (Datenblattansicht)</div>
-        <div class="mock-body">
-          <table class="dtab mini">
-            <tr><th></th><th>SpielerID</th><th>Vorname</th><th>Nachname</th><th>Punkte</th></tr>
-            <tr><td></td><td>S0019</td><td>Mila</td><td>Weber</td><td>9</td></tr>
-            <tr><td class="pen" title="Stift: dieser Datensatz ist noch nicht gespeichert">✎</td><td>S0020</td><td>Noah</td><td>Ber</td><td></td></tr>
-          </table>
-        </div>
-      </div>
-      <p>Der <strong>Stift ✎</strong> am linken Rand zeigt: Diese Zeile wird gerade bearbeitet und ist <em>noch nicht</em> gespeichert. Nur der 20. Spieler, an dem du gerade getippt hast, wäre also verloren.</p>
-      <table class="dtab">
-        <tr><th>Was?</th><th>Wann gespeichert?</th></tr>
-        <tr><td>Datensätze (deine eingetragenen Daten)</td><td><strong>automatisch</strong>, sobald du den Datensatz verlässt</td></tr>
-        <tr><td>Tabellenentwurf (Feldnamen, Datentypen, Schlüssel)</td><td>erst mit <kbd>Strg</kbd>+<kbd>S</kbd> – beim Schließen fragt Access nach</td></tr>
-        <tr><td>Gelöschte Datensätze</td><td>sofort endgültig weg – <strong>Rückgängig funktioniert nicht</strong></td></tr>
-      </table>
-      <div class="callout callout-warn">⚠️ <span>Beim Löschen warnt Access: Das Löschen von Datensätzen lässt sich nicht rückgängig machen. <kbd>Strg</kbd>+<kbd>Z</kbd> rettet dich hier nicht – lies die Meldung, bevor du „Ja“ klickst.</span></div>
-      <div class="quiz-item">
-        <div class="quiz-q">Du hast in der Entwurfsansicht ein neues Feld „Schule“ angelegt und schließt die Tabelle. Access fragt, ob du die Änderungen am Entwurf speichern willst. Was passiert bei „Nein“?</div>
-        <div class="quiz-opts">
-          <button class="quiz-btn" onclick="quizCheck('p2-entwurf', this, 'w')">Access speichert das Feld trotzdem, weil es alles automatisch speichert.</button>
-          <button class="quiz-btn" onclick="quizCheck('p2-entwurf', this, 'c')">Das neue Feld „Schule“ ist weg, die schon gespeicherten Daten bleiben.</button>
-          <button class="quiz-btn" onclick="quizCheck('p2-entwurf', this, 'w')">Die ganze Tabelle mit allen Daten wird gelöscht.</button>
-        </div>
-        <div class="quiz-fb" id="qfb-p2-entwurf"></div>
-      </div>
-      <div class="ex" data-lvl="2">
-        <p><strong>Aufgabe 2.2:</strong> Markiere alle Aussagen, die <strong>stimmen</strong>.</p>
-        <div class="baustein" data-type="mark" id="mark-speichern">
-          <p class="mark-text mark-list">
-            <span class="mw" data-correct="1" onclick="markToggle(this)">Ein Datensatz wird gespeichert, sobald ich in die nächste Zeile wechsle.</span>
-            <span class="mw" data-correct="0" onclick="markToggle(this)">Ohne Klick auf „Speichern“ sind alle eingetragenen Spieler beim Schließen verloren.</span>
-            <span class="mw" data-correct="1" onclick="markToggle(this)">Ein neues Feld in der Entwurfsansicht muss ich mit Strg+S speichern.</span>
-            <span class="mw" data-correct="0" onclick="markToggle(this)">Einen aus Versehen gelöschten Datensatz hole ich mit Strg+Z zurück.</span>
-            <span class="mw" data-correct="1" onclick="markToggle(this)">Der Stift am Zeilenrand zeigt einen Datensatz, der noch nicht gespeichert ist.</span>
-          </p>
-          <button class="btn btn-primary btn-sm" onclick="markCheck(this)">✓ Prüfen</button>
-          <button class="btn btn-ghost btn-sm" onclick="markReset(this)">↺ Zurücksetzen</button>
-          <div class="fb grp-fb"></div>
-        </div>
-        <div class="hs" id="hs-2-2">
-          <div data-tipp>Unterscheide genau zwischen <em>Daten</em> (Datensätze) und <em>Struktur</em> (Entwurf).</div>
-          <div data-tipp>Datensätze speichert Access von allein, den Entwurf nicht. Und Löschen ist bei Access eine Einbahnstraße.</div>
-          <div data-tipp>Drei der fünf Aussagen stimmen. Die beiden falschen beschreiben das, was du aus Word kennst.</div>
-          <div data-muster><p>Richtig sind: „Ein Datensatz wird gespeichert, sobald ich in die nächste Zeile wechsle.“ – „Ein neues Feld in der Entwurfsansicht muss ich mit Strg+S speichern.“ – „Der Stift am Zeilenrand zeigt einen Datensatz, der noch nicht gespeichert ist.“</p><p>Falsch: Eingetragene Datensätze sind nicht verloren (automatisches Speichern), und gelöschte Datensätze lassen sich nicht mit Strg+Z zurückholen.</p></div>
-        </div>
-      </div>
-      <div class="hefter-box">
-        <div class="hefter-label">📓 Heftereintrag — Tabellen anlegen und speichern</div>
-        <p><strong>Entwurfsansicht:</strong> Struktur festlegen (Feldnamen, Datentypen, Primärschlüssel).<br><strong>Datenblattansicht:</strong> Daten eintragen.</p>
-        <p><strong>Datensätze</strong> speichert Access automatisch beim Verlassen der Zeile (✎ = noch nicht gespeichert).<br><strong>Entwurf</strong> speichern mit Strg+S und Tabellennamen vergeben.<br><strong>Gelöschte Datensätze</strong> lassen sich nicht wiederherstellen.</p>
-      </div>
-      <p class="connector-text">Wenn Löschen endgültig ist – wie schützt du dann deine Turnierdaten vor einem falschen Klick oder einem kaputten USB-Stick?</p>
-      <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(2,3)">Zum Rettungsnetz ↓</button></div>
-    </div>
-
-    <div class="subphase" id="ph2-sub-3">
-      <p>Eine <strong>Sicherung</strong> (Backup) ist eine vollständige Kopie deiner Datenbank zu einem bestimmten Zeitpunkt. Geht etwas schief, kehrst du zu dieser Kopie zurück.</p>
-      <ol class="steps">
-        <li><strong>Datei → Speichern unter</strong></li>
-        <li>Unter „Erweitert“ <strong>Datenbank sichern</strong> wählen → „Speichern unter“ klicken.</li>
-        <li>Access schlägt einen Namen mit dem heutigen Datum vor, z. B. <code>Turnier_2026-12-06.accdb</code>. Speicherort wählen → Speichern.</li>
-      </ol>
-      <div class="callout">💾 <span>Gute Sicherungen haben drei Eigenschaften: Sie entstehen <strong>regelmäßig</strong> und <strong>vor großen Änderungen</strong>, tragen das <strong>Datum</strong> im Namen und liegen auf einem <strong>anderen Speicher</strong> als das Original (z. B. Schulcloud oder USB-Stick).</span></div>
-      <div class="ex" data-lvl="3">
-        <p><strong>Aufgabe 2.3:</strong> Jonas sichert seine Turnier-Datenbank so: Er kopiert sie einmal zu Beginn des Projekts als <code>Turnier_Kopie.accdb</code> in denselben Ordner auf dem Desktop des Schulrechners. Nenne <strong>zwei</strong> Schwächen seiner Sicherung und wie er es besser macht.</p>
-        <textarea class="ft" id="ft-jonas" rows="4" placeholder="Schwäche 1 … besser wäre …&#10;Schwäche 2 … besser wäre …"></textarea>
-        <p><button class="btn btn-primary btn-sm" onclick="festhalten(this,'ft-jonas')">Antwort festhalten</button></p>
-        <div class="fb grp-fb"></div>
-        <div class="ft-sol callout callout-success" hidden>✅ <span><strong>Musterantwort zum Vergleichen:</strong> (1) Die Kopie liegt im selben Ordner auf demselben Rechner – fällt die Festplatte aus oder wird der Desktop geleert, sind Original <em>und</em> Kopie weg. Besser: auf einem anderen Speicher sichern (Schulcloud, Netzlaufwerk, USB-Stick). (2) Er sichert nur einmal zu Beginn – alle späteren Daten fehlen in der Kopie. Besser: regelmäßig und vor großen Änderungen sichern. (3) Der Name „Kopie“ verrät nicht, von wann sie ist. Besser: Datum im Namen, wie Access es vorschlägt.</span></div>
-        <div class="hs" id="hs-2-3">
-          <div data-tipp>Stell dir zwei Unglücke vor: Der Schulrechner wird neu aufgesetzt – und: In drei Wochen löscht Jonas aus Versehen alle Spieler.</div>
-          <div data-tipp>Prüfe Jonas' Sicherung an den drei Eigenschaften aus dem Kasten oben: regelmäßig, Datum im Namen, anderer Speicher.</div>
-          <div data-tipp>Jonas verletzt alle drei Eigenschaften. Wähle zwei aus und schreib je einen Verbesserungsvorschlag dazu.</div>
-          <div data-muster><p>Schwäche 1: Kopie im selben Ordner auf demselben Rechner → geht der Rechner kaputt oder wird der Desktop gelöscht, ist alles weg. Besser: Sicherung auf einem anderen Speicher (Schulcloud, USB-Stick).</p><p>Schwäche 2: nur eine einzige Sicherung zu Beginn → alles, was danach eingetragen wurde, fehlt. Besser: regelmäßig und vor großen Änderungen sichern.</p><p>(Auch richtig: Der Name „Kopie“ enthält kein Datum – besser „Turnier_2026-12-06.accdb“.)</p></div>
-        </div>
-      </div>
-      <div class="hefter-box">
-        <div class="hefter-label">📓 Heftereintrag — Datenbank sichern</div>
-        <p><strong>Sicherung (Backup):</strong> vollständige Kopie der Datenbank zu einem bestimmten Zeitpunkt.<br>Access: Datei → Speichern unter → <strong>Datenbank sichern</strong> (Name mit Datum).<br>Regelmäßig und vor großen Änderungen sichern, auf einem <strong>anderen Speicher</strong> als das Original.</p>
-      </div>
-      <p class="connector-text">Daten sind jetzt sicher. Aber erinnerst du dich an „zwölf“ und den 30. Februar? Dagegen hilft keine Sicherung – sondern der richtige Datentyp.</p>
-      <div class="subphase-next"><button class="btn btn-primary" onclick="showPhase(3)">Weiter zu: Datentypen →</button></div>
-    </div>
-  </div>
-</section>
-
-<section class="phase" id="ph3">
-  <div class="card">
-    <h2>Datentypen festlegen</h2>
-    <p>Mit dem <span class="tt" data-tip="legt fest, welche Art von Werten ein Feld aufnehmen darf und was man mit ihnen tun kann">Datentyp</span> entscheidest du, <strong>was in ein Feld hinein darf</strong> und <strong>was Access damit tun kann</strong>. Steht bei „Punkte“ der richtige Datentyp, kann dort nie wieder „zwölf“ landen – und Access kann die Punkte addieren.</p>
-    <div class="substep-nav" id="ph3-stepper" data-phase="3" data-total="3">
-      <span class="substep-label">Teile:</span>
-      <button class="substep-chip active" onclick="revealSub(3,1)">1 · Vier Datentypen</button>
-      <button class="substep-chip locked" onclick="revealSub(3,2)">2 · Die PLZ-Falle</button>
-      <button class="substep-chip locked" onclick="revealSub(3,3)">3 · Feldgröße</button>
-      <button class="substep-all" onclick="revealSub(3,3)">Alle Teile anzeigen</button>
-    </div>
-    <div class="subphase on" id="ph3-sub-1">
+      <h3>Schritt 4 · Attribute definieren: Feldnamen und Datentypen</h3>
+      <p>Jede Zeile in der Entwurfsansicht ist ein Attribut, also eine Spalte deiner Tabelle. Übertrage dein Datenmodell Zeile für Zeile.</p>
+      <ul>
+        <li>Schreibe den Namen in die Spalte <strong>Feldname</strong> – ohne Leerzeichen und Umlaute: <code>istKapitaen</code> statt „ist Kapitän“.</li>
+        <li>Klicke in die Spalte <strong>Felddatentyp</strong> und wähle den Datentyp aus der Liste.</li>
+      </ul>
+      <figure class="shot"><img src="images/s4_felddatentyp_liste.png" alt="Entwurfsansicht mit aufgeklappter Liste der Felddatentypen" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s4_felddatentyp_liste.png</code><br>Ein Klick in die Spalte „Felddatentyp“ öffnet die Liste</div><figcaption>Ein Klick in die Spalte „Felddatentyp“ öffnet die Liste</figcaption></figure>
       <p>Im Datenmodell (z. B. in draw.io) schreibst du die Datentypen kurz als <code>String</code>, <code>int</code>, <code>bool</code> und <code>date</code>. In Access heißen sie anders:</p>
       <div class="tscroll">
       <table class="dtab">
@@ -912,10 +821,11 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
         <button class="btn btn-primary btn-sm" onclick="lockPredict('poe-plz')">Vermutung festhalten</button>
         <div class="poe-locked" id="poe-plz-out" hidden></div>
       </div>
-      <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(3,2)">Vermutung steht? Dann ab in die Falle ↓</button></div>
+      <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(2,3)">Vermutung steht? Dann ab in die Falle ↓</button></div>
     </div>
 
-    <div class="subphase" id="ph3-sub-2">
+    <div class="subphase" id="ph2-sub-3">
+      <figure class="shot"><img src="images/s4_plz_zahl_text.png" alt="Datenblatt: im Feld PLZ als Zahl steht 1157, im Feld PLZ als Kurzer Text steht 01157" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')">
       <div class="mock" aria-label="Datenblatt mit PLZ als Zahl und als Kurzer Text">
         <div class="mock-bar">Spieler (Datenblattansicht)</div>
         <div class="mock-body">
@@ -925,56 +835,76 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
           </table>
         </div>
       </div>
+      <div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s4_plz_zahl_text.png</code><br>Gleiche Eingabe 01157 – links Zahl, rechts Kurzer Text</div><figcaption>Gleiche Eingabe 01157 – links Zahl, rechts Kurzer Text</figcaption></figure>
       <p>Eine Zahl hat keine führenden Nullen – aus <strong>01157</strong> wird <strong>1157</strong>. Für Access ist das völlig korrekt, für die Post ist es eine falsche Postleitzahl. Mit Postleitzahlen rechnet niemand, also gehören sie in einen <strong>Kurzen Text</strong>. Dasselbe gilt für Telefonnummern, Kundennummern und IDs.</p>
       <div class="callout">🧮 <span><strong>Die Rechen-Regel:</strong> Datentyp Zahl (<code>int</code>) nur, wenn du mit dem Wert <strong>rechnen</strong> willst – zusammenzählen, Durchschnitt bilden, vergleichen. Sonst <strong>Kurzer Text</strong> (<code>String</code>).</span></div>
       <div class="ex" data-lvl="2">
-        <p><strong>Aufgabe 3.1:</strong> Lege für die Tabelle <em>Spieler</em> die Datentypen in Access fest.</p>
+        <p><strong>Aufgabe 2.2:</strong> Lege für die Tabelle <em>Spieler</em> die Datentypen in Access fest.</p>
         <div class="tscroll">
         <table class="dtab">
           <tr><th>Feldname</th><th>Beispielwert</th><th>Felddatentyp</th></tr>
-          <tr><td>SpielerID</td><td>S0001</td><td><select class="inp sel" id="dt-id" aria-label="Datentyp SpielerID"></select></td></tr>
+          <tr><td>Spieler_ID</td><td>S0001</td><td><select class="inp sel" id="dt-id" aria-label="Datentyp Spieler_ID"></select></td></tr>
           <tr><td>Nachname</td><td>Schulz</td><td><select class="inp sel" id="dt-name" aria-label="Datentyp Nachname"></select></td></tr>
           <tr><td>Geburtsdatum</td><td>03.05.2011</td><td><select class="inp sel" id="dt-geb" aria-label="Datentyp Geburtsdatum"></select></td></tr>
           <tr><td>PLZ</td><td>01157</td><td><select class="inp sel" id="dt-plz" aria-label="Datentyp PLZ"></select></td></tr>
           <tr><td>Punkte</td><td>12</td><td><select class="inp sel" id="dt-pkt" aria-label="Datentyp Punkte"></select></td></tr>
           <tr><td>istKapitaen</td><td>☑</td><td><select class="inp sel" id="dt-kap" aria-label="Datentyp istKapitaen"></select></td></tr>
-          <tr><td>TeamID</td><td>T01</td><td><select class="inp sel" id="dt-team" aria-label="Datentyp TeamID"></select></td></tr>
+          <tr><td>Team_ID</td><td>T01</td><td><select class="inp sel" id="dt-team" aria-label="Datentyp Team_ID"></select></td></tr>
         </table>
         </div>
         <p><button class="btn btn-primary btn-sm" onclick="checkSel(this,[['dt-id','Kurzer Text'],['dt-name','Kurzer Text'],['dt-geb','Datum/Uhrzeit'],['dt-plz','Kurzer Text'],['dt-pkt','Zahl'],['dt-kap','Ja/Nein'],['dt-team','Kurzer Text']],'Prüfe die rot markierten Felder mit der Rechen-Regel: Wird damit gerechnet? Gibt es nur zwei Möglichkeiten? Ist es ein Datum?')">✓ Prüfen</button>
-          <button class="btn btn-ghost btn-sm solbtn" hidden onclick="showSol('sol-3-1')">Lösungsweg zeigen</button></p>
+          <button class="btn btn-ghost btn-sm solbtn" hidden onclick="showSol('sol-datentypen')">Lösungsweg zeigen</button></p>
         <div class="fb grp-fb"></div>
-        <div class="sol" id="sol-3-1"><p>Nur mit <strong>Punkte</strong> wird gerechnet (Gesamtpunkte eines Teams) → Zahl. <strong>istKapitaen</strong> hat genau zwei Möglichkeiten → Ja/Nein. <strong>Geburtsdatum</strong> → Datum/Uhrzeit. <strong>SpielerID, Nachname, PLZ, TeamID</strong> → Kurzer Text: Namen sind Text, und mit IDs und Postleitzahlen rechnet man nicht (führende Nullen bleiben erhalten).</p></div>
-        <div class="hs" id="hs-3-1">
+        <div class="sol" id="sol-datentypen"><p>Nur mit <strong>Punkte</strong> wird gerechnet (Gesamtpunkte eines Teams) → Zahl. <strong>istKapitaen</strong> hat genau zwei Möglichkeiten → Ja/Nein. <strong>Geburtsdatum</strong> → Datum/Uhrzeit. <strong>Spieler_ID, Nachname, PLZ, Team_ID</strong> → Kurzer Text: Namen sind Text, und mit IDs und Postleitzahlen rechnet man nicht (führende Nullen bleiben erhalten).</p></div>
+        <div class="hs" id="hs-datentypen">
           <div data-tipp>Geh jede Zeile einzeln durch und frag: Würde ich mit diesem Wert jemals rechnen?</div>
           <div data-tipp>Nur bei <em>einem</em> der sieben Felder rechnet man wirklich. Ein Feld hat nur zwei Möglichkeiten, ein Feld ist ein Datum.</div>
           <div data-tipp>Gesamtpunkte eines Teams willst du zusammenzählen. „Ist Kapitän?“ – ja oder nein. Alles andere, auch IDs und PLZ, ist Text.</div>
-          <div data-muster><p>SpielerID → Kurzer Text<br>Nachname → Kurzer Text<br>Geburtsdatum → Datum/Uhrzeit<br>PLZ → Kurzer Text<br>Punkte → Zahl<br>istKapitaen → Ja/Nein<br>TeamID → Kurzer Text</p></div>
+          <div data-muster><p>Spieler_ID → Kurzer Text<br>Nachname → Kurzer Text<br>Geburtsdatum → Datum/Uhrzeit<br>PLZ → Kurzer Text<br>Punkte → Zahl<br>istKapitaen → Ja/Nein<br>Team_ID → Kurzer Text</p></div>
         </div>
       </div>
-      <p class="connector-text">Kurzer Text ist geklärt. Aber wie lang darf so ein Text eigentlich sein – und warum sollte dich das interessieren?</p>
-      <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(3,3)">Zur Feldgröße ↓</button></div>
+      <p class="connector-text">Kurzer Text ist geklärt. Aber wie lang darf so ein Text eigentlich sein – und woran erkennt Access, welches Feld jeden Datensatz eindeutig macht?</p>
+      <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(2,4)">Zu Feldlänge und Schlüsseln ↓</button></div>
     </div>
 
-    <div class="subphase" id="ph3-sub-3">
-      <p>Bei <strong>Kurzer Text</strong> legst du unten in den Feldeigenschaften die <span class="tt" data-tip="höchste Anzahl an Zeichen, die in das Feld passt">Feldgröße</span> fest: die höchste Zahl an Zeichen. Voreingestellt sind 255 Zeichen, das ist auch das Maximum. Im Datenmodell steht die Feldgröße in Klammern: <code>String(5)</code> heißt „Kurzer Text, Feldgröße 5“.</p>
-      <p>Warum nicht einfach immer 255? Eine passende Feldgröße ist eine zusätzliche Kontrolle: Wer bei der PLZ aus Versehen 6 Ziffern eintippt, wird von Access gestoppt.</p>
+    <div class="subphase" id="ph2-sub-4">
+      <h3>Schritt 4 · Feldlänge festlegen</h3>
+      <p>Bei <strong>Kurzer Text</strong> legst du die <span class="tt" data-tip="höchste Anzahl an Zeichen, die in das Feld passt">Feldlänge</span> fest: Klicke oben auf das Feld und trage unten unter <strong>Feldeigenschaften → Feldgröße</strong> die Zahl aus deinem Datenmodell ein. <code>String(30)</code> heißt also „Kurzer Text, Feldgröße 30“.</p>
+      <figure class="shot"><img src="images/s4_feldgroesse.png" alt="Feldeigenschaften, Registerkarte Allgemein, Zeile Feldgröße mit dem voreingestellten Wert 255" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s4_feldgroesse.png</code><br>Unten unter „Feldeigenschaften“: Feldgröße – voreingestellt sind 255 Zeichen</div><figcaption>Unten unter „Feldeigenschaften“: Feldgröße – voreingestellt sind 255 Zeichen</figcaption></figure>
+      <p>Voreingestellt sind 255 Zeichen, das ist auch das Maximum. Warum nicht einfach immer 255? Eine passende Feldlänge ist eine zusätzliche Kontrolle: Wer bei der PLZ aus Versehen 6 Ziffern eintippt, wird von Access gestoppt.</p>
       <div class="ex" data-lvl="2">
-        <p><strong>Aufgabe 3.2:</strong> Welche Feldgröße ist jeweils genau richtig – nicht zu klein, aber auch keine Zeichen zu viel?</p>
-        <p class="feld-zeile">a) PLZ in Deutschland, z. B. 01157: <input class="inp num-inp" id="fg-plz" inputmode="numeric" aria-label="Feldgröße PLZ"> Zeichen</p>
-        <p class="feld-zeile">b) TeamID von T01 bis T99: <input class="inp num-inp" id="fg-team" inputmode="numeric" aria-label="Feldgröße TeamID"> Zeichen</p>
-        <p class="feld-zeile">c) Klasse von „5a“ bis „12c“: <input class="inp num-inp" id="fg-kl" inputmode="numeric" aria-label="Feldgröße Klasse"> Zeichen</p>
+        <p><strong>Aufgabe 2.3:</strong> Welche Feldlänge ist jeweils genau richtig – nicht zu klein, aber auch keine Zeichen zu viel?</p>
+        <p class="feld-zeile">a) PLZ in Deutschland, z. B. 01157: <input class="inp num-inp" id="fg-plz" inputmode="numeric" aria-label="Feldlänge PLZ"> Zeichen</p>
+        <p class="feld-zeile">b) Team_ID von T01 bis T99: <input class="inp num-inp" id="fg-team" inputmode="numeric" aria-label="Feldlänge Team_ID"> Zeichen</p>
+        <p class="feld-zeile">c) Klasse von „5a“ bis „12c“: <input class="inp num-inp" id="fg-kl" inputmode="numeric" aria-label="Feldlänge Klasse"> Zeichen</p>
         <p><button class="btn btn-primary btn-sm" onclick="checkFelder(this,[['fg-plz',5],['fg-team',3],['fg-kl',3]],'Zähle bei den rot markierten Feldern die Zeichen des längsten möglichen Werts – Buchstaben und Ziffern zählen jeweils einzeln.')">✓ Prüfen</button>
-          <button class="btn btn-ghost btn-sm solbtn" hidden onclick="showSol('sol-3-2')">Lösungsweg zeigen</button></p>
+          <button class="btn btn-ghost btn-sm solbtn" hidden onclick="showSol('sol-feldlaenge')">Lösungsweg zeigen</button></p>
         <div class="fb grp-fb"></div>
-        <div class="sol" id="sol-3-2"><p>a) Deutsche Postleitzahlen haben immer 5 Ziffern → <code>String(5)</code>.<br>b) „T99“ = T + 2 Ziffern = 3 Zeichen → <code>String(3)</code>.<br>c) Der längste Wert ist „12c“ = 3 Zeichen („5a“ braucht nur 2) → <code>String(3)</code>.</p></div>
-        <div class="hs" id="hs-3-2">
+        <div class="sol" id="sol-feldlaenge"><p>a) Deutsche Postleitzahlen haben immer 5 Ziffern → <code>String(5)</code>.<br>b) „T99“ = T + 2 Ziffern = 3 Zeichen → <code>String(3)</code>.<br>c) Der längste Wert ist „12c“ = 3 Zeichen („5a“ braucht nur 2) → <code>String(3)</code>.</p></div>
+        <div class="hs" id="hs-feldlaenge">
           <div data-tipp>Schreib bei jedem Feld den <em>längsten</em> Wert auf, der vorkommen kann.</div>
           <div data-tipp>Zähle jedes Zeichen einzeln – Buchstaben und Ziffern zählen gleich viel.</div>
           <div data-tipp>Bei c) ist nicht „5a“ entscheidend, sondern eine zweistellige Klassenstufe mit Buchstabe.</div>
           <div data-muster><p>a) 01157 → 5 Zeichen<br>b) T99 → 3 Zeichen<br>c) 12c → 3 Zeichen</p></div>
         </div>
       </div>
+      <h3>Schritt 4 · Primärschlüssel (PK) festlegen</h3>
+      <ol class="steps">
+        <li>Markiere die Zeile des Schlüsselfelds, indem du auf das graue Kästchen links daneben klickst (z. B. Team_ID).</li>
+        <li>Registerkarte <strong>Tabellenentwurf → Primärschlüssel</strong>. Links erscheint ein Schlüsselsymbol.</li>
+      </ol>
+      <figure class="shot"><img src="images/s4_primaerschluessel.png" alt="Entwurfsansicht der Tabelle Team, Zeile Team_ID mit Schlüsselsymbol" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s4_primaerschluessel.png</code><br>Fertig: Das Schlüsselsymbol steht vor Team_ID</div><figcaption>Fertig: Das Schlüsselsymbol steht vor Team_ID</figcaption></figure>
+      <div class="callout">🔑 <span>Der <span class="tt" data-tip="Attribut, dessen Wert jeden Datensatz eindeutig kennzeichnet">Primärschlüssel</span> kennzeichnet jeden Datensatz eindeutig. Access lässt keinen doppelten und keinen leeren Primärschlüssel zu. Zwei Spieler namens „Max Müller“ sind so trotzdem auseinanderzuhalten.</span></div>
+      <h3>Schritt 4 · Fremdschlüssel (FK) vorbereiten</h3>
+      <p>Ein <span class="tt" data-tip="Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist">Fremdschlüssel</span> ist in Access zunächst ein ganz normales Feld. Lege es in der Tabelle an, die auf die andere verweist – also <strong>Team_ID</strong> in der Tabelle Spieler:</p>
+      <ul>
+        <li><strong>gleicher Datentyp</strong> wie der Primärschlüssel (hier Kurzer Text),</li>
+        <li><strong>gleiche Feldlänge</strong> wie der Primärschlüssel (hier 3),</li>
+        <li><strong>kein</strong> Schlüsselsymbol – zum Fremdschlüssel wird das Feld erst in Schritt 8.</li>
+      </ul>
+      <p>Zum Schluss den Entwurf mit <kbd>Strg</kbd>+<kbd>S</kbd> speichern. Änderungen am Entwurf speichert Access nicht von selbst.</p>
+      <h3>Schritt 5 · n Tabellen hinzufügen</h3>
+      <p>Für jede weitere Tabelle deines Datenmodells wiederholst du dasselbe: <strong>Erstellen → Tabellenentwurf</strong>, Attribute festlegen (Feldname, Datentyp, Feldlänge, Primärschlüssel, ggf. Fremdschlüssel), <kbd>Strg</kbd>+<kbd>S</kbd> und Namen vergeben, z. B. <strong>Spieler</strong>.</p>
       <div class="quiz-item">
         <div class="quiz-q">💪 Für Profis: Warum speichert die Turnierleitung das <em>Geburtsdatum</em> und nicht einfach das <em>Alter</em> der Spieler?</div>
         <div class="quiz-opts">
@@ -985,16 +915,129 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
         <div class="quiz-fb" id="qfb-p3-alter"></div>
       </div>
       <div class="hefter-box">
-        <div class="hefter-label">📓 Heftereintrag — Datentypen in Access</div>
+        <div class="hefter-label">📓 Heftereintrag — Tabellen entwerfen (Schritt 3–5)</div>
+        <p><strong>3. Entwurfsansicht:</strong> Start → Ansicht → Entwurfsansicht (Struktur festlegen). Datenblattansicht = Daten eintragen.</p>
+        <p><strong>4. Attribute definieren:</strong> Feldname (ohne Leerzeichen/Umlaute) · Datentyp · Feldlänge (Feldeigenschaften → Feldgröße) · PK: Zeile markieren → Tabellenentwurf → Primärschlüssel · FK: normales Feld mit gleichem Datentyp und gleicher Feldlänge wie der PK · Strg+S</p>
         <table>
           <tr><td>String(n)</td><td>Kurzer Text, Feldgröße n</td><td>Namen, IDs, PLZ, Telefonnummern</td></tr>
           <tr><td>int</td><td>Zahl</td><td>nur, wenn gerechnet wird (Punkte)</td></tr>
           <tr><td>bool</td><td>Ja/Nein</td><td>genau zwei Möglichkeiten (istKapitaen)</td></tr>
           <tr><td>date</td><td>Datum/Uhrzeit</td><td>Geburtsdatum</td></tr>
         </table>
-        <p><strong>Merke:</strong> Mit IDs und Postleitzahlen rechnet man nicht → Kurzer Text (führende Nullen bleiben erhalten).</p>
+        <p><strong>5. Weitere Tabellen:</strong> Erstellen → Tabellenentwurf, Schritt 4 wiederholen.</p>
       </div>
-      <p class="connector-text">Team und Spieler sind jetzt zwei saubere Tabellen. Nur: Woher weiß Access, dass Lea zu den Pixel Piraten gehört?</p>
+      <p class="connector-text">Team und Spieler haben jetzt einen sauberen Bauplan. Zeit, sie mit Daten zu füllen – aber was passiert, wenn mittendrin der Akku leer ist?</p>
+      <div class="subphase-next"><button class="btn btn-primary" onclick="showPhase(3)">Weiter zu: Daten hinzufügen →</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="phase" id="ph3">
+  <div class="card">
+    <h2>Daten hinzufügen <span class="badge">Schritt 6</span></h2>
+    <p>Stell dir vor: Du hast 20 Spieler eingetippt, nie auf „Speichern“ geklickt – und plötzlich ist der Laptop-Akku leer. Alles weg?</p>
+    <div class="substep-nav" id="ph3-stepper" data-phase="3" data-total="3">
+      <span class="substep-label">Teile:</span>
+      <button class="substep-chip active" onclick="revealSub(3,1)">1 · Daten eintragen</button>
+      <button class="substep-chip locked" onclick="revealSub(3,2)">2 · Was wird wann gespeichert?</button>
+      <button class="substep-chip locked" onclick="revealSub(3,3)">3 · Datenbank sichern</button>
+      <button class="substep-all" onclick="revealSub(3,3)">Alle Teile anzeigen</button>
+    </div>
+    <div class="subphase on" id="ph3-sub-1">
+      <h3>Schritt 6 · Daten hinzufügen</h3>
+      <ol class="steps">
+        <li>Öffne die Tabelle mit einem <strong>Doppelklick</strong> im Navigationsbereich. Sie öffnet sich in der Datenblattansicht.</li>
+        <li>Trage die Datensätze Zeile für Zeile ein.</li>
+        <li>Wechsle in die nächste Zeile.</li>
+      </ol>
+      <div class="callout">💡 <span>Fülle zuerst die Tabelle <strong>ohne</strong> Fremdschlüssel (Team), danach die Tabelle <strong>mit</strong> Fremdschlüssel (Spieler). Jede Team_ID, die du bei einem Spieler einträgst, muss es in der Tabelle Team wirklich geben – sonst lässt sich in Schritt 8 die referentielle Integrität nicht aktivieren.</span></div>
+      <div class="poe-box" id="poe-akku">
+        <div class="poe-label">🤔 Was passiert wohl? Du hast in der Datenblattansicht 20 Spieler eingetippt und nie <kbd>Strg</kbd>+<kbd>S</kbd> gedrückt. Dann ist der Akku leer. Was ist beim nächsten Öffnen noch da?</div>
+        <textarea id="poe-akku-in" rows="2" placeholder="Deine Vermutung …"></textarea>
+        <button class="btn btn-primary btn-sm" onclick="lockPredict('poe-akku')">Vermutung festhalten</button>
+        <div class="poe-locked" id="poe-akku-out" hidden></div>
+      </div>
+      <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(3,2)">Vermutung notiert? Dann lüften wir das Geheimnis ↓</button></div>
+    </div>
+
+    <div class="subphase" id="ph3-sub-2">
+      <p>Die Auflösung überrascht viele: <strong>Fast alle 20 Spieler sind noch da.</strong> Access speichert jeden <span class="tt" data-tip="eine Zeile der Tabelle, z. B. alle Angaben zu einem Spieler">Datensatz</span> automatisch, sobald du ihn verlässt – also in die nächste Zeile springst oder die Tabelle schließt.</p>
+      <figure class="shot"><img src="images/s6_datenblatt_stift.png" alt="Datenblatt der Tabelle Team, in der bearbeiteten dritten Zeile steht links ein Stift-Symbol" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s6_datenblatt_stift.png</code><br>Der Stift links neben der Zeile „Die Troll“: Dieser Datensatz wird gerade bearbeitet</div><figcaption>Der Stift links neben der Zeile „Die Troll“: Dieser Datensatz wird gerade bearbeitet</figcaption></figure>
+      <p>Der <strong>Stift ✎</strong> am linken Rand zeigt: Diese Zeile wird gerade bearbeitet und ist <em>noch nicht</em> gespeichert. Nur der 20. Spieler, an dem du gerade getippt hast, wäre also verloren.</p>
+      <table class="dtab">
+        <tr><th>Was?</th><th>Wann gespeichert?</th></tr>
+        <tr><td>Datensätze (deine eingetragenen Daten)</td><td><strong>automatisch</strong>, sobald du den Datensatz verlässt</td></tr>
+        <tr><td>Tabellenentwurf (Feldnamen, Datentypen, Schlüssel)</td><td>erst mit <kbd>Strg</kbd>+<kbd>S</kbd> – beim Schließen fragt Access nach</td></tr>
+        <tr><td>Gelöschte Datensätze</td><td>sofort endgültig weg – <strong>Rückgängig funktioniert nicht</strong></td></tr>
+      </table>
+      <div class="callout callout-warn">⚠️ <span>Beim Löschen warnt Access: Das Löschen von Datensätzen lässt sich nicht rückgängig machen. <kbd>Strg</kbd>+<kbd>Z</kbd> rettet dich hier nicht – lies die Meldung, bevor du „Ja“ klickst.</span></div>
+      <figure class="shot"><img src="images/s6_loeschen_warnung.png" alt="Warnmeldung von Access beim Löschen eines Datensatzes" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s6_loeschen_warnung.png</code><br>Die Löschwarnung: Nach „Ja“ gibt es kein Zurück</div><figcaption>Die Löschwarnung: Nach „Ja“ gibt es kein Zurück</figcaption></figure>
+      <figure class="shot"><img src="images/s6_entwurf_speichern_frage.png" alt="Meldung beim Schließen: Änderungen am Entwurf speichern? mit Ja, Nein, Abbrechen" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s6_entwurf_speichern_frage.png</code><br>Diese Frage stellt Access beim Schließen eines geänderten Entwurfs</div><figcaption>Diese Frage stellt Access beim Schließen eines geänderten Entwurfs</figcaption></figure>
+      <div class="quiz-item">
+        <div class="quiz-q">Du hast in der Entwurfsansicht ein neues Feld „Teamfarbe“ angelegt und schließt die Tabelle. Access fragt, ob du die Änderungen am Entwurf speichern willst. Was passiert bei „Nein“?</div>
+        <div class="quiz-opts">
+          <button class="quiz-btn" onclick="quizCheck('p2-entwurf', this, 'w')">Access speichert das Feld trotzdem, weil es alles automatisch speichert.</button>
+          <button class="quiz-btn" onclick="quizCheck('p2-entwurf', this, 'c')">Das neue Feld „Teamfarbe“ ist weg, die schon gespeicherten Daten bleiben.</button>
+          <button class="quiz-btn" onclick="quizCheck('p2-entwurf', this, 'w')">Die ganze Tabelle mit allen Daten wird gelöscht.</button>
+        </div>
+        <div class="quiz-fb" id="qfb-p2-entwurf"></div>
+      </div>
+      <div class="ex" data-lvl="2">
+        <p><strong>Aufgabe 3.1:</strong> Markiere alle Aussagen, die <strong>stimmen</strong>.</p>
+        <div class="baustein" data-type="mark" id="mark-speichern">
+          <p class="mark-text mark-list">
+            <span class="mw" data-correct="1" onclick="markToggle(this)">Ein Datensatz wird gespeichert, sobald ich in die nächste Zeile wechsle.</span>
+            <span class="mw" data-correct="0" onclick="markToggle(this)">Ohne Klick auf „Speichern“ sind alle eingetragenen Spieler beim Schließen verloren.</span>
+            <span class="mw" data-correct="1" onclick="markToggle(this)">Ein neues Feld in der Entwurfsansicht muss ich mit Strg+S speichern.</span>
+            <span class="mw" data-correct="0" onclick="markToggle(this)">Einen aus Versehen gelöschten Datensatz hole ich mit Strg+Z zurück.</span>
+            <span class="mw" data-correct="1" onclick="markToggle(this)">Der Stift am Zeilenrand zeigt einen Datensatz, der noch nicht gespeichert ist.</span>
+          </p>
+          <button class="btn btn-primary btn-sm" onclick="markCheck(this)">✓ Prüfen</button>
+          <button class="btn btn-ghost btn-sm" onclick="markReset(this)">↺ Zurücksetzen</button>
+          <div class="fb grp-fb"></div>
+        </div>
+        <div class="hs" id="hs-speichern">
+          <div data-tipp>Unterscheide genau zwischen <em>Daten</em> (Datensätze) und <em>Struktur</em> (Entwurf).</div>
+          <div data-tipp>Datensätze speichert Access von allein, den Entwurf nicht. Und Löschen ist bei Access eine Einbahnstraße.</div>
+          <div data-tipp>Drei der fünf Aussagen stimmen. Die beiden falschen beschreiben das, was du aus Word kennst.</div>
+          <div data-muster><p>Richtig sind: „Ein Datensatz wird gespeichert, sobald ich in die nächste Zeile wechsle.“ – „Ein neues Feld in der Entwurfsansicht muss ich mit Strg+S speichern.“ – „Der Stift am Zeilenrand zeigt einen Datensatz, der noch nicht gespeichert ist.“</p><p>Falsch: Eingetragene Datensätze sind nicht verloren (automatisches Speichern), und gelöschte Datensätze lassen sich nicht mit Strg+Z zurückholen.</p></div>
+        </div>
+      </div>
+      <div class="hefter-box">
+        <div class="hefter-label">📓 Heftereintrag — Daten hinzufügen (Schritt 6)</div>
+        <p>Tabelle per Doppelklick öffnen → Datenblattansicht → Datensätze eintragen. Erst die Tabelle ohne Fremdschlüssel füllen, dann die mit Fremdschlüssel.</p>
+        <p><strong>Datensätze</strong> speichert Access automatisch beim Verlassen der Zeile (✎ = noch nicht gespeichert).<br><strong>Entwurf</strong> speichern mit Strg+S.<br><strong>Gelöschte Datensätze</strong> lassen sich nicht wiederherstellen.</p>
+      </div>
+      <p class="connector-text">Wenn Löschen endgültig ist – wie schützt du dann deine Turnierdaten vor einem falschen Klick oder einem kaputten USB-Stick?</p>
+      <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(3,3)">Zum Rettungsnetz ↓</button></div>
+    </div>
+
+    <div class="subphase" id="ph3-sub-3">
+      <p>Eine <strong>Sicherung</strong> (Backup) ist eine vollständige Kopie deiner Datenbank zu einem bestimmten Zeitpunkt. Geht etwas schief, kehrst du zu dieser Kopie zurück.</p>
+      <ol class="steps">
+        <li><strong>Datei → Speichern unter</strong><figure class="shot"><img src="images/s6_datenbank_sichern.png" alt="Backstage-Ansicht Speichern unter, unter Erweitert ist Datenbank sichern markiert" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s6_datenbank_sichern.png</code><br>Datei → Speichern unter → „Datenbank sichern“</div><figcaption>Datei → Speichern unter → „Datenbank sichern“</figcaption></figure></li>
+        <li>Unter „Erweitert“ <strong>Datenbank sichern</strong> wählen → „Speichern unter“ klicken.</li>
+        <li>Access schlägt einen Namen mit dem heutigen Datum vor, z. B. <code>Turnier_2026-12-06.accdb</code>. Speicherort wählen → Speichern.<figure class="shot"><img src="images/s6_sicherung_dateiname.png" alt="Speichern-Dialog mit vorgeschlagenem Dateinamen mit Datum" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s6_sicherung_dateiname.png</code><br>Access schlägt den Namen mit Datum vor</div><figcaption>Access schlägt den Namen mit Datum vor</figcaption></figure></li>
+      </ol>
+      <div class="callout">💾 <span>Gute Sicherungen haben drei Eigenschaften: Sie entstehen <strong>regelmäßig</strong> und <strong>vor großen Änderungen</strong>, tragen das <strong>Datum</strong> im Namen und liegen auf einem <strong>anderen Speicher</strong> als das Original (z. B. Schulcloud oder USB-Stick).</span></div>
+      <div class="ex" data-lvl="3">
+        <p><strong>Aufgabe 3.2:</strong> Jonas sichert seine Turnier-Datenbank so: Er kopiert sie einmal zu Beginn des Projekts als <code>Turnier_Kopie.accdb</code> in denselben Ordner auf dem Desktop des Schulrechners. Nenne <strong>zwei</strong> Schwächen seiner Sicherung und wie er es besser macht.</p>
+        <textarea class="ft" id="ft-jonas" rows="4" placeholder="Schwäche 1 … besser wäre …&#10;Schwäche 2 … besser wäre …"></textarea>
+        <p><button class="btn btn-primary btn-sm" onclick="festhalten(this,'ft-jonas')">Antwort festhalten</button></p>
+        <div class="fb grp-fb"></div>
+        <div class="ft-sol callout callout-success" hidden>✅ <span><strong>Musterantwort zum Vergleichen:</strong> (1) Die Kopie liegt im selben Ordner auf demselben Rechner – fällt die Festplatte aus oder wird der Desktop geleert, sind Original <em>und</em> Kopie weg. Besser: auf einem anderen Speicher sichern (Schulcloud, Netzlaufwerk, USB-Stick). (2) Er sichert nur einmal zu Beginn – alle späteren Daten fehlen in der Kopie. Besser: regelmäßig und vor großen Änderungen sichern. (3) Der Name „Kopie“ verrät nicht, von wann sie ist. Besser: Datum im Namen, wie Access es vorschlägt.</span></div>
+        <div class="hs" id="hs-jonas">
+          <div data-tipp>Stell dir zwei Unglücke vor: Der Schulrechner wird neu aufgesetzt – und: In drei Wochen löscht Jonas aus Versehen alle Spieler.</div>
+          <div data-tipp>Prüfe Jonas' Sicherung an den drei Eigenschaften aus dem Kasten oben: regelmäßig, Datum im Namen, anderer Speicher.</div>
+          <div data-tipp>Jonas verletzt alle drei Eigenschaften. Wähle zwei aus und schreib je einen Verbesserungsvorschlag dazu.</div>
+          <div data-muster><p>Schwäche 1: Kopie im selben Ordner auf demselben Rechner → geht der Rechner kaputt oder wird der Desktop gelöscht, ist alles weg. Besser: Sicherung auf einem anderen Speicher (Schulcloud, USB-Stick).</p><p>Schwäche 2: nur eine einzige Sicherung zu Beginn → alles, was danach eingetragen wurde, fehlt. Besser: regelmäßig und vor großen Änderungen sichern.</p><p>(Auch richtig: Der Name „Kopie“ enthält kein Datum – besser „Turnier_2026-12-06.accdb“.)</p></div>
+        </div>
+      </div>
+      <div class="hefter-box">
+        <div class="hefter-label">📓 Heftereintrag — Datenbank sichern</div>
+        <p><strong>Sicherung (Backup):</strong> vollständige Kopie der Datenbank zu einem bestimmten Zeitpunkt.<br>Access: Datei → Speichern unter → <strong>Datenbank sichern</strong> (Name mit Datum).<br>Regelmäßig und vor großen Änderungen sichern, auf einem <strong>anderen Speicher</strong> als das Original.</p>
+      </div>
+      <p class="connector-text">Die Daten sind drin und gesichert. Nur: Woher weiß Access, dass Lea zu den Pixel Piraten gehört?</p>
       <div class="subphase-next"><button class="btn btn-primary" onclick="showPhase(4)">Weiter zu: Tabellen verknüpfen →</button></div>
     </div>
   </div>
@@ -1002,42 +1045,42 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
 
 <section class="phase" id="ph4">
   <div class="card">
-    <h2>Tabellen miteinander verknüpfen</h2>
+    <h2>Tabellen verknüpfen <span class="badge">Schritt 7–8</span></h2>
     <p>Würdest du bei jedem Spieler den Teamnamen ausschreiben, landest du wieder bei „Pixel Piraten“ und „Pixel-Piraten“. Die Lösung: Jeder Spieler bekommt nur ein kurzes Kennzeichen seines Teams – und Access hält die beiden Tabellen zusammen.</p>
     <div class="substep-nav" id="ph4-stepper" data-phase="4" data-total="3">
       <span class="substep-label">Teile:</span>
       <button class="substep-chip active" onclick="revealSub(4,1)">1 · Schlüssel</button>
-      <button class="substep-chip locked" onclick="revealSub(4,2)">2 · Beziehung anlegen</button>
+      <button class="substep-chip locked" onclick="revealSub(4,2)">2 · Schritt 7 und 8</button>
       <button class="substep-chip locked" onclick="revealSub(4,3)">3 · Access passt auf</button>
       <button class="substep-all" onclick="revealSub(4,3)">Alle Teile anzeigen</button>
     </div>
     <div class="subphase on" id="ph4-sub-1">
-      <p>In der Tabelle Team ist <code>TeamID</code> der <strong>Primärschlüssel</strong>. In der Tabelle Spieler steht dieselbe <code>TeamID</code> noch einmal – dort ist sie ein <span class="tt" data-tip="Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist">Fremdschlüssel</span>. Über ihn findet Access zu jedem Spieler das passende Team.</p>
+      <p>In der Tabelle Team ist <code>Team_ID</code> der <strong>Primärschlüssel</strong>. In der Tabelle Spieler steht dieselbe <code>Team_ID</code> noch einmal – dort ist sie der <strong>Fremdschlüssel</strong>, den du in Schritt 4 vorbereitet hast. Über ihn findet Access zu jedem Spieler das passende Team.</p>
       <div class="two-col">
         <div>
           <table class="dtab mini erd" aria-label="Tabellendiagramm Team">
             <tr><th colspan="3">Team</th></tr>
-            <tr><td><strong>PK</strong></td><td>TeamID</td><td>String(3)</td></tr>
+            <tr><td><strong>PK</strong></td><td>Team_ID</td><td>String(3)</td></tr>
             <tr><td></td><td>Teamname</td><td>String(30)</td></tr>
-            <tr><td></td><td>Schule</td><td>String(40)</td></tr>
+            <tr><td></td><td>Teamfarbe</td><td>String(15)</td></tr>
           </table>
         </div>
         <div>
           <table class="dtab mini erd" aria-label="Tabellendiagramm Spieler">
             <tr><th colspan="3">Spieler</th></tr>
-            <tr><td><strong>PK</strong></td><td>SpielerID</td><td>String(5)</td></tr>
+            <tr><td><strong>PK</strong></td><td>Spieler_ID</td><td>String(5)</td></tr>
             <tr><td></td><td>Vorname</td><td>String(20)</td></tr>
             <tr><td></td><td>Nachname</td><td>String(30)</td></tr>
             <tr><td></td><td>Geburtsdatum</td><td>date</td></tr>
             <tr><td></td><td>PLZ</td><td>String(5)</td></tr>
             <tr><td></td><td>Punkte</td><td>int</td></tr>
             <tr><td></td><td>istKapitaen</td><td>bool</td></tr>
-            <tr><td><strong>FK</strong></td><td>TeamID</td><td>String(3)</td></tr>
+            <tr><td><strong>FK</strong></td><td>Team_ID</td><td>String(3)</td></tr>
           </table>
         </div>
       </div>
       <p>Im <strong>Relationenschema</strong> wird der Primärschlüssel durchgezogen, der Fremdschlüssel gestrichelt unterstrichen:</p>
-      <div class="formula schema">Team(<span class="pk">TeamID</span>, Teamname, Schule)<br>Spieler(<span class="pk">SpielerID</span>, Vorname, Nachname, Geburtsdatum, PLZ, Punkte, istKapitaen, <span class="fk">TeamID</span>)</div>
+      <div class="formula schema">Team(<span class="pk">Team_ID</span>, Teamname, Teamfarbe)<br>Spieler(<span class="pk">Spieler_ID</span>, Vorname, Nachname, Geburtsdatum, PLZ, Punkte, istKapitaen, <span class="fk">Team_ID</span>)</div>
       <div class="ex" data-lvl="1">
         <p><strong>Aufgabe 4.1:</strong> Vervollständige den Text. Zwei Wörter im Kasten bleiben übrig.</p>
         <div class="baustein" data-type="dtw" id="dtw-schluessel">
@@ -1051,7 +1094,7 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
             <span class="dtw-word" data-w="mehrere" onclick="dtwSelect(this)">mehrere</span>
           </div>
           <p class="dtw-text">Jedes Team wird über seinen
-            <span class="dtw-gap" data-answer="Primärschlüssel" onclick="dtwPlace(this)">______</span> TeamID eindeutig erkannt. In der Tabelle Spieler steht die TeamID als
+            <span class="dtw-gap" data-answer="Primärschlüssel" onclick="dtwPlace(this)">______</span> Team_ID eindeutig erkannt. In der Tabelle Spieler steht die Team_ID als
             <span class="dtw-gap" data-answer="Fremdschlüssel" onclick="dtwPlace(this)">______</span>. Ein Team kann
             <span class="dtw-gap" data-answer="mehrere" onclick="dtwPlace(this)">______</span> Spieler haben, aber jeder Spieler gehört zu
             <span class="dtw-gap" data-answer="genau einem" onclick="dtwPlace(this)">______</span> Team. Das ist eine
@@ -1060,65 +1103,53 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
           <button class="btn btn-ghost btn-sm" onclick="dtwReset(this)">↺ Zurücksetzen</button>
           <div class="fb grp-fb"></div>
         </div>
-        <div class="hs" id="hs-4-1">
-          <div data-tipp>Wo ist die TeamID „zu Hause“, und wo ist sie nur „zu Besuch“?</div>
+        <div class="hs" id="hs-schluessel">
+          <div data-tipp>Wo ist die Team_ID „zu Hause“, und wo ist sie nur „zu Besuch“?</div>
           <div data-tipp>Zu Hause (in Team) ist sie Primärschlüssel, zu Besuch (in Spieler) Fremdschlüssel. Überleg dann: Wie viele Spieler hat ein Team, zu wie vielen Teams gehört ein Spieler?</div>
           <div data-tipp>Ein Team – viele Spieler. Ein Spieler – ein Team. Die „1“ steht beim Team, das „n“ bei den Spielern.</div>
-          <div data-muster><p>Jedes Team wird über seinen <strong>Primärschlüssel</strong> TeamID eindeutig erkannt. In der Tabelle Spieler steht die TeamID als <strong>Fremdschlüssel</strong>. Ein Team kann <strong>mehrere</strong> Spieler haben, aber jeder Spieler gehört zu <strong>genau einem</strong> Team. Das ist eine <strong>1:n</strong>-Beziehung.</p><p>Übrig bleiben „n:m“ und „keinem“.</p></div>
+          <div data-muster><p>Jedes Team wird über seinen <strong>Primärschlüssel</strong> Team_ID eindeutig erkannt. In der Tabelle Spieler steht die Team_ID als <strong>Fremdschlüssel</strong>. Ein Team kann <strong>mehrere</strong> Spieler haben, aber jeder Spieler gehört zu <strong>genau einem</strong> Team. Das ist eine <strong>1:n</strong>-Beziehung.</p><p>Übrig bleiben „n:m“ und „keinem“.</p></div>
         </div>
       </div>
       <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(4,2)">Jetzt bekommt Access das auch mit ↓</button></div>
     </div>
 
     <div class="subphase" id="ph4-sub-2">
-      <div class="callout callout-warn">⚠️ <span><strong>Bevor du startest:</strong> Schließe alle Tabellen. Eine geöffnete Tabelle kann Access nicht verknüpfen. Außerdem müssen Primär- und Fremdschlüssel <strong>denselben Datentyp und dieselbe Feldgröße</strong> haben – hier beide Kurzer Text, Feldgröße 3.</span></div>
+      <h3>Schritt 7 · Alle Tabellen schließen</h3>
+      <p>Access kann nur Tabellen verknüpfen, die <strong>geschlossen</strong> sind. Oben siehst du für jede offene Tabelle einen Reiter mit ✕.</p>
+      <figure class="shot"><img src="images/s7_tabellenreiter.png" alt="Datenblatt der Tabelle Spieler, oben die Reiter Team und Spieler jeweils mit Schließen-Kreuz" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s7_tabellenreiter.png</code><br>Noch offen: die Reiter „Team“ und „Spieler“ – beide müssen zu</div><figcaption>Noch offen: die Reiter „Team“ und „Spieler“ – beide müssen zu</figcaption></figure>
+      <ol class="steps">
+        <li>Rechtsklick auf einen der Tabellenreiter → <strong>Alle schließen</strong> (oder jeden Reiter über ✕ schließen).</li>
+        <li>Speichere, falls Access nachfragt.</li>
+      </ol>
+      <figure class="shot"><img src="images/s7_meldung_tabelle_offen.png" alt="Meldung von Access, dass eine Tabelle gerade verwendet wird" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s7_meldung_tabelle_offen.png</code><br>Diese Meldung kommt, wenn beim Verknüpfen noch eine Tabelle offen ist</div><figcaption>Diese Meldung kommt, wenn beim Verknüpfen noch eine Tabelle offen ist</figcaption></figure>
+      <div class="callout callout-warn">⚠️ <span>Primär- und Fremdschlüssel müssen <strong>denselben Datentyp und dieselbe Feldlänge</strong> haben – hier beide Kurzer Text, Feldgröße 3. Sonst lässt sich die Beziehung nicht mit referentieller Integrität anlegen.</span></div>
+      <h3>Schritt 8 · Beziehungsfenster öffnen</h3>
       <div class="step-nav" role="tablist">
-        <button class="step-btn active" onclick="showStep('bz',1,this)">1 · Fenster öffnen</button>
-        <button class="step-btn" onclick="showStep('bz',2,this)">2 · Tabellen holen</button>
-        <button class="step-btn" onclick="showStep('bz',3,this)">3 · Feld ziehen</button>
-        <button class="step-btn" onclick="showStep('bz',4,this)">4 · Integrität</button>
+        <button class="step-btn active" onclick="showStep('bz',1,this)">8a · Fenster öffnen</button>
+        <button class="step-btn" onclick="showStep('bz',2,this)">8b · Tabellen hinzufügen</button>
+        <button class="step-btn" onclick="showStep('bz',3,this)">8c · Feld ziehen</button>
+        <button class="step-btn" onclick="showStep('bz',4,this)">8d · Integrität aktivieren</button>
+        <button class="step-btn" onclick="showStep('bz',5,this)">8e · Kontrolle</button>
       </div>
       <div class="step-content on" id="bz-step-1">
-        <div class="mock"><div class="mock-bar">Turnier : Datenbank</div><div class="mock-ribbon"><span>Datei</span><span>Start</span><span>Erstellen</span><span>Externe Daten</span><span class="on">Datenbanktools</span></div><div class="mock-body"><div class="mock-tile hl">🔗<br><strong>Beziehungen</strong></div></div></div>
-        <p>Registerkarte <strong>Datenbanktools → Beziehungen</strong>. Es öffnet sich ein leeres Beziehungsfenster.</p>
+        <figure class="shot"><img src="images/s8_datenbanktools_beziehungen.png" alt="Registerkarte Datenbanktools mit der Schaltfläche Beziehungen" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s8_datenbanktools_beziehungen.png</code><br>Datenbanktools → „Beziehungen“</div><figcaption>Datenbanktools → „Beziehungen“</figcaption></figure>
+        <p>Registerkarte <strong>Datenbanktools → Beziehungen</strong>. Es öffnet sich das Beziehungsfenster.</p>
       </div>
       <div class="step-content" id="bz-step-2">
-        <div class="mock"><div class="mock-bar">Tabellen hinzufügen</div><div class="mock-body mock-dialog"><div class="mock-field">▦ Spieler</div><div class="mock-field">▦ Team</div><div class="mock-button hl">Ausgewählte Tabellen hinzufügen</div></div></div>
-        <p>Im Bereich <strong>Tabellen hinzufügen</strong> (ältere Versionen: Dialog „Tabelle anzeigen“) beide Tabellen auswählen und hinzufügen. Sie erscheinen als Kästen mit allen Feldern.</p>
+        <figure class="shot"><img src="images/s8_tabellen_hinzufuegen.png" alt="Bereich Tabellen hinzufügen mit den Tabellen Spieler und Team" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s8_tabellen_hinzufuegen.png</code><br>Rechts erscheint „Tabellen hinzufügen“: beide Tabellen auswählen</div><figcaption>Rechts erscheint „Tabellen hinzufügen“: beide Tabellen auswählen</figcaption></figure>
+        <p>Im Bereich <strong>Tabellen hinzufügen</strong> (ältere Versionen: Dialog „Tabelle anzeigen“) beide Tabellen auswählen (mit <kbd>Strg</kbd> mehrere markieren) und hinzufügen. Sie erscheinen als Kästen mit allen Feldern.</p>
       </div>
       <div class="step-content" id="bz-step-3">
-        <svg viewBox="0 0 560 270" width="100%" style="max-width:560px" role="img" aria-label="Beziehungsfenster: TeamID aus Team ist mit TeamID in Spieler verbunden, Seite 1 bei Team, Seite unendlich bei Spieler">
-          <rect x="20" y="20" width="170" height="104" fill="#ffffff" stroke="#8a96a8" stroke-width="1.5" rx="4"/>
-          <rect x="20" y="20" width="170" height="28" fill="#3F5E8C" rx="4"/>
-          <text x="105" y="39" fill="#ffffff" class="svg-h" text-anchor="middle">Team</text>
-          <text x="32" y="66" fill="#222222" class="svg-t">🔑 TeamID</text>
-          <text x="32" y="90" fill="#222222" class="svg-t">Teamname</text>
-          <text x="32" y="114" fill="#222222" class="svg-t">Schule</text>
-          <rect x="340" y="20" width="190" height="248" fill="#ffffff" stroke="#8a96a8" stroke-width="1.5" rx="4"/>
-          <rect x="340" y="20" width="190" height="28" fill="#3F5E8C" rx="4"/>
-          <text x="435" y="39" fill="#ffffff" class="svg-h" text-anchor="middle">Spieler</text>
-          <text x="352" y="66" fill="#222222" class="svg-t">🔑 SpielerID</text>
-          <text x="352" y="90" fill="#222222" class="svg-t">Vorname</text>
-          <text x="352" y="114" fill="#222222" class="svg-t">Nachname</text>
-          <text x="352" y="138" fill="#222222" class="svg-t">Geburtsdatum</text>
-          <text x="352" y="162" fill="#222222" class="svg-t">PLZ</text>
-          <text x="352" y="186" fill="#222222" class="svg-t">Punkte</text>
-          <text x="352" y="210" fill="#222222" class="svg-t">istKapitaen</text>
-          <text x="352" y="234" fill="#222222" class="svg-t">TeamID</text>
-          <polyline points="190,61 265,61 265,229 340,229" fill="none" stroke="#222222" stroke-width="2.5"/>
-          <text x="198" y="54" fill="#222222" class="svg-h">1</text>
-          <text x="318" y="223" fill="#222222" class="svg-l">∞</text>
-        </svg>
-        <p>Das Feld <strong>TeamID aus Team</strong> mit gedrückter Maustaste auf das Feld <strong>TeamID in Spieler</strong> ziehen und loslassen. Immer vom Primärschlüssel zum Fremdschlüssel ziehen.</p>
+        <figure class="shot"><img src="images/s8_beziehungsfenster.png" alt="Beziehungsfenster mit den Kästen Spieler und Team, Team_ID in Team ist markiert" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s8_beziehungsfenster.png</code><br>Team_ID in „Team“ anklicken und auf Team_ID in „Spieler“ ziehen</div><figcaption>Team_ID in „Team“ anklicken und auf Team_ID in „Spieler“ ziehen</figcaption></figure>
+        <p>Das Feld <strong>Team_ID aus Team</strong> (Primärschlüssel, mit Schlüsselsymbol) mit gedrückter Maustaste auf das Feld <strong>Team_ID in Spieler</strong> ziehen und loslassen. Immer vom Primärschlüssel zum Fremdschlüssel ziehen.</p>
       </div>
       <div class="step-content" id="bz-step-4">
-        <div class="mock"><div class="mock-bar">Beziehungen bearbeiten</div><div class="mock-body mock-dialog">
-          <table class="dtab mini"><tr><th>Tabelle: Team</th><th>Verwandte Tabelle: Spieler</th></tr><tr><td>TeamID</td><td>TeamID</td></tr></table>
-          <p class="hl-line">☑ <strong>Mit referentieller Integrität</strong></p>
-          <p>☐ Aktualisierungsweitergabe an verwandte Felder<br>☐ Löschweitergabe an verwandte Datensätze</p>
-          <p class="caption">Beziehungstyp: 1:n</p>
-          <div class="mock-button hl">Erstellen</div></div></div>
-        <p>Im Dialog <strong>„Mit referentieller Integrität“</strong> anhaken und <strong>Erstellen</strong> klicken. Die Linie zeigt jetzt <strong>1</strong> beim Team und <strong>∞</strong> bei den Spielern. Zum Schluss das Beziehungslayout mit <kbd>Strg</kbd>+<kbd>S</kbd> speichern.</p>
+        <figure class="shot"><img src="images/s8_beziehungen_bearbeiten.png" alt="Dialog Beziehungen bearbeiten mit Team_ID auf beiden Seiten, Häkchen bei Mit referentieller Integrität, Beziehungstyp 1:n" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s8_beziehungen_bearbeiten.png</code><br>Häkchen bei „Mit referentieller Integrität“, dann „Erstellen“</div><figcaption>Häkchen bei „Mit referentieller Integrität“, dann „Erstellen“</figcaption></figure>
+        <p>Im Dialog <strong>„Beziehungen bearbeiten“</strong> prüfen, dass links Team und rechts Spieler steht – jeweils mit Team_ID. Dann <strong>„Mit referentieller Integrität“</strong> anhaken und <strong>Erstellen</strong> klicken. Unten zeigt Access den Beziehungstyp <strong>1:n</strong>.</p>
+      </div>
+      <div class="step-content" id="bz-step-5">
+        <figure class="shot"><img src="images/s8_beziehung_fertig.png" alt="Beziehungsfenster mit Linie zwischen Team und Spieler, 1 bei Team, Unendlich-Zeichen bei Spieler" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s8_beziehung_fertig.png</code><br>Fertig: 1 beim Team, ∞ bei den Spielern</div><figcaption>Fertig: 1 beim Team, ∞ bei den Spielern</figcaption></figure>
+        <p>Die Linie zeigt jetzt <strong>1</strong> beim Primärschlüssel (Team) und <strong>∞</strong> beim Fremdschlüssel (Spieler). Zum Schluss das Beziehungsfenster mit <kbd>Strg</kbd>+<kbd>S</kbd> speichern und schließen.</p>
       </div>
       <div class="acc">
         <div class="acc-item">
@@ -1127,14 +1158,14 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
         </div>
       </div>
       <div class="ex" data-lvl="2">
-        <p><strong>Aufgabe 4.2:</strong> Deine Banknachbarin hat ihren Spickzettel durcheinandergebracht. Bring die Schritte zum Verknüpfen in die richtige Reihenfolge.</p>
+        <p><strong>Aufgabe 4.2:</strong> Deine Banknachbarin hat ihren Spickzettel durcheinandergebracht. Bring die Schritte 7 und 8 in die richtige Reihenfolge.</p>
         <div class="baustein" data-type="sort" id="sort-beziehung">
           <div class="sort-list">
-            <div class="sort-item" data-v="4"><span>TeamID aus Team auf TeamID in Spieler ziehen</span>
+            <div class="sort-item" data-v="4"><span>Team_ID aus Team auf Team_ID in Spieler ziehen</span>
               <span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div>
             <div class="sort-item" data-v="1"><span>Alle geöffneten Tabellen schließen</span>
               <span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div>
-            <div class="sort-item" data-v="6"><span>„Erstellen“ klicken und das Layout mit Strg+S speichern</span>
+            <div class="sort-item" data-v="6"><span>„Erstellen“ klicken und das Beziehungsfenster mit Strg+S speichern</span>
               <span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div>
             <div class="sort-item" data-v="3"><span>Die Tabellen Team und Spieler hinzufügen</span>
               <span class="sort-btns"><button onclick="sortMove(this,-1)" aria-label="nach oben">▲</button><button onclick="sortMove(this,1)" aria-label="nach unten">▼</button></span></div>
@@ -1146,15 +1177,15 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
           <button class="btn btn-primary btn-sm" onclick="sortCheck(this)">✓ Prüfen</button>
           <div class="fb grp-fb"></div>
         </div>
-        <div class="hs" id="hs-4-2">
+        <div class="hs" id="hs-beziehung">
           <div data-tipp>Was muss erledigt sein, damit Access die Tabellen überhaupt verknüpfen darf?</div>
-          <div data-tipp>Erst aufräumen (Tabellen zu), dann das richtige Fenster, dann die Tabellen hineinholen.</div>
+          <div data-tipp>Erst aufräumen (Schritt 7: Tabellen zu), dann das richtige Fenster, dann die Tabellen hineinholen.</div>
           <div data-tipp>Der Dialog mit dem Häkchen erscheint erst, nachdem du das Feld gezogen hast. Speichern kommt ganz zum Schluss.</div>
-          <div data-muster><ol><li>Alle Tabellen schließen</li><li>Datenbanktools → Beziehungen</li><li>Team und Spieler hinzufügen</li><li>TeamID aus Team auf TeamID in Spieler ziehen</li><li>„Mit referentieller Integrität“ anhaken</li><li>„Erstellen“ klicken, Layout mit Strg+S speichern</li></ol></div>
+          <div data-muster><ol><li>Alle Tabellen schließen</li><li>Datenbanktools → Beziehungen</li><li>Team und Spieler hinzufügen</li><li>Team_ID aus Team auf Team_ID in Spieler ziehen</li><li>„Mit referentieller Integrität“ anhaken</li><li>„Erstellen“ klicken, mit Strg+S speichern</li></ol></div>
         </div>
       </div>
       <div class="poe-box" id="poe-t09">
-        <div class="poe-label">🤔 Was passiert wohl? Die Beziehung mit referentieller Integrität steht. Jetzt trägt jemand den Spieler „Mila“ mit der TeamID <strong>T09</strong> ein – ein Team T09 gibt es aber gar nicht.</div>
+        <div class="poe-label">🤔 Was passiert wohl? Die Beziehung mit referentieller Integrität steht. Jetzt trägt jemand den Spieler „Mila“ mit der Team_ID <strong>T09</strong> ein – ein Team T09 gibt es aber gar nicht.</div>
         <textarea id="poe-t09-in" rows="2" placeholder="Deine Vermutung …"></textarea>
         <button class="btn btn-primary btn-sm" onclick="lockPredict('poe-t09')">Vermutung festhalten</button>
         <div class="poe-locked" id="poe-t09-out" hidden></div>
@@ -1164,46 +1195,48 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
 
     <div class="subphase" id="ph4-sub-3">
       <p><strong>Nein.</strong> Access verweigert den Datensatz und meldet sinngemäß: Der Datensatz kann nicht hinzugefügt werden, da ein passender Datensatz in der Tabelle „Team“ benötigt wird. Genau das bedeutet <span class="tt" data-tip="Regel: Jeder Fremdschlüssel muss auf einen existierenden Primärschlüssel zeigen">referentielle Integrität</span>: <strong>Jeder Fremdschlüssel muss auf einen Datensatz zeigen, den es wirklich gibt.</strong></p>
+      <figure class="shot"><img src="images/s8_meldung_team_benoetigt.png" alt="Fehlermeldung von Access: Datensatz kann nicht hinzugefügt werden, da ein Datensatz in Tabelle Team benötigt wird" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s8_meldung_team_benoetigt.png</code><br>Access verweigert den Spieler mit der Team_ID T09</div><figcaption>Access verweigert den Spieler mit der Team_ID T09</figcaption></figure>
       <p>Das wirkt in zwei Richtungen:</p>
       <ul>
         <li>Du kannst keinem Spieler ein Team geben, das es nicht gibt.</li>
         <li>Du kannst kein Team löschen, solange noch Spieler darauf verweisen – sonst hingen sie „in der Luft“.</li>
       </ul>
+      <figure class="shot"><img src="images/s8_meldung_loeschen_verweigert.png" alt="Fehlermeldung von Access: Datensatz kann nicht gelöscht werden, da Tabelle Spieler in Beziehung stehende Datensätze enthält" onload="this.parentNode.classList.add('da')" onerror="this.parentNode.classList.add('fehlt')"><div class="shot-ph lehrer-only" hidden>📷 Screenshot fehlt: <code>images/s8_meldung_loeschen_verweigert.png</code><br>Access verweigert das Löschen eines Teams, das noch Spieler hat</div><figcaption>Access verweigert das Löschen eines Teams, das noch Spieler hat</figcaption></figure>
       <div class="quiz-item">
-        <div class="quiz-q">Warum ist es sinnvoll, Beziehungen anzulegen, <em>bevor</em> man viele Daten einträgt?</div>
+        <div class="quiz-q">In der Anleitung kommt „Daten hinzufügen“ (Schritt 6) vor dem Verknüpfen (Schritt 8). Worauf musst du deshalb beim Eintragen besonders achten?</div>
         <div class="quiz-opts">
-          <button class="quiz-btn" onclick="quizCheck('p4-vorher', this, 'c')">Weil Access die Integrität nicht einschalten kann, wenn die Daten schon gegen die Regel verstoßen.</button>
-          <button class="quiz-btn" onclick="quizCheck('p4-vorher', this, 'w')">Weil Access alle Daten löscht, sobald man eine Beziehung anlegt.</button>
-          <button class="quiz-btn" onclick="quizCheck('p4-vorher', this, 'w')">Weil Beziehungen nur in leeren Datenbanken erlaubt sind.</button>
+          <button class="quiz-btn" onclick="quizCheck('p4-vorher', this, 'c')">Jede Team_ID bei den Spielern muss es in der Tabelle Team schon geben – sonst lässt Access die Integrität nicht einschalten.</button>
+          <button class="quiz-btn" onclick="quizCheck('p4-vorher', this, 'w')">Auf nichts – Access löscht beim Verknüpfen ohnehin alle Daten und man trägt sie neu ein.</button>
+          <button class="quiz-btn" onclick="quizCheck('p4-vorher', this, 'w')">Man darf nur die Tabelle Spieler füllen, die Tabelle Team erst nach dem Verknüpfen.</button>
         </div>
         <div class="quiz-fb" id="qfb-p4-vorher"></div>
       </div>
       <div class="ex" data-lvl="2">
         <p><strong>Aufgabe 4.3:</strong> In der Datenbank stehen diese Daten. Die Beziehung ist <strong>mit referentieller Integrität</strong> angelegt, Löschweitergabe ist <strong>aus</strong>. Entscheide für jede Aktion: Lässt Access sie zu?</p>
         <div class="two-col">
-          <table class="dtab mini"><tr><th colspan="2">Team</th></tr><tr><th>TeamID</th><th>Teamname</th></tr><tr><td>T01</td><td>Pixel Piraten</td></tr><tr><td>T02</td><td>Byte Busters</td></tr><tr><td>T03</td><td>Lag Legends</td></tr></table>
-          <table class="dtab mini"><tr><th colspan="3">Spieler (Auszug)</th></tr><tr><th>SpielerID</th><th>Vorname</th><th>TeamID</th></tr><tr><td>S0001</td><td>Lea</td><td>T01</td></tr><tr><td>S0002</td><td>Ali</td><td>T02</td></tr><tr><td>S0003</td><td>Emma</td><td>T01</td></tr><tr><td>S0004</td><td>Finn</td><td>T02</td></tr></table>
+          <table class="dtab mini"><tr><th colspan="2">Team</th></tr><tr><th>Team_ID</th><th>Teamname</th></tr><tr><td>T01</td><td>Pixel Piraten</td></tr><tr><td>T02</td><td>Byte Busters</td></tr><tr><td>T03</td><td>Lag Legends</td></tr></table>
+          <table class="dtab mini"><tr><th colspan="3">Spieler (Auszug)</th></tr><tr><th>Spieler_ID</th><th>Vorname</th><th>Team_ID</th></tr><tr><td>S0001</td><td>Lea</td><td>T01</td></tr><tr><td>S0002</td><td>Ali</td><td>T02</td></tr><tr><td>S0003</td><td>Emma</td><td>T01</td></tr><tr><td>S0004</td><td>Finn</td><td>T02</td></tr></table>
         </div>
         <div class="tscroll">
         <table class="dtab">
           <tr><th>Aktion</th><th>Access …</th></tr>
-          <tr><td>a) Neuer Spieler „Noah“ mit TeamID T03</td><td><select class="inp sel2" id="ri-a" aria-label="Aktion a"></select></td></tr>
-          <tr><td>b) Neuer Spieler „Mila“ mit TeamID T07</td><td><select class="inp sel2" id="ri-b" aria-label="Aktion b"></select></td></tr>
+          <tr><td>a) Neuer Spieler „Noah“ mit Team_ID T03</td><td><select class="inp sel2" id="ri-a" aria-label="Aktion a"></select></td></tr>
+          <tr><td>b) Neuer Spieler „Mila“ mit Team_ID T07</td><td><select class="inp sel2" id="ri-b" aria-label="Aktion b"></select></td></tr>
           <tr><td>c) Team T02 löschen</td><td><select class="inp sel2" id="ri-c" aria-label="Aktion c"></select></td></tr>
           <tr><td>d) Team T03 löschen (bevor Noah eingetragen wurde)</td><td><select class="inp sel2" id="ri-d" aria-label="Aktion d"></select></td></tr>
-          <tr><td>e) Bei Lea die TeamID von T01 auf T05 ändern</td><td><select class="inp sel2" id="ri-e" aria-label="Aktion e"></select></td></tr>
+          <tr><td>e) Bei Lea die Team_ID von T01 auf T05 ändern</td><td><select class="inp sel2" id="ri-e" aria-label="Aktion e"></select></td></tr>
           <tr><td>f) Teamname von T01 in „Pixel Pirates“ ändern</td><td><select class="inp sel2" id="ri-f" aria-label="Aktion f"></select></td></tr>
         </table>
         </div>
         <p><button class="btn btn-primary btn-sm" onclick="checkSel(this,[['ri-a','erlaubt'],['ri-b','verweigert'],['ri-c','verweigert'],['ri-d','erlaubt'],['ri-e','verweigert'],['ri-f','erlaubt']],'Prüfe die rot markierten Zeilen: Zeigt danach noch jeder Fremdschlüssel auf ein Team, das es wirklich gibt?')">✓ Prüfen</button>
-          <button class="btn btn-ghost btn-sm solbtn" hidden onclick="showSol('sol-4-3')">Lösungsweg zeigen</button></p>
+          <button class="btn btn-ghost btn-sm solbtn" hidden onclick="showSol('sol-integritaet')">Lösungsweg zeigen</button></p>
         <div class="fb grp-fb"></div>
-        <div class="sol" id="sol-4-3"><p>a) erlaubt – T03 existiert. b) verweigert – T07 gibt es nicht. c) verweigert – Ali und Finn verweisen noch auf T02. d) erlaubt – auf T03 verweist (noch) kein Spieler. e) verweigert – T05 gibt es nicht. f) erlaubt – der Teamname ist kein Schlüssel, die Verweise bleiben gültig.</p></div>
-        <div class="hs" id="hs-4-3">
-          <div data-tipp>Stell dir nach jeder Aktion die Frage: Gibt es jetzt einen Spieler, dessen TeamID ins Leere zeigt?</div>
+        <div class="sol" id="sol-integritaet"><p>a) erlaubt – T03 existiert. b) verweigert – T07 gibt es nicht. c) verweigert – Ali und Finn verweisen noch auf T02. d) erlaubt – auf T03 verweist (noch) kein Spieler. e) verweigert – T05 gibt es nicht. f) erlaubt – der Teamname ist kein Schlüssel, die Verweise bleiben gültig.</p></div>
+        <div class="hs" id="hs-integritaet">
+          <div data-tipp>Stell dir nach jeder Aktion die Frage: Gibt es jetzt einen Spieler, dessen Team_ID ins Leere zeigt?</div>
           <div data-tipp>Beim Eintragen und Ändern prüfst du: Existiert das Team? Beim Löschen eines Teams prüfst du: Hat das Team noch Spieler?</div>
           <div data-tipp>T07 und T05 stehen nicht in der Tabelle Team. T02 hat zwei Spieler, T03 keinen. Den Teamnamen zu ändern berührt keinen Schlüssel.</div>
-          <div data-muster><p>a) erlaubt · b) verweigert · c) verweigert · d) erlaubt · e) verweigert · f) erlaubt</p><p>Begründung: Erlaubt ist alles, wonach jede TeamID in Spieler noch auf ein existierendes Team zeigt.</p></div>
+          <div data-muster><p>a) erlaubt · b) verweigert · c) verweigert · d) erlaubt · e) verweigert · f) erlaubt</p><p>Begründung: Erlaubt ist alles, wonach jede Team_ID in Spieler noch auf ein existierendes Team zeigt.</p></div>
         </div>
       </div>
       <div class="ex" data-lvl="3">
@@ -1212,21 +1245,21 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
         <p><button class="btn btn-primary btn-sm" onclick="festhalten(this,'ft-loesch')">Antwort festhalten</button></p>
         <div class="fb grp-fb"></div>
         <div class="ft-sol callout callout-success" hidden>✅ <span><strong>Musterantwort zum Vergleichen:</strong> Ein einziger Klick löscht dann viele Datensätze in einer anderen Tabelle mit – und gelöschte Datensätze lassen sich in Access nicht wiederherstellen. Wer nur ein Team auflösen wollte, verliert so auch alle Spieler samt Punkten. Sinnvoll ist die Löschweitergabe, wenn die abhängigen Datensätze ohne den übergeordneten wirklich keinen Sinn ergeben, z. B. wenn das ganze Turnier samt Anmeldungen bewusst gelöscht werden soll.</span></div>
-        <div class="hs" id="hs-4-4">
-          <div data-tipp>Erinnere dich an Phase 2: Was gilt für gelöschte Datensätze in Access?</div>
+        <div class="hs" id="hs-loeschweitergabe">
+          <div data-tipp>Erinnere dich an Phase 3: Was gilt für gelöschte Datensätze in Access?</div>
           <div data-tipp>Mit Löschweitergabe wirkt ein Löschen in Team auch in der Tabelle Spieler. Wer sieht das beim Klicken?</div>
           <div data-tipp>Vorsicht: viele Datensätze weg, nicht rückgängig zu machen. Sinnvoll: wenn die Spieler ohne ihr Team ohnehin nutzlos wären.</div>
           <div data-muster><p>Vorsicht, weil ein einziger Löschvorgang unbemerkt viele Datensätze in einer anderen Tabelle mitlöscht – und Löschen in Access nicht rückgängig zu machen ist. Sinnvoll ist sie, wenn abhängige Datensätze ohne den übergeordneten Datensatz keinen Sinn mehr haben und bewusst alles zusammen entfernt werden soll.</p></div>
         </div>
       </div>
       <div class="hefter-box">
-        <div class="hefter-label">📓 Heftereintrag — Tabellen verknüpfen</div>
+        <div class="hefter-label">📓 Heftereintrag — Tabellen verknüpfen (Schritt 7–8)</div>
         <p><strong>Primärschlüssel (PK):</strong> kennzeichnet jeden Datensatz eindeutig.<br><strong>Fremdschlüssel (FK):</strong> verweist auf den Primärschlüssel einer anderen Tabelle.</p>
-        <p>Team(<span class="pk">TeamID</span>, Teamname, Schule)<br>Spieler(<span class="pk">SpielerID</span>, Vorname, Nachname, Geburtsdatum, PLZ, Punkte, istKapitaen, <span class="fk">TeamID</span>)<br>PK durchgezogen, FK gestrichelt unterstrichen · 1:n-Beziehung (ein Team – viele Spieler)</p>
-        <p><strong>In Access:</strong> Tabellen schließen → Datenbanktools → Beziehungen → Tabellen hinzufügen → PK auf FK ziehen → „Mit referentieller Integrität“ → Erstellen.<br>PK und FK brauchen denselben Datentyp und dieselbe Feldgröße.</p>
+        <p>Team(<span class="pk">Team_ID</span>, Teamname, Teamfarbe)<br>Spieler(<span class="pk">Spieler_ID</span>, Vorname, Nachname, Geburtsdatum, PLZ, Punkte, istKapitaen, <span class="fk">Team_ID</span>)<br>PK durchgezogen, FK gestrichelt unterstrichen · 1:n-Beziehung (ein Team – viele Spieler)</p>
+        <p><strong>7.</strong> Alle Tabellen schließen.<br><strong>8.</strong> Datenbanktools → Beziehungen → Tabellen hinzufügen → PK auf FK ziehen → „Mit referentieller Integrität“ → Erstellen → Strg+S.<br>PK und FK brauchen denselben Datentyp und dieselbe Feldlänge.</p>
         <p><strong>Referentielle Integrität:</strong> Jeder Fremdschlüssel zeigt auf einen existierenden Datensatz. Access verhindert Verweise ins Leere.</p>
       </div>
-      <p class="connector-text">Alle Bausteine sind da. Zeit für den Härtetest: Kannst du es ohne Nachschauen?</p>
+      <p class="connector-text">Alle acht Schritte sind geschafft. Zeit für den Härtetest: Kannst du es ohne Nachschauen?</p>
       <div class="subphase-next"><button class="btn btn-primary" onclick="showPhase(5)">Zum Exit-Ticket →</button></div>
     </div>
   </div>
@@ -1265,34 +1298,34 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
           <button class="btn btn-ghost btn-sm" onclick="dtwReset(this)">↺ Zurücksetzen</button>
           <div class="fb grp-fb"></div>
         </div>
-        <div class="hs" id="hs-x1">
-          <div data-tipp>Geh die Seite in Gedanken von vorn durch: anlegen – speichern – Datentypen – verknüpfen.</div>
+        <div class="hs" id="hs-exit1">
+          <div data-tipp>Geh die acht Schritte in Gedanken von vorn durch: anlegen – entwerfen – Daten – verknüpfen.</div>
           <div data-tipp>Access ist beim Dateinamen anders als Word. Daten und Entwurf werden unterschiedlich gespeichert.</div>
           <div data-tipp>Übrig bleiben ein Gegenteil von „zuerst“ und ein Datentyp, den man nur zum Rechnen nimmt.</div>
           <div data-muster><p>… den Dateinamen <strong>zuerst</strong>. Datensätze speichert Access <strong>automatisch</strong>, Änderungen am Tabellenentwurf speicherst du mit <strong>Strg+S</strong>. … Datentyp <strong>Kurzer Text</strong>. … im Fenster <strong>Beziehungen</strong>.</p><p>Übrig: „zuletzt“ und „Zahl“.</p></div>
         </div>
       </div>
       <div class="ex" data-lvl="2">
-        <p><strong>Exit 2:</strong> Tim hat die Tabelle Spieler entworfen. In der Tabelle Team ist TeamID ein Kurzer Text mit Feldgröße 3. Markiere alle Zeilen, in denen Tim einen <strong>Fehler</strong> gemacht hat.</p>
+        <p><strong>Exit 2:</strong> Tim hat die Tabelle Spieler entworfen. In der Tabelle Team ist Team_ID ein Kurzer Text mit Feldgröße 3. Markiere alle Zeilen, in denen Tim einen <strong>Fehler</strong> gemacht hat.</p>
         <div class="baustein" data-type="mark" id="mark-tim">
           <p class="mark-text mark-list">
-            <span class="mw" data-correct="1" onclick="markToggle(this)">SpielerID – Zahl</span>
+            <span class="mw" data-correct="1" onclick="markToggle(this)">Spieler_ID – Zahl</span>
             <span class="mw" data-correct="0" onclick="markToggle(this)">Vorname – Kurzer Text, Feldgröße 20</span>
             <span class="mw" data-correct="1" onclick="markToggle(this)">Geburtsdatum – Kurzer Text, Feldgröße 10</span>
             <span class="mw" data-correct="1" onclick="markToggle(this)">PLZ – Zahl</span>
             <span class="mw" data-correct="0" onclick="markToggle(this)">Punkte – Zahl</span>
             <span class="mw" data-correct="0" onclick="markToggle(this)">istKapitaen – Ja/Nein</span>
-            <span class="mw" data-correct="1" onclick="markToggle(this)">TeamID – Kurzer Text, Feldgröße 30</span>
+            <span class="mw" data-correct="1" onclick="markToggle(this)">Team_ID – Kurzer Text, Feldgröße 30</span>
           </p>
           <button class="btn btn-primary btn-sm" onclick="markCheck(this)">✓ Prüfen</button>
           <button class="btn btn-ghost btn-sm" onclick="markReset(this)">↺ Zurücksetzen</button>
           <div class="fb grp-fb"></div>
         </div>
-        <div class="hs" id="hs-x2">
+        <div class="hs" id="hs-exit2">
           <div data-tipp>Prüfe jede Zeile mit drei Fragen: Wird gerechnet? Ist es ein Datum? Passt der Fremdschlüssel zum Primärschlüssel?</div>
-          <div data-tipp>IDs und PLZ sind Text. Ein Datum als Text lässt auch den 30. Februar zu. Fremdschlüssel brauchen dieselbe Feldgröße wie der Primärschlüssel.</div>
+          <div data-tipp>IDs und PLZ sind Text. Ein Datum als Text lässt auch den 30. Februar zu. Fremdschlüssel brauchen dieselbe Feldlänge wie der Primärschlüssel.</div>
           <div data-tipp>Vier Zeilen sind fehlerhaft: zwei mit „Zahl“, eine beim Datum und eine beim Fremdschlüssel.</div>
-          <div data-muster><p>Fehler: <strong>SpielerID – Zahl</strong> (mit IDs wird nicht gerechnet → Kurzer Text) · <strong>Geburtsdatum – Kurzer Text</strong> (→ Datum/Uhrzeit, sonst sind ungültige Daten möglich) · <strong>PLZ – Zahl</strong> (führende Null geht verloren → Kurzer Text, Feldgröße 5) · <strong>TeamID – Feldgröße 30</strong> (muss zum Primärschlüssel in Team passen → Feldgröße 3).</p><p>Richtig sind Vorname, Punkte und istKapitaen.</p></div>
+          <div data-muster><p>Fehler: <strong>Spieler_ID – Zahl</strong> (mit IDs wird nicht gerechnet → Kurzer Text) · <strong>Geburtsdatum – Kurzer Text</strong> (→ Datum/Uhrzeit, sonst sind ungültige Daten möglich) · <strong>PLZ – Zahl</strong> (führende Null geht verloren → Kurzer Text, Feldgröße 5) · <strong>Team_ID – Feldgröße 30</strong> (muss zum Primärschlüssel in Team passen → Feldgröße 3).</p><p>Richtig sind Vorname, Punkte und istKapitaen.</p></div>
         </div>
       </div>
       <div class="subphase-next"><button class="btn btn-primary" onclick="revealSub(5,2)">Technik sitzt. Und was ist mit den Menschen hinter den Daten? ↓</button></div>
@@ -1304,7 +1337,7 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
         <p><button class="btn btn-primary btn-sm" onclick="festhalten(this,'ft-daten')">Antwort festhalten</button></p>
         <div class="fb grp-fb"></div>
         <div class="ft-sol callout callout-success" hidden>✅ <span><strong>Musterantwort zum Vergleichen:</strong> Für das Turnier reichen Name, Team, Punkte und Kapitän. Eine Handynummer braucht höchstens die Turnierleitung vom Teamkapitän, um Termine abzusprechen; Adresse und Geburtsdatum sind nur nötig, wenn es z. B. Altersklassen gibt. Grundsatz: nur so viele personenbezogene Daten wie nötig speichern. Die vollständige Datenbank gehört nicht für die ganze Schule in die Cloud – öffentlich reicht z. B. ein Bericht mit Teams und Punkten. Zugriff auf persönliche Daten nur für die Turnierleitung.</span></div>
-        <div class="hs" id="hs-x3">
+        <div class="hs" id="hs-exit3">
           <div data-tipp>Stell dir vor, es wären <em>deine</em> Handynummer und Adresse. Wer sollte sie sehen?</div>
           <div data-tipp>Trenne in zwei Gruppen: Was braucht man zum Durchführen des Turniers – und was ist nur „nice to have“?</div>
           <div data-tipp>Gutes Stichwort: Datensparsamkeit – nur speichern, was nötig ist. Und: Öffentlich können Ergebnisse sein, persönliche Daten nicht.</div>
@@ -1318,20 +1351,20 @@ select.inp{width:auto;min-width:11em;font-family:var(--font);font-size:var(--fs-
     <h3>Das hast du gelernt</h3>
     <div class="acc">
       <div class="acc-item">
-        <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Datenbank anlegen</span><span class="acc-icon">▼</span></button>
-        <div class="acc-body"><div class="acc-body-inner">Leere Datenbank → Dateiname und Speicherort → Erstellen. Access legt die .accdb-Datei sofort an und schreibt laufend hinein.</div></div>
+        <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Schritt 1–2 · Datenbank anlegen</span><span class="acc-icon">▼</span></button>
+        <div class="acc-body"><div class="acc-body-inner">Access öffnen → Leere Datenbank → Dateiname und Speicherort → Erstellen → erste Tabelle mit Strg+S benennen. Access legt die .accdb-Datei sofort an und schreibt laufend hinein.</div></div>
       </div>
       <div class="acc-item">
-        <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Speichern und sichern</span><span class="acc-icon">▼</span></button>
+        <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Schritt 3–5 · Tabellen entwerfen</span><span class="acc-icon">▼</span></button>
+        <div class="acc-body"><div class="acc-body-inner">In der Entwurfsansicht Feldnamen, Datentypen (String(n) = Kurzer Text, int = Zahl nur zum Rechnen, bool = Ja/Nein, date = Datum/Uhrzeit), Feldlänge und Primärschlüssel festlegen; Fremdschlüssel mit gleichem Datentyp und gleicher Feldlänge wie der PK vorbereiten.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Schritt 6 · Daten hinzufügen</span><span class="acc-icon">▼</span></button>
         <div class="acc-body"><div class="acc-body-inner">Datensätze speichert Access automatisch, den Entwurf speicherst du mit Strg+S. Gelöschte Datensätze sind endgültig weg – deshalb regelmäßig über „Datenbank sichern“ eine Kopie mit Datum auf einem anderen Speicher anlegen.</div></div>
       </div>
       <div class="acc-item">
-        <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Datentypen</span><span class="acc-icon">▼</span></button>
-        <div class="acc-body"><div class="acc-body-inner">String(n) = Kurzer Text mit Feldgröße n, int = Zahl (nur zum Rechnen), bool = Ja/Nein, date = Datum/Uhrzeit. IDs und Postleitzahlen sind Text.</div></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Tabellen verknüpfen</span><span class="acc-icon">▼</span></button>
-        <div class="acc-body"><div class="acc-body-inner">Im Fenster Beziehungen den Primärschlüssel auf den Fremdschlüssel ziehen und „Mit referentieller Integrität“ wählen. Dann zeigt jeder Fremdschlüssel auf einen existierenden Datensatz.</div></div>
+        <button class="acc-head" aria-expanded="false" onclick="toggleAcc(this)"><span>Schritt 7–8 · Tabellen verknüpfen</span><span class="acc-icon">▼</span></button>
+        <div class="acc-body"><div class="acc-body-inner">Alle Tabellen schließen, im Fenster Beziehungen den Primärschlüssel auf den Fremdschlüssel ziehen und „Mit referentieller Integrität“ wählen. Dann zeigt jeder Fremdschlüssel auf einen existierenden Datensatz.</div></div>
       </div>
     </div>
     <div class="callout callout-success">🎉 <span>Du kannst jetzt ein Datenmodell aus zwei Tabellen in Access umsetzen – vom leeren Fenster bis zur verknüpften Datenbank.</span></div>
@@ -1943,9 +1976,9 @@ quizFeedback['p3-alter'] = {
   hint: 'Stell dir vor, du öffnest die Datenbank in zwei Jahren wieder. Welche der beiden Angaben stimmt dann noch?'
 };
 quizFeedback['p4-vorher'] = {
-  ok: '✅ <strong>Richtig!</strong> Stehen schon Spieler mit TeamID „T09“ in der Tabelle, lässt Access die referentielle Integrität nicht einschalten. Erst Beziehung, dann Daten erspart dir die Fehlersuche.',
-  ng: '❌ <strong>Nicht ganz.</strong> Access löscht beim Anlegen einer Beziehung nichts und erlaubt sie auch in gefüllten Datenbanken. Es verweigert aber die Integrität, wenn vorhandene Daten schon gegen die Regel verstoßen.',
-  hint: 'Was müsste Access mit vorhandenen Spielern tun, deren TeamID auf kein Team zeigt?'
+  ok: '✅ <strong>Richtig!</strong> Steht schon ein Spieler mit Team_ID „T09“ in der Tabelle, lässt Access die referentielle Integrität nicht einschalten. Deshalb in Schritt 6 zuerst die Teams eintragen und bei jedem Spieler eine vorhandene Team_ID verwenden.',
+  ng: '❌ <strong>Nicht ganz.</strong> Access löscht beim Verknüpfen nichts, und beide Tabellen dürfen vorher gefüllt sein. Es verweigert aber die Integrität, wenn vorhandene Daten schon gegen die Regel verstoßen – jede Team_ID bei den Spielern muss es in Team geben.',
+  hint: 'Was müsste Access mit vorhandenen Spielern tun, deren Team_ID auf kein Team zeigt?'
 };
 
 /* Schritt-Navigation (ein Schritt sichtbar) */
@@ -2003,6 +2036,15 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 });
 /* <<< SEITE ACCESS */
+/* >>> SCREENSHOTS – Klick vergrößert, Esc oder Klick schließt */
+document.addEventListener('click',function(e){
+  const z=document.querySelector('.shot-zoom'); if(z){ z.remove(); return; }
+  const img=e.target.closest && e.target.closest('.shot.da>img'); if(!img) return;
+  const d=document.createElement('div'); d.className='shot-zoom'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Vergrößerte Ansicht');
+  d.innerHTML='<img src="'+img.getAttribute('src')+'" alt="'+img.alt.replace(/"/g,'&quot;')+'">'; document.body.appendChild(d);
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ const z=document.querySelector('.shot-zoom'); if(z) z.remove(); } });
+/* <<< SCREENSHOTS */
 </script>
 <script>
 /* >>> FORTSCHRITT – Fortschrittsleiste je Phase (Aufgabe = .ex oder freistehender .baustein) */
